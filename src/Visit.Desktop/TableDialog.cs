@@ -254,7 +254,7 @@ public static class CadDialog
                 size,
                 List(Tr.F($"Будет импортировано: линий {d.Paths.Count}, подписей {d.Texts.Count}, слоёв {d.Layers.Count}"), d.Layers.Select(l => $"{l.Name} — {l.Count}"), false),
                 d.Losses.Count == 0 ? new TextBlock { Text = Tr.T("Потерь нет."), Margin = new Thickness(0, 4, 0, 12) } : List(Tr.T("Не попадёт на план"), d.Losses.Select(l => $"{Tr.Text(l.What)} — {l.Count}"), true),
-                new TextBlock { Text = Tr.T("Чертёж станет подложкой. Стены, помещения и проёмы отметьте сами: расчёт опирается только на подтверждённую геометрию."), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) },
+                new TextBlock { Text = Tr.T("Чертёж станет подложкой. Стены, двери и окна программа найдёт и предложит. В расчёт они войдут, когда вы их добавите. Помещения отметьте сами."), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) },
             },
         };
         return InputDialog.Shell(owner, Tr.T("Импорт чертежа"), panel, Tr.T("Импортировать")).ShowDialog() == true ? d : null;

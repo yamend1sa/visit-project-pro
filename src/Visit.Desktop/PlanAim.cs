@@ -15,7 +15,7 @@ public sealed partial class PlanView
     private Handle _grip, _hot;               // схвачена / под курсором
     private Guid _gripId;
     private Point _gripFrom;
-    private Vector _gripShift;              // от курсора до настоящей точки взгляда, когда она за краем плана
+    private Vector _gripShift;              // от курсора до середины прицела
     private double _gripZ;
     private bool _gripMoved, _gripConflict;
     private Func<ProjectState, ProjectState>? _gripChange;
@@ -60,10 +60,9 @@ public sealed partial class PlanView
     private void GripDown(Handle g)
     {
         var (d, at) = Aimed!.Value;
-        var (aim, exact) = AimPoint(d, at);
         (_grip, _gripId, _gripFrom, _gripZ, _gripMoved, _gripConflict) = (g, d.Id, _mouse, d.Z, false, false);
-        var truth = at + Ahead(d) * (CameraAim.Reach(d.Z, d.Info.TiltDeg) ?? 0) * _scale;
-        _gripShift = g != Handle.Aim ? default : exact || CameraAim.Reach(d.Z, d.Info.TiltDeg) is null ? aim - _mouse : truth - _mouse;
+        // Прицел идёт за курсором, даже если точка взгляда была дальше края плана.
+        _gripShift = g == Handle.Aim ? AimPoint(d, at).At - _mouse : default;
         CaptureMouse();
     }
 
@@ -154,10 +153,10 @@ public sealed partial class PlanView
         Brush Mark(Handle g) => active == g ? Glyphs.Canvas : ink;
         var line = new Pen(ink, 1.5);
 
-        // Точка взгляда — прицел; если она дальше края плана, видна только половина прицела по ходу взгляда.
+        // Точка взгляда — прицел. Если она дальше края плана, вместо перекрестия стрелка по ходу взгляда.
         dc.DrawEllipse(Fill(Handle.Aim), line, aim, GripRadius, GripRadius);
         if (exact) foreach (var v in new Vector[] { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) }) dc.DrawLine(line, aim + v * (GripRadius - 1), aim + v * (GripRadius + 4));
-        else { var v = Ahead(d); var s = new Vector(-v.Y, v.X); Arrow(aim + v * (GripRadius + 7), aim + v * (GripRadius + 1) + s * 4, aim + v * (GripRadius + 1) - s * 4, ink); }
+        else { var v = Ahead(d); var s = new Vector(-v.Y, v.X); Arrow(aim + v * (GripRadius + 11), aim + v * (GripRadius + 3) + s * 5, aim + v * (GripRadius + 3) - s * 5, ink); }
         dc.DrawEllipse(Mark(Handle.Aim), null, aim, 1.75, 1.75);
 
         // Поворот — кольцо на линии взгляда.
@@ -192,8 +191,10 @@ public sealed partial class PlanView
     {
         var t = _labels.Text(text, Glyphs.Ink, 12);
         double x = at.X + 16, y = at.Y + 16;
-        if (x + t.Width + 8 > ActualWidth) x = Math.Max(4, at.X - t.Width - 14);
-        if (y + t.Height + 6 > ActualHeight) y = Math.Max(4, at.Y - t.Height - 12);
+        if (x + t.Width + 8 > ActualWidth) x = at.X - t.Width - 14;
+        if (y + t.Height + 6 > ActualHeight) y = at.Y - t.Height - 12;
+        // Кнопку держат и за краем плана: подпись остаётся на виду.
+        (x, y) = (Math.Max(8, Math.Min(x, ActualWidth - t.Width - 8)), Math.Max(6, Math.Min(y, ActualHeight - t.Height - 6)));
         dc.DrawRoundedRectangle(Glyphs.Canvas, new Pen(Glyphs.Tone("Border"), 1), new Rect(x - 5, y - 2, t.Width + 10, t.Height + 4), 2, 2);
         dc.DrawText(t, new(x, y));
     }

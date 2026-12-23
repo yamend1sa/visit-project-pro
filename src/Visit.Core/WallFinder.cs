@@ -1074,6 +1074,15 @@ public sealed class WallFinder
         var balconies = Balconies(walls, places);
         bool Beyond(Point2 p) => places.At(p) == 1;
         bool Open(Point2 p) => places.At(p) is var place && (place == 1 || balconies.Contains(place));
+        // Проём на свободном конце стены, а вокруг улица: это выносные линии размеров, а не окно. У края снимка стена может быть просто обрезана.
+        bool Loose(Point2 end) => Math.Min(Math.Min(end.X, _w - end.X), Math.Min(end.Y, _h - end.Y)) > Px(1);
+        bool Street(Wall w, Opening o) => new[] { 0.2, 0.5, 0.8 }.All(k => new[] { -1, 1 }.All(side => Beyond(w.Axis.At(o.From + k * (o.To - o.From), side * (w.Axis.Thick / 2 + Px(0.45))))));
+        foreach (var w in walls)
+        {
+            while (!w.TiedTo && Loose(w.B) && w.Openings.MaxBy(o => o.To) is { } o && w.To - o.To < Px(0.3) && Street(w, o)) { w.Openings.Remove(o); w.To = o.From; w.TiedTo = Held(w, w.B); }
+            while (!w.TiedFrom && Loose(w.A) && w.Openings.MinBy(o => o.From) is { } o && o.From - w.From < Px(0.3) && Street(w, o)) { w.Openings.Remove(o); w.From = o.To; w.TiedFrom = Held(w, w.A); }
+        }
+        walls.RemoveAll(w => w.Length < Px(0.1));
         bool Outer(Wall w) => new[] { 0.2, 0.5, 0.8 }.Any(k => new[] { -1, 1 }.Any(side => Beyond(w.Axis.At(w.From + k * w.Length, side * (w.Axis.Thick / 2 + Px(0.45))))));
         double Usual(IEnumerable<Wall> some) { var list = some.OrderBy(w => w.Axis.Thick).ToList(); double half = list.Sum(w => w.Length) / 2; foreach (var w in list) if ((half -= w.Length) <= 0) return w.Axis.Thick; return 0; }
         // Наружные стены толще внутренних: окно в такой стене смотрит во внутренний двор или на балкон.

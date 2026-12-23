@@ -2239,7 +2239,7 @@ ip-камера	IP camera
 Чертежи не отмечены. Просмотр показывает листы чертежей.	No drawings are ticked. The preview shows drawing sheets.
 Чертёж не выпущен ({0}): {1}.	The drawing was not issued ({0}): {1!}.
 Чертёж не удалось прочитать. Сохраните его в формате DXF 2018 и повторите импорт. ({0})	The drawing could not be read. Save it as DXF 2018 and import it again. ({0!})
-Чертёж станет подложкой. Стены, помещения и проёмы отметьте сами: расчёт опирается только на подтверждённую геометрию.	The drawing becomes an underlay. Mark walls, rooms and openings yourself: calculations rely only on confirmed geometry.
+Чертёж станет подложкой. Стены, двери и окна программа найдёт и предложит. В расчёт они войдут, когда вы их добавите. Помещения отметьте сами.	The drawing becomes an underlay. The program finds and suggests walls, doors and windows. They are used in calculations once you add them. Mark rooms yourself.
 Четыре точки не образуют четырёхугольник. Отметьте углы прямоугольника по порядку.	The four points do not form a quadrilateral. Mark the corners of the rectangle in order.
 Число аккумуляторов	Number of batteries
 Число аккумуляторов — целое, от 0 до 100.	The number of batteries is a whole number from 0 to 100.
@@ -3017,3 +3017,4 @@ ip-камера	IP camera
 Поворот {0}°	Rotation {0}°
 Поворот {0}° · наклон {1}°	Rotation {0}° · tilt {1}°
 Высота {0} м	Height {0} m
+Уверенно узнать стены, двери и окна не удалось. Сомнительные показаны пунктиром: щёлкните верные или уменьшите строгость отбора справа.	Walls, doors and windows could not be recognised with confidence. Doubtful ones are dashed: click the correct ones or lower the strictness on the right.

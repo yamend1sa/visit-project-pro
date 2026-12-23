@@ -41,7 +41,8 @@ public sealed partial class MainViewModel
         if (!keepTool) Tool = Tool.Select;
         Selection = default;
         Found = f;
-        Status = Tr.F($"Найдено на подложке: {Say(f, k => f.Count(k).Taken)}. Щелчок убирает или возвращает предмет, Enter — добавить на план, Esc — отменить.");
+        Status = !f.Items.Any(f.Taken) ? Tr.T("Уверенно узнать стены, двери и окна не удалось. Сомнительные показаны пунктиром: щёлкните верные или уменьшите строгость отбора справа.")
+            : Tr.F($"Найдено на подложке: {Say(f, k => f.Count(k).Taken)}. Щелчок убирает или возвращает предмет, Enter — добавить на план, Esc — отменить.");
     }
 
     public void EditFound(Action<FoundPlan> change)

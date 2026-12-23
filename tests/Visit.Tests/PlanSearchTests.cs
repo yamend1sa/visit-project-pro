@@ -141,6 +141,27 @@ public sealed class PlanSearchTests
     }
 
     [Fact]
+    public void Pdf_page_is_searched_in_its_own_scale()
+    {
+        // Дом 12 × 8 м на листе PDF в масштабе 1:100: четыре наружные стены, перегородка с проёмом 0,9 м, окно 1,5 м.
+        const double k = 72 / 25.4 * 10;
+        var c = System.Globalization.CultureInfo.InvariantCulture;
+        string Bar(double x, double y, double w, double h) => string.Create(c, $"{(x + 2) * k:0.###} {(y + 2) * k:0.###} {w * k:0.###} {h * k:0.###} re f\n");
+        string Line(double y) => string.Create(c, $"{6 * k:0.###} {(y + 2) * k:0.###} m {7.5 * k:0.###} {(y + 2) * k:0.###} l S\n");
+        string body = "0 g 0 G 0.4 w\n" + Bar(0, 0, 12, 0.4) + Bar(0, 7.6, 4, 0.4) + Bar(5.5, 7.6, 6.5, 0.4) + Bar(0, 0, 0.4, 8) + Bar(11.6, 0, 0.4, 8) + Bar(6, 0.4, 0.2, 2.6) + Bar(6, 3.9, 0.2, 3.7) + Line(7.6) + Line(7.8) + Line(8);
+        string pdf = string.Create(c, $"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 {16 * k:0.###} {12 * k:0.###}]/Contents 4 0 R>>endobj\n4 0 obj<</Length {body.Length}>>stream\n{body}endstream endobj\ntrailer<</Root 1 0 R>>\n%%EOF");
+        var plan = new Plan(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), PlanKind.Pdf, 0, 16 * k, 12 * k, 1 / k, 0, 0, 0, null);
+        var found = PlanSearch.Find(plan, System.Text.Encoding.ASCII.GetBytes(pdf), _ => throw new InvalidOperationException()).Objects.Where(f => f.Trust >= 0.45).ToList();
+        Assert.Equal(5, found.Count(f => f.Kind == PlanObjectKind.Wall));
+        var window = Assert.Single(found, f => f.Kind == PlanObjectKind.Window);
+        var door = Assert.Single(found, f => f.Kind == PlanObjectKind.Door);
+        Assert.Equal((1.5, 0.9), (window.Length, door.Length), (x, y) => Math.Abs(x.Item1 - y.Item1) < 0.1 && Math.Abs(x.Item2 - y.Item2) < 0.1);
+        Assert.Equal(6.75, (window.A.X + window.B.X) / 2, 0.1);
+        Assert.Equal(12 - 2 - 7.8, window.A.Y, 0.1);
+        Assert.Equal((8.1, 12 - 2 - 3.45), (door.A.X, (door.A.Y + door.B.Y) / 2), (x, y) => Math.Abs(x.Item1 - y.Item1) < 0.1 && Math.Abs(x.Item2 - y.Item2) < 0.1);
+    }
+
+    [Fact]
     public void Cad_layers_and_blocks_name_the_openings()
     {
         var doc = new CadDocument(ACadVersion.AC1032);
