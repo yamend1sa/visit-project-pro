@@ -16,7 +16,6 @@
     <ProjectReference Include="../Visit.Infrastructure/Visit.Infrastructure.csproj" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="bblanchon.PDFium.Win32" />
-    <Resource Include="app.ico" />
     <Resource Include="Fonts/*.ttf" />
   </ItemGroup>
 </Project>

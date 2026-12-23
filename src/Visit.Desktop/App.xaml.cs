@@ -29,7 +29,7 @@ public partial class App : System.Windows.Application
         {
             // Работа инженера важнее закрытия окна: ошибка записывается, проект остаётся открытым.
             Log(a.Exception);
-            MessageBox.Show(Tr.F($"Непредвиденная ошибка: {a.Exception.Message}\n\nПроект остаётся открытым. Сохраните его под новым именем.\nПодробности: {LogPath}"),
+            MessageBox.Show(Tr.F($"Непредвиденная ошибка: {Reason(a.Exception)}\n\nПроект остаётся открытым. Сохраните его под новым именем.\nПодробности: {LogPath}"),
                 ProductName, MessageBoxButton.OK, MessageBoxImage.Error);
             a.Handled = true;
         };
@@ -44,8 +44,16 @@ public partial class App : System.Windows.Application
         MainWindow? window = null;
         // Слушать нужно сразу: второй файл могли открыть, пока окно первой программы ещё строится.
         _ = _instance?.Listen(files => Dispatcher.BeginInvoke(() => window?.OpenFromOutside(files)));
-        window = new MainWindow();
-        window.Show();
+        try
+        {
+            window = new MainWindow();
+            window.Show();
+        }
+        catch (Exception x)
+        {
+            GiveUp(x, e.Args is ["--benchmark" or "--selfcheck", _, var report] ? report : null);
+            return;
+        }
         if (e.Args is ["--benchmark", var project, var to]) WriteReport(to, async () => (await window.Measure(project), true));
         else if (e.Args is ["--selfcheck", var folder, var file]) WriteReport(file, () => Task.Run(() => SelfCheck.Run(folder)));
         else window.Start(e.Args);
@@ -68,6 +76,24 @@ public partial class App : System.Windows.Application
         catch (Exception x) when (x is IOException or UnauthorizedAccessException) { Log(x); result.Passed = false; }
         Shutdown(result.Passed ? 0 : 1);
     }
+
+    /// <summary>Окно не открылось. Без него программа осталась бы невидимой и перехватывала следующие запуски, поэтому она называет причину и закрывается.</summary>
+    private static void GiveUp(Exception x, string? report)
+    {
+        Log(x);
+        if (report is null)
+            MessageBox.Show(Tr.F($"Программа не смогла открыть окно и закроется: {Reason(x)}\n\nПроекты не изменились.\nПодробности: {LogPath}"),
+                ProductName, MessageBoxButton.OK, MessageBoxImage.Error);
+        else
+        {
+            try { File.WriteAllText(report, Tr.F($"Не выполнено: {Reason(x)}"), new System.Text.UTF8Encoding(true)); }
+            catch (Exception y) when (y is IOException or UnauthorizedAccessException) { Log(y); }
+        }
+        Environment.Exit(1);
+    }
+
+    // Внешнее сообщение разметки говорит только, что значение не подошло; причина лежит внутри.
+    private static string Reason(Exception e) => e.GetBaseException().Message;
 
     private static string LogPath => Path.Combine(DataDir, "errors.log");
 

@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -121,6 +122,39 @@ public sealed class Stage8ReleaseTests : IDisposable
         string list = ReleaseCheck.Listing(_dir, "crm.db");
         Assert.Contains("b.txt", list);
         Assert.DoesNotContain("crm.db", list);
+    }
+
+    /// <summary>Windows строже Wine: сжатая картинка значка обязана быть 32-битной с прозрачностью, иначе её нельзя прочитать.</summary>
+    [Fact]
+    public void Program_icon_is_valid_for_windows()
+    {
+        byte[] b = File.ReadAllBytes(Path.Combine(Root, "src", "Visit.Desktop", "app.ico"));
+        Assert.Equal((0, 1), (BitConverter.ToUInt16(b, 0), BitConverter.ToUInt16(b, 2)));
+        var sizes = new HashSet<int>();
+        for (int i = 0; i < BitConverter.ToUInt16(b, 4); i++)
+        {
+            var e = b.AsSpan(6 + 16 * i, 16);
+            int size = e[0] == 0 ? 256 : e[0], length = BitConverter.ToInt32(e[8..]);
+            Assert.Equal((e[0], 1, 32), (e[1], BitConverter.ToUInt16(e[4..]), BitConverter.ToUInt16(e[6..])));
+            var d = b.AsSpan(BitConverter.ToInt32(e[12..]), length);
+            if (d[0] == 0x89) // PNG: только самый большой размер, 8 бит на канал, цвет с прозрачностью
+                Assert.Equal((256, 256, 256, 8, 6), (size, BinaryPrimitives.ReadInt32BigEndian(d[16..]), BinaryPrimitives.ReadInt32BigEndian(d[20..]), d[24], d[25]));
+            else // Обычная картинка; удвоенная высота — рисунок и его маска
+                Assert.Equal((40, size, 2 * size, 32, 0, 40 + size * size * 4 + (size + 31) / 32 * 4 * size),
+                    (BitConverter.ToInt32(d), BitConverter.ToInt32(d[4..]), BitConverter.ToInt32(d[8..]), BitConverter.ToUInt16(d[14..]), BitConverter.ToInt32(d[16..]), length));
+            sizes.Add(size);
+        }
+        Assert.Superset(new HashSet<int> { 16, 32, 48, 256 }, sizes);
+    }
+
+    /// <summary>Нечитаемая картинка в разметке не дала бы окну открыться, поэтому картинок в ней нет.</summary>
+    [Fact]
+    public void Window_markup_loads_no_pictures()
+    {
+        var picture = new Regex(@"=\s*""[^""{]*\.(ico|png|jpe?g|bmp|gif|tiff?|cur|ani)""", RegexOptions.IgnoreCase);
+        var files = Directory.EnumerateFiles(Path.Combine(Root, "src", "Visit.Desktop"), "*.xaml", SearchOption.AllDirectories).Where(f => !f.Replace('\\', '/').Contains("/obj/") && !f.Replace('\\', '/').Contains("/bin/")).ToList();
+        Assert.NotEmpty(files);
+        Assert.Empty(files.Where(f => picture.IsMatch(File.ReadAllText(f))).Select(Path.GetFileName));
     }
 
     /// <summary>Программа не обращается к сети.</summary>

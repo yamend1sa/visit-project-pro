@@ -1,8 +1,9 @@
 <Window x:Class="Visit.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Visit.Desktop"
-        Title="{Binding Title}" Width="1360" Height="840" MinWidth="980" MinHeight="600" Icon="app.ico" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        Title="{Binding Title}" Width="1360" Height="840" MinWidth="980" MinHeight="600" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
         FontFamily="{x:Static l:Ui.Font}" FontSize="12" WindowStartupLocation="CenterScreen" Background="{DynamicResource Panel}">
-  <!-- Заголовок окна нарисован программой: в нём кнопка со всеми командами, частые команды и кнопки окна. -->
+  <!-- Заголовок окна нарисован программой: в нём кнопка со всеми командами, частые команды и кнопки окна.
+       Значок здесь не задаётся: Windows берёт его из самой программы. Картинка, которую система не прочитала, не дала бы окну открыться. -->
   <WindowChrome.WindowChrome><WindowChrome CaptionHeight="32" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" /></WindowChrome.WindowChrome>
   <Window.Resources>
     <Style x:Key="Num" TargetType="TextBlock"><Setter Property="HorizontalAlignment" Value="Right" /></Style>

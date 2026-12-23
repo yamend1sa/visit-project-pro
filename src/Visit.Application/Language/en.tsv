@@ -1159,6 +1159,7 @@ ip-камера	IP camera
 Недопустимая высота прокладки.	The routing height is not allowed.
 Неисправно	Faulty
 Непредвиденная ошибка: {0}\n\nПроект остаётся открытым. Сохраните его под новым именем.\nПодробности: {1}	Unexpected error: {0}\n\nThe project stays open. Save it under a new name.\nDetails: {1}
+Программа не смогла открыть окно и закроется: {0}\n\nПроекты не изменились.\nПодробности: {1}	The program could not open its window and will close: {0}\n\nYour projects have not changed.\nDetails: {1}
 Непредвиденные расходы	Contingency
 Непредвиденные расходы, % себестоимости	Contingency, % of cost
 Неприменимо: {0}	Cannot be applied: {0}
