@@ -219,6 +219,7 @@
       </MenuItem>
       <MenuItem Header="{l:T '_План'}">
         <MenuItem Header="{l:T 'Загрузить план…'}" Tag="import" Click="OnImport" />
+        <MenuItem Header="{l:T 'Найти стены, двери и окна'}" Tag="findWalls" Click="OnFindWalls" />
         <MenuItem Header="{l:T 'Повернуть на 90°'}" Click="OnRotate" />
         <MenuItem Header="{l:T 'Масштаб чертежа 1:N…'}" Click="OnDrawingScale" />
         <MenuItem Header="{l:T 'Исправить перспективу фото'}" Click="OnPerspective" />
@@ -461,6 +462,7 @@
           <l:PlanRuler x:Name="SideRuler" Grid.Row="1" Width="20" Orientation="Vertical" />
           <l:PlanView x:Name="PlanArea" Grid.Row="1" Grid.Column="1" Visibility="{Binding IsPlan, Converter={StaticResource Vis}}" />
           <l:PlanCross x:Name="Cross" Grid.Row="1" Grid.Column="1" />
+          <Decorator x:Name="FoundFloat" Grid.Row="1" Grid.Column="1" />
           <l:SceneArea x:Name="SceneArea" Grid.RowSpan="2" Grid.ColumnSpan="2" Visibility="{Binding IsPlan, Converter={StaticResource NotVis}}" />
         </Grid>
         </DockPanel>
@@ -694,10 +696,11 @@
           <TextBlock Text="{Binding ScaleText, Mode=OneWay}" TextWrapping="Wrap" />
         </Border>
         <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,0,12">
+          <Decorator x:Name="FoundDock" />
           <ContentControl Content="{Binding Properties}" Focusable="False" />
           <TextBlock Margin="10,10" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Text="{l:T 'Выделите устройство, участок или линию, чтобы изменить свойства.'}">
             <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" />
-              <Style.Triggers><DataTrigger Binding="{Binding Properties}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+              <Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Properties}" Value="{x:Null}" /><Condition Binding="{Binding ShownFound}" Value="{x:Null}" /></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible" /></MultiDataTrigger></Style.Triggers>
             </Style></TextBlock.Style>
           </TextBlock>
         </StackPanel></ScrollViewer>

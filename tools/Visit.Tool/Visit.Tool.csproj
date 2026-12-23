@@ -3,7 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Visit.Application/Visit.Application.csproj" />
     <ProjectReference Include="../../src/Visit.Infrastructure/Visit.Infrastructure.csproj" />
-    <PackageReference Include="bblanchon.PDFium.Win32" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
-    <PackageReference Include="bblanchon.PDFium.Linux" Condition="!$([MSBuild]::IsOSPlatform('Windows'))" />
+    <PackageReference Include="bblanchon.PDFium.Win32" />
+    <PackageReference Include="bblanchon.PDFium.Linux" />
   </ItemGroup>
 </Project>

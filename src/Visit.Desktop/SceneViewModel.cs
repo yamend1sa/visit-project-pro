@@ -32,6 +32,7 @@ public sealed partial class MainViewModel
             CenterView.Camera => Tr.T("Расчётный вид с камеры: симуляция по данным проекта."),
             _ => Tr.Text(Editor.LastChange),
         };
+        if (Found is not null) FoundMoved();
         Redraw?.Invoke();
     }
 

@@ -45,6 +45,7 @@ public class Icon : FrameworkElement
         ["cableline"] = ["L M5 25h12v-16h10", "A M2 22h6v6h-6z M14 22h6v6h-6z M14 6h6v6h-6z M24 6h6v6h-6z"],
         ["shaft"] = ["L M3 9h9 M20 9h9 M3 23h9 M20 23h9", "K M16 4v24 M11 9l5 -5l5 5 M11 23l5 5l5 -5"],
         ["wall"] = ["L M3 9h26 M3 23h26", "K M4 22l12 -12 M12 22l12 -12 M20 22l8 -8"],
+        ["findwalls"] = ["L M9 29h-6v-26h26v7 M15 3v7 M3 15h5", "K M12 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z M24 24l5 5"],
         ["door"] = ["L M3 27h6 M23 27h6 M9 27v-20", "K M9 7a20 20 0 0 1 16 18"],
         ["window"] = ["L M3 9h4v14h-4 M29 9h-4v14h4", "K M7 11h18v10h-18z M7 16h18"],
         ["pillar"] = ["F M10 10h12v12h-12z", "K M16 2v5 M16 25v5 M2 16h5 M25 16h5"],

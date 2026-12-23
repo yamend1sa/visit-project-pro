@@ -127,6 +127,15 @@ public static class PlanImages
         return (stream.ToArray(), ow, oh);
     }
 
+    /// <summary>Точки снимка для поиска стен, 0xAARRGGBB.</summary>
+    public static (uint[] Pixels, int Width, int Height) Pixels(byte[] data)
+    {
+        var source = new FormatConvertedBitmap(Decode(data, 9000), PixelFormats.Bgra32, null, 0);
+        var pixels = new uint[source.PixelWidth * source.PixelHeight];
+        source.CopyPixels(pixels, source.PixelWidth * 4, 0);
+        return (pixels, source.PixelWidth, source.PixelHeight);
+    }
+
     public static BitmapSource ToBitmap(PageImage p)
     {
         var b = BitmapSource.Create(p.Width, p.Height, 96, 96, PixelFormats.Bgr32, null, p.Bgra, p.Width * 4);

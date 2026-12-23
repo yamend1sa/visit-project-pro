@@ -10,7 +10,11 @@ using Visit.Core;
 
 namespace Visit.Infrastructure;
 
-public sealed record CadPath(string Layer, Point2[] Points);
+/// <param name="Source">Имена блоков от внешнего к внутреннему через «/», у размеров — <see cref="CadPath.Size"/>.</param>
+public sealed record CadPath(string Layer, Point2[] Points, string? Source = null)
+{
+    public const string Size = "*размер";
+}
 public sealed record CadText(string Layer, Point2 At, double Height, double RotationDeg, string Value);
 
 /// <summary>
@@ -42,7 +46,7 @@ public static class CadImport
         }
         var (unit, note) = metersPerUnit is { } given ? (given, "задано инженером") : Unit(doc.Header.InsUnits);
         var c = new Collector();
-        foreach (var e in doc.Entities) c.Add(e, null, 0);
+        foreach (var e in doc.Entities) c.Add(e, null, 0, null);
         foreach (var layout in doc.Layouts.Where(l => l.IsPaperSpace && l.AssociatedBlock is not null))
         {
             int n = layout.AssociatedBlock.Entities.Count(e => e is not Viewport);
@@ -84,8 +88,9 @@ public static class CadImport
         public void Lose(string what, int count = 1) => Losses[what] = Losses.GetValueOrDefault(what) + count;
 
         /// <param name="blockLayer">Слой вставки: объекты блока на слое 0 принимают его.</param>
-        public void Add(Entity e, string? blockLayer, int depth)
+        public void Add(Entity e, string? blockLayer, int depth, string? source)
         {
+            void Path(string layer, IEnumerable<XYZ> points) => this.Path(layer, points, source);
             string layer = e.Layer?.Name ?? "0";
             if (layer == "0" && blockLayer is not null) layer = blockLayer;
             if (e.IsInvisible) { Lose("Скрытые объекты"); return; }
@@ -110,28 +115,60 @@ public static class CadImport
                         Text(layer, new XYZ(x.InsertPoint.X + down * Math.Sin(x.Rotation), x.InsertPoint.Y - down * Math.Cos(x.Rotation), 0), x.Height, x.Rotation, t);
                     }
                     break;
-                case Insert x: Block(x, layer, depth); break;
-                case Dimension x when x.Block is { } b: foreach (var inner in b.Entities) Add(inner, layer, depth + 1); break;
+                case MLine x: foreach (var edge in Lines(x)) Path(layer, edge); break;
+                case Insert x: Block(x, layer, depth, source); break;
+                case Dimension x when x.Block is { } b: foreach (var inner in b.Entities) Add(inner, layer, depth + 1, CadPath.Size); break;
                 case Point: Lose("Точки (POINT)"); break;
                 default: Lose($"{e.ObjectName}"); break;
             }
         }
 
-        private void Block(Insert x, string layer, int depth)
+        private void Block(Insert x, string layer, int depth, string? source)
         {
             if (x.Block is null || depth >= MaxDepth) { Lose("Вставка блока (INSERT)"); return; }
             if ((x.Block.BlockEntity.Flags & (BlockTypeFlags.XRef | BlockTypeFlags.XRefOverlay)) != 0) { Lose($"Внешняя ссылка «{x.Block.Name}»"); return; }
             if (x.IsMultiple) Lose("Повторы массива блоков (MINSERT)", x.RowCount * x.ColumnCount - 1);
             var t = x.GetTransform();
+            source = source is null ? x.Block.Name : $"{source}/{x.Block.Name}";
             foreach (var inner in x.Block.Entities)
             {
                 if (inner is AttributeDefinition) continue;
                 Entity copy;
                 try { copy = (Entity)inner.Clone(); copy.Layer = (Layer?)inner.Layer?.Clone(); copy.ApplyTransform(t); }
                 catch (Exception e) when (e is NotImplementedException or NotSupportedException or InvalidOperationException) { Lose($"{inner.ObjectName} внутри блока"); continue; }
-                Add(copy, layer, depth + 1);
+                Add(copy, layer, depth + 1, source);
             }
             foreach (var a in x.Attributes.Where(a => !a.IsInvisible)) Text(layer, a.InsertPoint, a.Height, a.Rotation, a.Value);
+        }
+
+        /// <summary>Мультилиния — стена из нескольких параллельных линий; вырезанные в ней проёмы остаются разрывами.</summary>
+        private static IEnumerable<List<XYZ>> Lines(MLine m)
+        {
+            var v = m.Vertices;
+            bool closed = m.Flags.HasFlag(MLineFlags.Closed);
+            int elements = v.Count == 0 ? 0 : v.Min(x => x.Segments.Count);
+            static XYZ On(MLine.Vertex x, int i) => x.Position + x.Miter * (x.Segments[i].Parameters.Count > 0 ? x.Segments[i].Parameters[0] : 0);
+            for (int i = 0; i < elements; i++)
+                for (int k = 0; k < (closed ? v.Count : v.Count - 1); k++)
+                {
+                    XYZ a = On(v[k], i), b = On(v[(k + 1) % v.Count], i), along = v[k].Direction;
+                    double length = Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
+                    // Дальше в параметрах — начала и концы видимых участков вдоль линии.
+                    var cuts = v[k].Segments[i].Parameters.Skip(1).ToList();
+                    if (cuts.Count == 0) cuts.Add(0);
+                    for (int c = 0; c < cuts.Count; c += 2)
+                    {
+                        double to = c + 1 < cuts.Count ? Math.Min(cuts[c + 1], length) : length;
+                        if (to > cuts[c]) yield return [a + along * cuts[c], to < length ? a + along * to : b];
+                    }
+                }
+            if (closed || elements < 2) yield break;
+            // Торцы: без них стена осталась бы открытой.
+            foreach (var end in new[] { v[0], v[^1] })
+            {
+                var row = Enumerable.Range(0, elements).Select(i => (At: end.Segments[i].Parameters.FirstOrDefault(), P: On(end, i))).OrderBy(x => x.At).ToList();
+                yield return [row[0].P, row[^1].P];
+            }
         }
 
         private static List<XYZ> Polyline(IPolyline p)
@@ -158,12 +195,12 @@ public static class CadImport
         private static XYZ Location(IVertex v) => new(v.Location[0], v.Location[1], 0);
         private static List<XYZ> Closed(IEnumerable<XYZ> p) { var l = p.ToList(); if (l.Count > 0) l.Add(l[0]); return l; }
 
-        private void Path(string layer, IEnumerable<XYZ> points)
+        private void Path(string layer, IEnumerable<XYZ> points, string? source)
         {
             Point2[] p = [.. points.Select(v => new Point2(v.X, v.Y))];
             if (p.Length < 2 || p.Any(v => !double.IsFinite(v.X) || !double.IsFinite(v.Y))) { Lose("Объекты без размеров"); return; }
             _points += p.Length;
-            Paths.Add(new(layer, p));
+            Paths.Add(new(layer, p, source));
             Layers[layer] = Layers.GetValueOrDefault(layer) + 1;
         }
 

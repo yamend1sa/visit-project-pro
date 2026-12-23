@@ -40,10 +40,11 @@ public partial class MainWindow
         var set = C(Tr.T("Выпустить комплект"), "releaseset", OnReleaseSet);
         var fit = C(Tr.T("Показать целиком"), "fit", OnFit, "fit");
         var import = C(Tr.T("Загрузить план…"), "import", OnImport, "import", Tr.T("PDF, DWG, DXF, JPG или PNG"));
+        var walls = C(Tr.T("Найти стены"), "findwalls", OnFindWalls, "findWalls", Tr.T("Найти на подложке стены, двери и окна. Найденное сначала показывается для проверки"));
 
         r.Add(Tr.T("Главная"),
             r.Group(Tr.T("Правка"), "cursor", r.Big(T(Tool.Select)), r.Small(C(Tr.T("Копировать"), "copy", OnCopy, "copy"), C(Tr.T("Вставить"), "paste", OnPaste, "paste"), C(Tr.T("Удалить"), "trash", OnDelete, "delete"))),
-            r.Group(Tr.T("План"), "import", r.Big(import)),
+            r.Group(Tr.T("План"), "import", r.Big(import), r.Big(walls)),
             r.Group(Tr.T("Оборудование"), "camera", [.. Bigs(Tool.Camera, Tool.Cabinet, Tool.Switch), r.Small(Smalls(Tool.Socket, Tool.AccessPoint, Tool.Recorder))]),
             r.Group(Tr.T("Трассы"), "cableline", [.. Bigs(Tool.Auto, Tool.Tray, Tool.Line), RouteFields()]),
             r.Group(Tr.T("Измерения"), "ruler", r.Small(Smalls(Tool.Calibrate, Tool.Check, Tool.Ruler))),
@@ -57,7 +58,7 @@ public partial class MainWindow
             r.Group(Tr.T("Другие системы"), "reader", r.Small(Smalls(Tool.Reader, Tool.DoorPhone, Tool.FireDetector, Tool.MotionDetector, Tool.Speaker, Tool.Phone, Tool.PowerPoint))));
 
         r.Add(Tr.T("Здание"),
-            r.Group(Tr.T("План"), "import", r.Big(import), r.Small(C(Tr.T("Повернуть на 90°"), "rotate", OnRotate), C(Tr.T("Масштаб чертежа 1:N…"), "scale", OnDrawingScale), C(Tr.T("Исправить перспективу фото"), "perspective", OnPerspective))),
+            r.Group(Tr.T("План"), "import", r.Big(import), r.Big(walls), r.Small(C(Tr.T("Повернуть на 90°"), "rotate", OnRotate), C(Tr.T("Масштаб чертежа 1:N…"), "scale", OnDrawingScale), C(Tr.T("Исправить перспективу фото"), "perspective", OnPerspective))),
             r.Group(Tr.T("Этажи"), "floors", r.Big(C(Tr.T("Добавить этаж…"), "addfloor", OnAddFloor)), r.Small(C(Tr.T("Добавить здание или территорию…"), "building", OnAddBuilding), C(Tr.T("Свойства этажа и здания…"), "adjust", OnEditFloor), C(Tr.T("Удалить пустой этаж"), "floordel", OnDeleteFloor))),
             r.Group(Tr.T("Помещения и зоны"), "room", [.. Bigs(Tool.Wall, Tool.Room), r.Small(Smalls(Tool.Door, Tool.Window, Tool.Column, Tool.Stairs, Tool.Forbidden, Tool.Passage))]),
             r.Group(Tr.T("Обзор и Wi-Fi"), "zone", [.. Bigs(Tool.Zone), r.Small(Smalls(Tool.Obstacle, Tool.WifiPoint))]),

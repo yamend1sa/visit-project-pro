@@ -246,6 +246,7 @@ public sealed partial class MainViewModel : ObservableObject
         Selection = default;
         Tool = Tool.Select;
         CameraId = null;
+        Found = null;
         FloorId = State.Floors.Values.MinBy(f => f.Order)!.Id;
         CableTypeId = State.CableTypes.Values.MinBy(c => c.Order)!.Id;
         TrayTypeId = State.TrayTypes.Values.OrderBy(t => t.Order).Select(t => t.Id).FirstOrDefault();
@@ -380,6 +381,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             RefreshTable();
             RefreshEstimate();
+            FollowFound();
         }
         RefreshCameras();
         OnPropertyChanged(nameof(Title));
@@ -453,6 +455,7 @@ public sealed partial class MainViewModel : ObservableObject
             _ => false,
         };
         if (!here) Selection = default;
+        if (Found is not null) FoundMoved();
         PlanChanged();
     }
 

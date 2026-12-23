@@ -13,7 +13,7 @@ namespace Visit.Desktop;
 public sealed record PlanPlace(double Scale, Vector Offset);
 
 /// <summary>Редактор плана: подложка, устройства, трассы и инструменты мыши.</summary>
-public sealed class PlanView : FrameworkElement
+public sealed partial class PlanView : FrameworkElement
 {
     private const double DeviceRadius = 14, NodeRadius = 8, SegmentDistance = 6, DragThreshold = 4;
 
@@ -48,6 +48,7 @@ public sealed class PlanView : FrameworkElement
         {
             if (tool != vm.Tool) { tool = vm.Tool; Reset(); }
             Cursor = tool == Tool.Select ? Cursors.Arrow : Cursors.Cross;
+            _under = null;
             InvalidateVisual();
         };
     }
@@ -120,16 +121,19 @@ public sealed class PlanView : FrameworkElement
         Look(_scale, new(ActualWidth / 2 - at.X * _scale, ActualHeight / 2 - at.Y * _scale));
     }
 
+    /// <summary>На плане что-то рисуют, измеряют или перетаскивают.</summary>
+    public bool IsBusy => _route.Count > 0 || _points.Count > 0 || _dragFrom is not null || _frame is not null;
+
     /// <summary>Прерывает рисование. Возвращает false, если прерывать нечего.</summary>
     public bool Reset()
     {
-        bool active = _route.Count > 0 || _points.Count > 0 || _dragFrom is not null || _frame is not null;
+        bool active = IsBusy;
         _route.Clear();
         _points.Clear();
         if (_dragging) _vm.Editor.CancelPreview();
         _dragging = false;
         _dragFrom = _frame = null;
-        (_moving, _toggle) = (null, default);
+        (_moving, _toggle, _press) = (null, default, null);
         InvalidateVisual();
         return active;
     }
@@ -283,6 +287,7 @@ public sealed class PlanView : FrameworkElement
 
         switch (_vm.Tool)
         {
+            case Tool.Select when Review is not null: FoundDown(); break;
             case Tool.Select:
                 var hit = Hit(_mouse);
                 bool several = (Keyboard.Modifiers & (ModifierKeys.Shift | ModifierKeys.Control)) != 0, item = hit.Kind is SelectionKind.Device or SelectionKind.PlanObject;
@@ -375,11 +380,13 @@ public sealed class PlanView : FrameworkElement
         }
         else if (_route.Count > 0 || _points.Count > 0) InvalidateVisual();
         _mouse = p;
+        FoundHover(p);
     }
 
     protected override void OnMouseUp(MouseButtonEventArgs e)
     {
         _panFrom = null;
+        FoundUp(e.GetPosition(this));
         if (_frame is { } corner)
         {
             _frame = null;
@@ -422,7 +429,7 @@ public sealed class PlanView : FrameworkElement
         _dragging = false;
         _dragFrom = _frame = null;
         _panFrom = null;
-        (_toggle, _moving) = (default, null);
+        (_toggle, _moving, _press) = (default, null, null);
         InvalidateVisual();
     }
 
@@ -431,6 +438,7 @@ public sealed class PlanView : FrameworkElement
     {
         InvalidateVisual();
         if (r.Width < DragThreshold && r.Height < DragThreshold) return;
+        if (Review is { } found) { FoundFrame(found, r); return; }
         var g = _vm.Picked;
         var replaced = Replaced();
         _vm.Pick(new(g.Devices.Union(Shown().Where(d => _vm.IsVisible(d.D) && r.Contains(DevicePoint(d.D, d.At, replaced))).Select(d => d.D.Id)),
@@ -474,6 +482,8 @@ public sealed class PlanView : FrameworkElement
             _vm.Selection = new(SelectionKind.Line, id);
     }
 
+    /// <summary>Масштаб плана задан известным размером.</summary>
+    public Action? ScaleSet { get; set; }
     /// <summary>Двойной щелчок по шкафу.</summary>
     public Action<Guid>? RackRequested { get; set; }
     /// <summary>Запрос вариантов трассы: первое и последнее устройства.</summary>
@@ -566,6 +576,7 @@ public sealed class PlanView : FrameworkElement
         if (!_vm.Try(Tr.T("Калибровка"), s => PlanGeometry.Calibrate(s, plan.Id, a, b, meters), movesPins: true)) return;
         _vm.Tool = Tool.Select;
         Fit();
+        ScaleSet?.Invoke();
     }
 
     private void AddBend(Guid segmentId, Point2 at)
@@ -582,6 +593,7 @@ public sealed class PlanView : FrameworkElement
             else if (!Reset()) _vm.Tool = Tool.Select;
             return;
         }
+        if (Review is { } found) { FoundMenu(found); return; }
         var hit = Hit(_mouse);
         bool grouped = _vm.Group.Count > 0 && _vm.IsSelected(hit.Kind, hit.Id);
         if (!grouped) _vm.Selection = hit;
@@ -690,6 +702,7 @@ public sealed class PlanView : FrameworkElement
         bool coverage = _vm.ShowCoverage && _vm.Phase != Phase.Before;
         if (coverage) DrawCoverage(dc);
         foreach (var o in S.PlanObjects.Values.Where(o => o.FloorId == _vm.FloorId && (_vm.ShowBuilding || _vm.Conflicts.Contains(o.Id))).OrderBy(o => Layer(o.Kind))) DrawObject(dc, o, _vm.IsSelected(SelectionKind.PlanObject, o.Id));
+        DrawFound(dc);
         if (_vm.Plan is { } scaled)
             foreach (var c in scaled.Checks)
             {

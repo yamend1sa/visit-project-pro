@@ -35,6 +35,7 @@ public partial class MainWindow
         // Итоги видны всегда: под таблицами, а без них — в строке состояния.
         TotalsLine.Visibility = bottom ? Visibility.Collapsed : Visibility.Visible;
         TablePanel.Visibility = bottom ? Visibility.Visible : Visibility.Collapsed;
+        HostFound(right);
         WideButton.ToolTip = _wide ? Tr.T("Показать план (F6)") : Tr.T("Скрыть план и показать таблицу на всё окно (F6)");
         WideIcon.Kind = _wide ? "down" : "wide";
         LimitPanels();
@@ -48,6 +49,16 @@ public partial class MainWindow
         double side = Math.Max(200, (Panels.ActualWidth - PlanWidth - 10) / 2);
         ToolColumn.MaxWidth = PropertyColumn.MaxWidth = side;
         TableRow.MaxHeight = _wide ? double.PositiveInfinity : Math.Max(100, Panels.ActualHeight - PlanHeight - 3);
+    }
+
+    // Найденное проверяют в колонке свойств. Если она скрыта, панель встаёт поверх плана.
+    private void HostFound(bool docked)
+    {
+        var (to, from) = docked ? (FoundDock, FoundFloat) : (FoundFloat, FoundDock);
+        if (to.Child == _found) return;
+        from.Child = null;
+        to.Child = _found;
+        _found.Docked = docked;
     }
 
     private void OnPanelsSize(object sender, SizeChangedEventArgs e) => LimitPanels();
@@ -174,6 +185,9 @@ public partial class MainWindow
 
     private readonly List<(Key Key, ModifierKeys Modifiers, bool InField, Action Run)> _keys = [];
 
+    /// <summary>На плане проверяют найденные стены: Enter добавляет их, Esc закрывает предложение.</summary>
+    private bool Reviewing => _vm is { Tool: Tool.Select, IsPlan: true, ShownFound: not null };
+
     private void BindKeys()
     {
         var none = new RoutedEventArgs();
@@ -185,12 +199,18 @@ public partial class MainWindow
             ["duplicate"] = () => OnDuplicate(this, none), ["selectAll"] = () => OnSelectAll(this, none),
             // В расчётном виде объекты не выделяются, поэтому и не удаляются.
             ["delete"] = () => { if (!_vm.IsCamera) _vm.DeleteSelected(); },
-            ["cancel"] = () => { if (PlanArea.Reset()) return; if (_vm.Tool != Tool.Select) _vm.Tool = Tool.Select; else _vm.Selection = default; },
-            ["finish"] = PlanArea.Finish, ["backPoint"] = PlanArea.RemoveLastPoint,
+            ["cancel"] = () =>
+            {
+                if (PlanArea.Reset()) return;
+                if (_vm.Tool != Tool.Select) _vm.Tool = Tool.Select;
+                else if (Reviewing) _vm.CancelFound();
+                else _vm.Selection = default;
+            },
+            ["finish"] = () => { if (Reviewing) _vm.AcceptFound(); else PlanArea.Finish(); }, ["backPoint"] = PlanArea.RemoveLastPoint,
             ["fit"] = FitView, ["model"] = () => OnToggleModel(this, none), ["camera"] = () => OnCameraView(this, none), ["wide"] = () => OnWideTable(this, none),
             ["grid"] = () => OnGrid(this, none), ["rulers"] = () => OnRulers(this, none), ["ortho"] = () => OnOrtho(this, none),
             ["leftPanel"] = () => OnLeftPanel(this, none), ["rightPanel"] = () => OnRightPanel(this, none), ["bottomPanel"] = () => OnBottomPanel(this, none),
-            ["import"] = () => OnImport(this, none), ["catalog"] = () => OnCatalog(this, none), ["check"] = () => OnCheckProject(this, none), ["help"] = () => OnHotKeys(this, none), ["command"] = Commands.Begin,
+            ["import"] = () => OnImport(this, none), ["findWalls"] = () => OnFindWalls(this, none), ["catalog"] = () => OnCatalog(this, none), ["check"] = () => OnCheckProject(this, none), ["help"] = () => OnHotKeys(this, none), ["command"] = Commands.Begin,
         };
         foreach (var k in HotKeys.All)
         {
@@ -226,7 +246,7 @@ public partial class MainWindow
         bool written = Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.Z or Key.Y && focus is TextBox field && field.GetBindingExpression(TextBox.TextProperty) is { IsDirty: false };
         if (found.Run is null || typing && !found.InField && !written) return;
         // Кнопка нажимается клавишей Enter; таблица сама копирует и выделяет строки.
-        if (e.Key == Key.Enter && _vm.Tool == Tool.Select) return;
+        if (e.Key == Key.Enter && _vm.Tool == Tool.Select && !(Reviewing && (PlanArea.IsKeyboardFocused || _found.IsKeyboardFocusWithin && focus is not ButtonBase))) return;
         if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.C or Key.A && focus is DependencyObject at && InTable(at)) return;
         e.Handled = true;
         found.Run();

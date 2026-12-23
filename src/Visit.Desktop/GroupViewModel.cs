@@ -5,7 +5,7 @@ namespace Visit.Desktop;
 
 /// <summary>Вид проекта, к которому возвращается его вкладка.</summary>
 public sealed record ViewState(Guid FloorId, CenterView View, bool WholeBuilding, Guid? CameraId, double RouteHeight, Guid CableTypeId, Guid TrayTypeId, bool Underlay, bool Building, bool Coverage, bool Status,
-    Phase Phase, bool[] Layers, Guid EditionId, Selection Selection, Group Group, IReadOnlySet<Guid> Conflicts, CheckReport? Report, Dictionary<DeviceType, EquipmentModel> Models);
+    Phase Phase, bool[] Layers, Guid EditionId, Selection Selection, Group Group, IReadOnlySet<Guid> Conflicts, CheckReport? Report, Dictionary<DeviceType, EquipmentModel> Models, FoundPlan? Found);
 
 /// <summary>Выделенная группа, буфер обмена и смена открытого проекта.</summary>
 public sealed partial class MainViewModel
@@ -106,7 +106,7 @@ public sealed partial class MainViewModel
     // ---------- Смена проекта ----------
 
     public ViewState Capture() => new(FloorId, View, WholeBuilding, CameraId, RouteHeight, CableTypeId, TrayTypeId, ShowUnderlay, ShowBuilding, ShowCoverage, ShowStatus,
-        Phase, [.. Layers.Select(l => l.Visible)], EditionId, Selection, Group, Conflicts, Report, new(LastModels));
+        Phase, [.. Layers.Select(l => l.Visible)], EditionId, Selection, Group, Conflicts, Report, new(LastModels), Found);
 
     /// <summary>Показывает открытый проект таким, каким его оставили. Вид 3D включается последним: сцена строится один раз.</summary>
     public void Open(ProjectEditor editor, string? path, bool readOnly, ViewState? v)
@@ -129,5 +129,6 @@ public sealed partial class MainViewModel
         foreach (var (type, m) in v.Models) LastModels[type] = m;
         if (v.Selection.Kind == SelectionKind.Group) Pick(v.Group); else Selection = v.Selection;
         CameraId = v.CameraId;
+        Found = v.Found;
     }
 }

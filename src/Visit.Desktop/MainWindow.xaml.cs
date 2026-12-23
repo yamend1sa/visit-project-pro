@@ -46,6 +46,7 @@ public partial class MainWindow : Window
         DataContext = _vm;
         PlanArea.Bind(_vm);
         SceneArea.Bind(_vm);
+        _found.Bind(_vm);
         CatalogList.Bind(_vm);
         BuildRibbon();
         BindPlanField();
@@ -64,6 +65,7 @@ public partial class MainWindow : Window
         PlanArea.AutoRequested = OnAuto;
         PlanArea.PerspectiveRequested = OnCorners;
         PlanArea.RackRequested = OpenRack;
+        PlanArea.ScaleSet = FindFirstWalls;
         foreach (var (code, name) in Phrases.Languages)
         {
             var item = new MenuItem { Header = name, IsChecked = code == Tr.Language };
@@ -123,6 +125,7 @@ public partial class MainWindow : Window
             _vm.Try(Tr.T("План этажа"), s => ProjectCommands.SetPlan(s, _vm.FloorId, file, kind, 0, w, h, unit));
             PlanArea.Fit();
             _vm.Tool = unit is null ? Tool.Calibrate : Tool.Check;
+            FindFirstWalls();
         }
         catch (Exception x) when (x is VisitFileException or IOException or UnauthorizedAccessException or NotSupportedException or FileFormatException or ArgumentException)
         {
@@ -202,6 +205,7 @@ public partial class MainWindow : Window
         if (!_vm.Try(Tr.T("Масштаб чертежа"), s => PlanGeometry.SetDrawingScale(s, plan.Id, n, mm), movesPins: true)) return;
         PlanArea.Fit();
         _vm.Tool = Tool.Check;
+        FindFirstWalls();
     }
 
     private void OnPerspective(object sender, RoutedEventArgs e)

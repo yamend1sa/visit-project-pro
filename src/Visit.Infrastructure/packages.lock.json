@@ -95,7 +95,7 @@
       "visit.application": {
         "type": "Project",
         "dependencies": {
-          "Visit.Core": "[1.1.0, )"
+          "Visit.Core": "[1.1.1, )"
         }
       },
       "visit.core": {

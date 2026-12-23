@@ -684,7 +684,7 @@ ip-камера	IP camera
 Задача	Task
 Заказчик	Customer
 Заканчивается гарантия: {0}	Warranty ends: {0}
-Закончить лоток или многоугольник	Finish a tray or a polygon
+Закончить лоток или многоугольник, добавить найденные стены	Finish a tray or a polygon, add the walls found
 Закрепить положение	Pin position
 Закрепить участок	Pin segment
 Закрепление участка	Segment pinned
@@ -2968,3 +2968,44 @@ ip-камера	IP camera
 Все команды	All commands
 Начало работы	Getting started
 Файл .visit с диска или из сети	A .visit file from a disk or the network
+Найдено на подложке: {0}. Щелчок убирает или возвращает предмет, Enter — добавить на план, Esc — отменить.	Found on the underlay: {0}. Click to exclude or restore an item, Enter to add to the plan, Esc to cancel.
+Стены, двери и окна с подложки	Walls, doors and windows from the underlay
+Добавлено на план: {0}. Отменить — Ctrl+Z.	Added to the plan: {0}. Undo with Ctrl+Z.
+Найденное не добавлено, проект не изменён.	The items found were not added; the project is unchanged.
+стен {0}, дверей {1}, окон {2}	walls {0}, doors {1}, windows {2}
+Стены	Walls
+Двери	Doors
+Строгость отбора	Strictness
+Левее — больше находок, правее — только уверенные. Выбранное щелчком не меняется.	Left: more items; right: only confident ones. Items chosen by click do not change.
+Высота стен, м	Wall height, m
+Подложка и всё, что на ней стоит, повернутся: стены пойдут строго по горизонтали и вертикали.	The underlay and everything on it will turn so that the walls run exactly horizontally and vertically.
+Щелчок по предмету убирает или возвращает его. Рамка с Shift убирает всё внутри, с Ctrl — возвращает. Правая кнопка меняет дверь на окно.	Click an item to exclude or restore it. A frame with Shift excludes everything inside, with Ctrl restores it. Right-click turns a door into a window and back.
+Найдено на подложке	Found on the underlay
+Высота стен не изменена: введите число от 0,1 до 100 м.	Wall height not changed: enter a number from 0.1 to 100 m.
+Уже есть на плане и не повторяется: {0}	Already on the plan and not repeated: {0}
+Повернуть план ровно, на {0}°	Straighten the plan by {0}°
+Добавить: {0}	Add: {0}
+Для поиска стен нужен масштаб. Щёлкните два конца известного размера — поиск начнётся сам.	Finding walls needs a scale. Click both ends of a known dimension and the search will start by itself.
+Поиск стен, дверей и окон на подложке…	Finding walls, doors and windows on the underlay…
+План этажа изменился. Повторите поиск.	The floor plan has changed. Search again.
+Всё найденное уже начерчено на плане.	Everything found is already drawn on the plan.
+На подложке не нашлось стен. Начертите их инструментом «Стена» (W).	No walls were found on the underlay. Draw them with the Wall tool (W).
+Поиск стен	Find walls
+На подложке не нашлось стен.\n\nПроверьте масштаб: по нему программа отличает стену от мебели и размерных линий. Бледный или мелкий снимок лучше заменить сканом 300 точек на дюйм, PDF или DWG.\n\nСтены можно начертить вручную инструментом «Стена» (W).	No walls were found on the underlay.\n\nCheck the scale: the program uses it to tell a wall from furniture and dimension lines. Replace a pale or small picture with a 300 dpi scan, a PDF or a DWG.\n\nYou can draw walls by hand with the Wall tool (W).
+Стены, двери и окна найдены. Чтобы проверить и добавить их, нажмите «Найти стены».	Walls, doors and windows have been found. To check and add them, press Find walls.
+Поиск стен не выполнен. {0}	Finding walls failed. {0}
+Найти стены	Find walls
+Найти на подложке стены, двери и окна. Найденное сначала показывается для проверки	Find walls, doors and windows on the underlay. The items found are shown for checking first
+Возвращено: {0}.	Restored: {0}.
+Убрано: {0}.	Excluded: {0}.
+Убрать	Exclude
+Вернуть	Restore
+Это окно	This is a window
+Это дверь	This is a door
+Добавить на план	Add to the plan
+, толщина {0} м	, {0} m thick
+{0} {1}{2} · уверенность {3} %	{0} {1}{2} · confidence {3}%
+Найти стены, двери и окна	Find walls, doors and windows
+Добавлять нечего: отметьте хотя бы один предмет.	There is nothing to add: select at least one item.
+Высота стен должна быть от 0,1 до 100 м.	Wall height must be from 0.1 to 100 m.
+Найти стены, двери и окна на подложке	Find walls, doors and windows on the underlay

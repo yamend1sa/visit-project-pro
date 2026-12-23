@@ -264,13 +264,18 @@ public static class ProjectCommands
             points = [Shapes.Project(points[0], wall.Points[0], wall.Points[1]), Shapes.Project(points[1], wall.Points[0], wall.Points[1])];
             if (points[0].DistanceTo(points[1]) < 0.01) throw new DomainException("Укажите ширину проёма вдоль стены.");
         }
+        var item = NewObject(kind, floorId, s.PlanObjects.Values.Count(o => o.Kind == kind) + 1, [.. points.Take(line ? 2 : points.Count)]);
+        return (s with { PlanObjects = s.PlanObjects.Add(item.Id, item) }, item.Id);
+    }
+
+    /// <summary>Предмет плана с обычными размерами своего вида.</summary>
+    internal static PlanObject NewObject(PlanObjectKind kind, Guid floorId, int number, ImmutableArray<Point2> points)
+    {
         var (height, size) = kind switch
         {
             PlanObjectKind.Wall => (3.0, 0.2), PlanObjectKind.Door => (2.1, 0.0), PlanObjectKind.Window => (2.4, 0.0), PlanObjectKind.Passage => (3.0, 0.5), PlanObjectKind.Obstacle => (2.0, 0.0), PlanObjectKind.Zone => (1.5, 0.0), _ => (3.0, 0.0),
         };
-        int number = s.PlanObjects.Values.Count(o => o.Kind == kind) + 1;
-        var item = new PlanObject(Guid.NewGuid(), floorId, kind, $"{PlanObject.KindName(kind)} {number}", [.. points.Take(line ? 2 : points.Count)], height, size);
-        return (s with { PlanObjects = s.PlanObjects.Add(item.Id, item) }, item.Id);
+        return new(Guid.NewGuid(), floorId, kind, $"{PlanObject.KindName(kind)} {number}", points, height, size);
     }
 
     /// <summary>Номер этажа внутри здания; при нескольких зданиях — с номером здания.</summary>
