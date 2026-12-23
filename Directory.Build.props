@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.1</Version>
+    <Company>VISIT SERVICE</Company>
+    <Product>VISIT Project Pro</Product>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Единый набор платформ: иначе файлы блокировки зависят от того, запускалась ли публикация с -r. -->
+    <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+    <!-- В DLL и PDB не должно быть папок сборочной машины. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/visit/</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

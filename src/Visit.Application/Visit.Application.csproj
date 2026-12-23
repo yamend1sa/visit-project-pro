@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Visit.Core/Visit.Core.csproj" /></ItemGroup>
+  <!-- Словари языков: русский текст, табуляция, перевод. Дополняются без изменения кода. -->
+  <ItemGroup><EmbeddedResource Include="Language/*.tsv" LogicalName="%(Filename)%(Extension)" WithCulture="false" /></ItemGroup>
+</Project>

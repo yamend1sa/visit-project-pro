@@ -1,0 +1,237 @@
+# Правила обёртки и проверки словарей. Виды строк описаны в Rules.cs.
+
+# Документы, чертежи и таблицы для выгрузки выпускаются на русском языке
+русское	Documents.cs	*		печатные документы
+русское	Sheets.cs	*		чертежи
+русское	Drawings.cs	*		чертежи
+русское	ReportFiles.cs	*		печатные документы
+русское	ProjectSet.cs	*		печатные документы
+русское	Tables.cs	*		таблицы CSV
+русское	Phrases.cs	*		разбор словаря
+русское	Benchmark.cs	*		отчёт о замере
+русское	SelfCheck.cs	*		отчёт самопроверки
+русское	Quality.cs	*		отчёт о качестве помощника
+словарь	Documents.cs	Оборудование
+словарь	Documents.cs	Материалы
+словарь	Documents.cs	Работы
+словарь	Documents.cs	Прочее
+словарь	Drawings.cs	/^(\{0\}\{1\} Мбит\/с\{2\}|\{0\} из | — перегрузка|скорость неизвестна)$/
+словарь	Drawings.cs	порт {0} → порт {1}
+словарь	Command.cs	/^(вправо|влево|вверх|вниз|по часовой стрелке|против часовой стрелки|не задан)$/
+словарь	Brief.cs	/^(помещение не указано|на плане)$/
+словарь	Tables.cs	/^(Кабельный журнал|Лотки|Материалы|Раскрой|Замечания|Внутренняя смета|Закупка|Оборудование|Потребность в оборудовании|Порты|Архив|не выбран|предел не задан|\{0\} из \{1\})$/
+словарь	ProjectSet.cs	/^(Для |Титульный|Пояснительная записка|Поэтажные|Схемы|Структурная|Коммутация|Сборка|Кабельный журнал|IP-адреса|Спецификация|Ведомость|Смета|Коммерческое предложение|Акт выполненных работ|Исполнительн[а-я]+ (кабельный|ведомость|схемы)|в (проекте|смете) н|сначала создайте|фактические данные)[^№{}]*$/
+словарь	Quality.cs	/^(Команды|Задания|Вопросы|Планы|Голос): \{0\} из \{1\}$/
+словарь	Quality.cs	/^(Файл набора|В каталоге нет модели)/
+
+# Разбор русских команд и заданий: слова, числа, примеры
+русское	Words.cs	*		слова команд
+русское	Command.cs	/^[а-яё3° ]+$/		слова команд
+русское	Brief.cs	/^[а-яё ]+$/		слова задания
+русское	Brief.cs	/^[,(|\\]/		разбор задания
+русское	Brief.cs	{0} {1} в {2}		разбор задания
+русское	Command.cs	/^(Покажи|Поставь|Перенеси|Поверни|Объясни|Архив \d+ дней|Высота \{0\} \{1\} метра)/		готовая команда
+русское	Command.cs	/^(проверка|шт)$/		слова команд
+русское	Brief.cs	/^Поставь \{0\}/		готовая команда
+русское	PlanReader.cs	/\\[sd]|^(мм|см|м)$/		разбор надписей плана
+русское	Assistant.cs	/^(Ты |На изображении|Прочитай надпись|Факты из расчёта|метр$|градус$|день$|сутки$|недел$|месяц$|полметра$|\{0\}Просьба)/		задание модели
+русское	Assistant.cs	/^(Этажи|Помещения|Устройства|Выделено): \{0\}\.$/		задание модели
+русское	WhisperSpeech.cs	/^Команды проектировщику/		подсказка распознаванию речи
+русское	Quality.cs	набор.json		имя файла
+
+# Чтение файлов: заголовки столбцов и слова в ячейках
+русское	Modernization.cs	*	string[] Headers	столбцы Excel
+русское	Modernization.cs	/^[а-яё. №-]+$/	["	слова в ячейках Excel
+русское	Modernization.cs	/^[а-яё. №-]+$/	"	слова в ячейках Excel
+словарь	Modernization.cs	/^(модель|модель не выбрана|мощность PoE|предел PoE на порт|общий бюджет PoE|название|место|источник|состояние|работа|идентификатор)$/
+русское	Pricing.cs	/^[а-яё. ,₸]+$/	["	слова в ячейках Excel
+русское	Pricing.cs	/^[а-яё. ,₸]+$/	 or "	слова в ячейках Excel
+русское	Pricing.cs	/^[а-яё. ,₸]+$/	Find(	столбцы Excel
+русское	Pricing.cs	/^(валюта|дата|курс|единиц|направление|шт|Кабель )$/		столбцы Excel
+словарь	Pricing.cs	/^(нет в прайсах|найдено|только аналоги|нужен выбор|загрузится|нет цены|нет артикула и наименования)$/
+русское	Xlsx.cs	/^(да|нет)$/		значение ячейки
+русское	EngineeringCommands.cs	Оборудование объекта.xlsx		имя файла
+русское	EngineeringCommands.cs	Оборудование	Xlsx.Write(	шаблон Excel читается по-русски
+русское	EngineeringCommands.cs	*	"ОБР-1"	шаблон Excel читается по-русски
+русское	CrmStore.cs	/^(crm до обновления|\{0\} до восстановления)/		имя файла
+русское	ClientFileCheck.cs	Страница{0}из{1}		текст документа
+
+# Содержимое проекта и каталога: пишется в файл, попадает в документы и правится пользователем
+русское	CatalogSeed.cs	*		тестовый каталог
+русское	Catalogs.cs	*	new(Guid	начальные справочники
+русское	Catalogs.cs	*	Cable(	начальные справочники
+русское	Catalogs.cs	*	Tray(	начальные справочники
+русское	Catalogs.cs	*	Norm(	начальные справочники
+русское	EstimateEditor.cs	*	Rate("	начальные расценки
+русское	EstimateEditor.cs	*	Rule("	начальные условия
+русское	EstimateEditor.cs	*	Usual = [	названия вариантов
+русское	EstimateEditor.cs	/^(Стандарт|справочник проекта)$/		данные варианта
+русское	Equipment.cs	*	(RuleKey.	источники правил
+русское	Equipment.cs	*	dori =	источники правил
+русское	Equipment.cs	/^(Базовый|Видеонаблюдение|Предварительный)$/		начальный профиль
+русское	Catalogs.cs	/^(типовая норма, уточните|канал Ethernet.*)$/		источник норматива
+русское	Archive.cs	/^(пн|вт|ср|чт|пт|сб|вс|пн-пт |ежедневно)$/		запись расписания
+русское	Model.cs	*		начальный проект
+русское	Materials.cs	/^(Кабель \{0\}|м|шт|Лоток, тип не задан|Патч-корд.*|Поправка к удалённой позиции)$/		наименование позиции, попадает в документы
+русское	Estimate.cs	/^(Кабель \{0\}|м|шт|НДС|\{0\}, модель не выбрана)$/		наименование позиции, попадает в документы
+русское	ProjectDatabase.cs	/TABLE/		запрос к базе
+русское	Scene3D.cs	наполь		признак шкафа в карточке
+русское	CrmEditor.cs	/^(трансп|достав|проезд)$/		признак транспортной затраты
+
+русское	Properties.cs	кабель	StartsWith(	сравнение с текстом ядра
+русское	RackWindow.cs	перегрузка	EndsWith(	сравнение с текстом ядра
+
+# Окно: значения, которые становятся данными проекта, именами файлов и записями журнала
+русское	*	Новый проект	CreateNew(	имя проекта
+русское	Projects.cs	Новый проект	const	имя проекта
+русское	Panels.cs	/^(Окна|Инструменты|Проекты|Вид)$/		разделы списка клавиш
+русское	Language.cs	Переходы	const	сравнение с текстом ядра
+русское	Palette.cs	*		ошибка в коде
+русское	MainWindow.xaml.cs	/^(Этаж|Корпус) (\{0\}|1)$/		имя по умолчанию
+русское	CatalogWindow.cs	/^(Новая модель| — копия|\{0\} №\{1\})$/	Insert(	имя модели
+русское	EstimateCommands.cs	/^(Стандарт|Вариант \{0\})$/		имя варианта
+русское	EstimateCommands.cs	Налог	TaxName =	название налога в КП
+русское	EstimateCommands.cs	шт		единица в КП
+русское	EstimateCommands.cs	/^(файл|прайс) \{0\}/		источник цены
+русское	EngineeringCommands.cs	файл {0}		источник характеристик
+русское	EstimateTables.cs	/^(вручную \{0\}|шт|рейс)$/		источник цены и единицы
+русское	EstimateTables.cs	Монтаж	["1",	название задачи по умолчанию
+русское	TableDialog.cs	шт	["",	единица
+русское	EngineeringTables.cs	Основной		имя потока
+русское	CrmFinancePages.cs	без НДС		название налога
+русское	CrmFinancePages.cs	/^(Аванс|После сдачи)$/		этапы договора
+русское	CrmFinancePages.cs	Этап	, "", ""], rows	название этапа
+русское	EstimateCommands.cs	/^(Рабочая редакция|Редакция \{0\})$/	string edition	надпись в документах
+русское	CrmCommands.cs	/^(Рабочая редакция|Редакция \{0\}|Рабочая редакция после ред. \{0\})$/	string edition	надпись в документах
+русское	*	/черновик/	SafeName(	имя папки
+русское	EstimateCommands.cs	*	Releases.SafeName(	имя файла
+русское	EstimateCommands.cs	Сравнение вариантов	Releases.Build(	имя файла
+русское	*	/проверка копии/		имя папки
+русское	*	/^(Новый клиент|Новый объект)/	Name =	имя по умолчанию
+русское	AiDialogs.cs	Качество помощника.txt		имя файла
+русское	MainWindow.xaml.cs	Замер {0}.txt		имя файла
+русское	CrmBackup.cs	/^База клиентов \{0\}\.visitcrm$/		имя файла
+данные	EstimateCommands.cs	*	string title = c.Document switch	журнал выпусков
+данные	EstimateCommands.cs	/^(все варианты|внутренний документ)$/		журнал выпусков
+данные	CrmCommands.cs	/^(Комплект \{0\}|без сметы|внутренний комплект, не для заказчика)$/		журнал выпусков
+данные	CrmWindow.cs	/^(Заявка|Звонок|Встреча|Письмо|Другое)$/		вид обращения в базе
+вызов	*	Apply
+вызов	*	Commit
+вызов	*	_store.Apply
+вызов	*	Form
+
+# Окно: тексты расчётного ядра, которые переводятся при показе
+ядро	*	EquipmentEditor.TypeName()
+ядро	*	ProjectCommands.TypeName()
+ядро	*	TrayType.KindName()
+ядро	*	CostEntry.KindName()
+ядро	*	Site.StatusName()
+ядро	*	ProjectSet.AudienceName()
+ядро	*	ProjectSet.Name()
+ядро	*	Coverage.LevelName()
+ядро	*	Archive.CodecName()
+ядро	*	Archive.Show()
+ядро	*	Archive.RaidName()
+ядро	*	MaterialNorm.BasisName()
+ядро	*	Systems.Name()
+ядро	*	Statuses.Name()
+ядро	*	ClientOffer.SectionName()
+ядро	*	AutoRoute.ModeName()
+ядро	*	PlanObject.KindName()
+ядро	*	Tables.PortText()
+ядро	*	Tables.LimitText()
+ядро	*	e.Message
+ядро	*	x.Message
+ядро	*	issue.Reason
+ядро	*	issue.Fact
+ядро	*	issue.Limit
+ядро	CatalogWindow.cs	info.Unit
+ядро	CatalogWindow.cs	info.Name
+ядро	CatalogWindow.cs	r.Info.Name
+ядро	EngineeringViewModel.cs	m.Text
+ядро	EngineeringViewModel.cs	r.Type
+ядро	EngineeringViewModel.cs	m.What
+ядро	EngineeringViewModel.cs	a.Missing
+ядро	EngineeringViewModel.cs	u.Missing
+ядро	EngineeringViewModel.cs	l.Name
+ядро	EngineeringViewModel.cs	l.Unit
+ядро	EngineeringCommands.cs	a.Missing
+ядро	EngineeringCommands.cs	o.Problem
+ядро	EngineeringCommands.cs	v.Reasons
+ядро	EngineeringTables.cs	i.Name
+ядро	EngineeringTables.cs	i.Unit
+ядро	EngineeringTables.cs	i.Base
+ядро	EngineeringTables.cs	i.Scope
+ядро	EquipmentImportDialog.cs	M.Differences
+ядро	PickDialog.cs	v.Reasons
+ядро	PickDialog.cs	v.Missing
+ядро	PickDialog.cs	rest[0].Reason
+ядро	PickDialog.cs	f.Title
+ядро	PickDialog.cs	f.Effect
+ядро	PickDialog.cs	vm.State.SourceOf()
+ядро	PlanView.cs	S.SourceOf()
+ядро	PlanView.cs	m.Text
+ядро	EstimateCommands.cs	i.Reason
+ядро	EstimateCommands.cs	i.Fact
+ядро	EstimateCommands.cs	i.Limit
+ядро	EstimateCommands.cs	r.Check
+ядро	EstimateCommands.cs	r.Document
+ядро	EstimateCommands.cs	rev.Title
+ядро	EstimateDialogs.cs	M.State
+ядро	EstimateViewModel.cs	R.Problem
+ядро	EstimateViewModel.cs	R.Reasons
+ядро	EstimateViewModel.cs	R.Basis
+ядро	EstimateViewModel.cs	R.PriceSource
+ядро	EstimateViewModel.cs	f.Missing
+ядро	EstimateViewModel.cs	r.Title
+ядро	MainViewModel.cs	R.Warning
+ядро	MainViewModel.cs	u.Reason
+ядро	MainViewModel.cs	Editor.LastChange
+ядро	SceneViewModel.cs	Editor.LastChange
+ядро	MainWindow.xaml.cs	_vm.Editor.UndoTitle
+ядро	MainWindow.xaml.cs	_vm.Editor.RedoTitle
+ядро	MainWindow.xaml.cs	table.Title
+ядро	EstimateTables.cs	m.System
+ядро	EstimateTables.cs	Materials.Shared
+ядро	Properties.cs	m.What
+ядро	Properties.cs	Tables.PortNotChosen
+ядро	RackWindow.cs	x.Problem
+ядро	TableDialog.cs	V.Notes
+ядро	TableDialog.cs	found.Prices
+ядро	TableDialog.cs	l.What
+ядро	TableDialog.cs	d.UnitsNote
+ядро	CrmFinancePages.cs	c.Title
+ядро	CrmFinancePages.cs	o.Title
+ядро	CrmFinancePages.cs	o.Item2.Title
+ядро	CrmFinancePages.cs	x.Title
+ядро	CrmFinancePages.cs	x.Kind
+ядро	CrmBackup.cs	r.Title
+ядро	CrmWindow.cs	t.Kind
+ядро	AssistantWindow.cs	show.Text
+ядро	AssistantWindow.cs	c.Text
+ядро	AssistantWindow.cs	f.Title
+ядро	AssistantWindow.cs	set.Title
+ядро	AssistantWindow.cs	set.Notes
+ядро	AssistantWindow.cs	set.Items[0].Why
+ядро	AssistantWindow.cs	CommandParser.Examples
+ядро	ReviewWindow.cs	_item.Why
+ядро	ReviewWindow.cs	set.Title
+ядро	ReviewWindow.cs	set.Notes
+ядро	ReviewWindow.cs	f.Reason
+сырое	CrmFinancePages.cs	x.Kind	CostEntry.KindName	перечисление
+сырое	*	ProjectSet.AudienceName()	SafeName(	имя папки
+сырое	EstimateCommands.cs	Systems.Name()	SystemNames	название хранится в строке сметы
+сырое	*	ProjectSet.AudienceName()	string title	журнал выпусков
+сырое	MainWindow.xaml.cs	table.Title	FileName =	имя файла: таблица русская
+привязка	System
+привязка	R.System
+привязка	R.Name
+привязка	KindName
+привязка	StateName
+привязка	With
+привязка	Basis
+привязка	Reason
+привязка	Fact
+привязка	Limit
+привязка	Source
+привязка	SeverityName

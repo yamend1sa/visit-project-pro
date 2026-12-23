@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../tools/Visit.Tool/Visit.Tool.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <None Include="../../samples/assets/plan.pdf" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/Visit.Desktop/MainWindow.xaml;../../src/Visit.Desktop/App.xaml;../../src/Visit.Desktop/Controls.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data/versions/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data/format-5.visit" CopyToOutputDirectory="PreserveNewest" Link="format-5.visit" />
+    <None Include="data/format-4.visit" CopyToOutputDirectory="PreserveNewest" Link="format-4.visit" />
+    <None Include="data/format-3.visit" CopyToOutputDirectory="PreserveNewest" Link="format-3.visit" />
+    <None Include="data/format-2.visit" CopyToOutputDirectory="PreserveNewest" Link="format-2.visit" />
+    <PackageReference Include="ACadSharp" />
+    <None Include="data/format-1.visit" CopyToOutputDirectory="PreserveNewest" Link="format-1.visit" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>VisitProjectPro</AssemblyName>
+    <AssemblyTitle>VISIT Project Pro</AssemblyTitle>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Visit.Application/Visit.Application.csproj" />
+    <ProjectReference Include="../Visit.Infrastructure/Visit.Infrastructure.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="bblanchon.PDFium.Win32" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+  <!-- Пакет Whisper.net кладёт файлы для всех систем. В выпуск идут только файлы Windows x64. -->
+  <Target Name="OnlyWindowsSpeech" AfterTargets="ComputeResolvedFilesToPublishList" BeforeTargets="CopyFilesToPublishDirectory">
+    <ItemGroup>
+      <Extra Include="@(ResolvedFileToPublish)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Replace('\', '/').StartsWith('runtimes/')) And !$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Replace('\', '/').StartsWith('runtimes/win-x64/'))" />
+      <Extra Include="@(ResolvedFileToPublish)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Replace('\', '/').StartsWith('kernels/')) Or '%(Extension)' == '.h' Or '%(Extension)' == '.metal'" />
+      <ResolvedFileToPublish Remove="@(Extra)" />
+    </ItemGroup>
+  </Target>
+</Project>

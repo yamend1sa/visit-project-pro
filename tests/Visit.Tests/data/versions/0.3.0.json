@@ -1,0 +1,65 @@
+{
+  "Version": "0.3.0",
+  "Format": 2,
+  "Id": "3d37d5af-a6af-4b88-87aa-05697aba7c38",
+  "Name": "Версия 0.3.0",
+  "Net": 70,
+  "Total": 90,
+  "Trays": 20,
+  "Devices": [
+    {
+      "Id": "36b41a5e-72f2-4890-8660-9c05c31814eb",
+      "Text": "Cabinet|1|Шкаф 1|593f4c28-4062-4f91-8253-9c476ed34bb5|15.2|6|0.3|90|"
+    },
+    {
+      "Id": "5c451379-1ee3-43ad-8a6b-8a01702f8015",
+      "Text": "Camera|2|Камера 2|593f4c28-4062-4f91-8253-9c476ed34bb5|8.2|36|3.3|90|"
+    },
+    {
+      "Id": "ed350a10-e53c-4348-92c0-8bc584cd545f",
+      "Text": "Camera|1|Камера у входа|593f4c28-4062-4f91-8253-9c476ed34bb5|22.2|26|3.3|35|"
+    }
+  ],
+  "Lines": [
+    {
+      "Id": "432c0577-b341-4295-ad3d-d21f7a5eef7e",
+      "Text": "Л1|30e37e37-6e22-40ef-af6e-61e55fef1ad1|Combined|15|2.5||30|41|9d29e8151d83402db8d2e20a5dabbef2True,910b11e462fe4658bfcc9d230ebb805eTrue,ba98dcb7ed8e42bf9a4064135ce69730False"
+    },
+    {
+      "Id": "e0d34d82-111a-4ac5-aa7f-60ec7e79d1e1",
+      "Text": "Л2|30e37e37-6e22-40ef-af6e-61e55fef1ad1|||||40|49|8baddfd0f10d468d86e65db665b2ee77True,65623ac421314d9b9a37cab008258368True,64c4b53f04ff4487843e4c490541347aTrue,ba98dcb7ed8e42bf9a4064135ce69730False"
+    }
+  ],
+  "Segments": [
+    {
+      "Id": "64c4b53f-04ff-4487-843e-4c490541347a",
+      "Text": "Cable|5149ae49-f1f3-48cd-8d97-8c0cb10b928d|cfec0a6f-0cf0-452d-a129-9fd70fb5209b|False"
+    },
+    {
+      "Id": "65623ac4-2131-4d9b-9a37-cab008258368",
+      "Text": "Cable|04edbb4b-bc49-4a48-b50e-4f39fe2ee9bd|5149ae49-f1f3-48cd-8d97-8c0cb10b928d|False"
+    },
+    {
+      "Id": "8baddfd0-f10d-468d-86e6-5db665b2ee77",
+      "Text": "Cable|34373d3e-4ff9-474f-9cff-e6849d689a4f|04edbb4b-bc49-4a48-b50e-4f39fe2ee9bd|False"
+    },
+    {
+      "Id": "910b11e4-62fe-4658-bfcc-9d230ebb805e",
+      "Text": "Cable|8a0cbf9e-f3ba-4740-852a-a9c767b5724f|cfec0a6f-0cf0-452d-a129-9fd70fb5209b|False"
+    },
+    {
+      "Id": "9d29e815-1d83-402d-b8d2-e20a5dabbef2",
+      "Text": "Cable|218aa757-bd73-4ff0-ab0e-26721032e975|8a0cbf9e-f3ba-4740-852a-a9c767b5724f|False"
+    },
+    {
+      "Id": "ba98dcb7-ed8e-42bf-9a40-64135ce69730",
+      "Text": "Tray|fb485980-0173-45e0-a07a-5e5fd1a3ad04|cfec0a6f-0cf0-452d-a129-9fd70fb5209b|True"
+    }
+  ],
+  "Plans": [
+    {
+      "Id": "68358bfd-ba47-413a-ba66-272fe5eee397",
+      "Text": "593f4c28-4062-4f91-8253-9c476ed34bb5|Pdf|0|0.03527778|90|29.7|0|40|33b861f51832be510b38319b1efcd52d9606b5d8422034ca881856d9222951a7"
+    }
+  ]
+}

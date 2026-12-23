@@ -1,0 +1,116 @@
+// Код добавлялся в tools/Visit.Tool исходников каждого выпуска; ключи сборки V3–V7 включают то, что версия уже умела.
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using Visit.Application;
+using Visit.Core;
+using Visit.Infrastructure;
+
+namespace Visit.Tool;
+
+/// <summary>Образец версии с ручными правками и итоги, посчитанные этой же версией.</summary>
+public static class Versions
+{
+    public static void Make(string pdfPath, string dir, string version)
+    {
+        var pdf = File.ReadAllBytes(pdfPath);
+#if V7
+        var s = Stage4Edited(pdf);
+        var day = new DateOnly(2026, 12, 22);
+        var now = new DateTimeOffset(2026, 12, 22, 9, 0, 0, TimeSpan.FromHours(5));
+        var fact = AsBuilt.Lines(s, Calculator.Calculate(s))[0];
+        s = AsBuilt.Confirm(s, new(Guid.NewGuid(), fact.Line.Id, day, "метки на кабеле", Math.Round(fact.Project + 1, 1), true, "", "", "", "", now), day);
+        var cam0 = AsBuilt.Devices(s).First(d => d.Device.Type == DeviceType.Camera);
+        s = AsBuilt.Confirm(s, new(Guid.NewGuid(), cam0.Device.Id, day, "осмотр", null, true, cam0.ProjectModel, "SN-0001", "", "", now), day);
+#elif V6
+        var s = Stage4Edited(pdf);
+#elif V5
+        var s = Edited(Samples.Stage3(pdf));
+#elif V4
+        var s = Edited(Samples.Stage2(pdf));
+#else
+        var s = Edited(Samples.Scenario15(pdf));
+#endif
+        s = s with { Name = $"Версия {version}" };
+        string file = Path.Combine(dir, $"{version}.visit");
+        VisitFile.Save(file, s);
+        // Итоги считаются по открытому заново файлу: так их увидел бы пользователь этой версии.
+        s = VisitFile.Load(file).State;
+        var r = Calculator.Calculate(s);
+        var result = new
+        {
+            Version = version, Format = VisitFile.FormatVersion, s.Id, s.Name,
+            Net = Math.Round(r.Net, 6), Total = Math.Round(r.Total, 6), Trays = Math.Round(r.TrayLength, 6),
+            Devices = s.Devices.Values.OrderBy(d => d.Id).Select(d => new { d.Id, Text = FormattableString.Invariant($"{d.Type}|{d.Number}|{d.Name}|{d.FloorId}|{d.X:0.####}|{d.Y:0.####}|{d.Z:0.####}|{d.RotationDeg:0.##}|{d.CabinetId}") }),
+            Lines = r.Lines.OrderBy(l => l.Line.Id).Select(l => new { l.Line.Id, Text = FormattableString.Invariant($"{l.Line.Name}|{l.Line.CableTypeId}|{l.Line.Mode}|{l.Line.Percent}|{l.Line.EndA}|{l.Line.EndB}|{l.Net:0.####}|{l.Total:0.####}|{string.Join(',', l.Line.Path.Select(p => $"{p.SegmentId:N}{p.Forward}"))}") }),
+            Segments = s.Segments.Values.OrderBy(x => x.Id).Select(x => new { x.Id, Text = $"{x.Kind}|{x.NodeA}|{x.NodeB}|{x.Pinned}" }),
+            Plans = s.Plans.Values.OrderBy(p => p.Id).Select(p => new { p.Id, Text = FormattableString.Invariant($"{p.FloorId}|{p.Kind}|{p.PageIndex}|{p.MetersPerUnit:0.########}|{p.RotationDeg:0.##}|{p.OffsetX:0.####}|{p.OffsetY:0.####}|{p.Calibration?.LengthMeters}|{s.Attachments[p.AttachmentId].Sha256}") }),
+#if V4
+            Materials = Materials.Calculate(s, r).Select(m => new { Id = m.Key, Text = FormattableString.Invariant($"{m.Name}|{m.Calculated:0.####}|{m.Adjustment:0.####}|{m.Total:0.####}") }),
+            Cuts = Cutting.Plan(s, r).Select(c => new { c.Cable.Id, Text = FormattableString.Invariant($"{c.Plan.Bought:0.##}|{c.Plan.Used:0.##}|{c.Plan.Remainder:0.##}|{c.Plan.Unplaced.Count}") }),
+            PlanObjects = s.PlanObjects.Values.OrderBy(o => o.Id).Select(o => new { o.Id, Text = FormattableString.Invariant($"{o.Kind}|{o.Name}|{o.Area:0.####}|{o.Height:0.##}") }),
+#endif
+#if V5
+            Equipment = s.Devices.Values.OrderBy(d => d.Id).Select(d => new { d.Id, Text = $"{s.ModelOf(d)?.Title}|{d.Info.Supply}|{d.Info.Condition}|{d.Info.Work}|{d.Info.ExternalId}|{d.Info.Ip}|{d.Info.RackU}" }),
+            Ports = s.Lines.Values.OrderBy(l => l.Id).Select(l => new { l.Id, Text = $"{l.FromPort?.DeviceId}|{l.FromPort?.Number}|{l.ToPort?.DeviceId}|{l.ToPort?.Number}" }),
+            Archives = Archive.Recorders(s).Select(d => new { d.Id, Text = FormattableString.Invariant($"{Archive.Calculate(s, d).Need:0}") }),
+            Rules = s.Rules.Values.OrderBy(x => x.Id).Select(x => new { x.Id, Text = FormattableString.Invariant($"{x.Key}|{x.Value}|{x.Source}") }),
+#endif
+#if V6
+            Estimates = s.Estimates.Values.OrderBy(v => v.Id).Select(v => (v, e: Estimator.Calculate(s, v))).Select(x => new { x.v.Id, Text = FormattableString.Invariant($"{x.v.Name}|{x.e.Finance.Total}|{x.e.Finance.Cost}|{x.e.Finance.Profit}|{x.e.Rows.Length}|{x.e.Purchase}") }),
+            Revisions = s.Revisions.Values.OrderBy(x => x.Number).Select(x => new { x.Id, Text = FormattableString.Invariant($"{x.Number}|{x.Final}|{x.Result.Finance.Total}|{x.Result.Finance.Cost}|{x.Result.Rows.Length}|{x.Fingerprint}|{x.ApprovedAt:O}") }),
+            Decisions = s.Decisions.Values.OrderBy(x => x.Id).Select(x => new { x.Id, Text = $"{x.Key}|{x.Text}" }),
+#endif
+#if V7
+            Facts = s.Facts.Values.OrderBy(f => f.Id).Select(f => new { f.Id, Text = FormattableString.Invariant($"{f.ElementId}|{f.Length}|{f.Serial}|{f.Date:yyyy-MM-dd}") }),
+#endif
+        };
+        File.WriteAllText(Path.Combine(dir, $"{version}.json"), JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Console.WriteLine($"{version}: {r.Net:0.##} / {r.Total:0.##}, устройств {s.Devices.Count}, {new FileInfo(file).Length} байт");
+    }
+
+    // Ручные решения, которые были уже в первой версии: имя, свой запас, запас проекта, закрепление, поворот плана.
+    private static ProjectState Edited(ProjectState s)
+    {
+        s = PlanGeometry.Rotate(s, s.Plans.Values.OrderBy(p => p.Id).First().Id, 90);
+        var cam = s.Devices.Values.Where(d => d.Type == DeviceType.Camera).MinBy(d => d.Number)!;
+        s = s with { Devices = s.Devices.SetItem(cam.Id, cam with { Name = "Камера у входа", RotationDeg = 35 }) };
+        var line = s.Lines.Values.MinBy(l => l.Number)!;
+        s = s with { Lines = s.Lines.SetItem(line.Id, line with { Mode = SlackMode.Combined, Percent = 15, EndA = 2.5 }), Slack = s.Slack with { Cabinet = 4 } };
+        s = RouteEditor.SetPinned(s, s.Segments.Values.OrderBy(x => x.Kind == SegmentKind.Tray ? 0 : 1).ThenBy(x => x.Id).First().Id, true);
+#if V3
+        var plan = s.Plans.Values.First(p => p.Calibration is not null);
+        var c = plan.Calibration!;
+        s = PlanGeometry.AddCheck(s, plan.Id, c.A, new(c.A.X + (c.B.X - c.A.X) / 2, c.A.Y + (c.B.Y - c.A.Y) / 2), c.LengthMeters / 2).State;
+#endif
+#if V4
+        var m = Materials.Calculate(s, Calculator.Calculate(s)).First(x => x.Calculated > 0);
+        var a = new MaterialAdjustment(Guid.NewGuid(), m.Key, 5, m.Calculated, "запас прораба");
+        var piece = new CableStock(Guid.NewGuid(), false, s.Lines.Values.First().CableTypeId, 60, 1, "отрезок на объекте");
+        s = s with { Adjustments = s.Adjustments.Add(a.Id, a), Stock = s.Stock.Add(piece.Id, piece) };
+#endif
+#if V5
+        var rule = s.Rules.Values.Single(x => x.Key == RuleKey.PoeReservePercent);
+        s = s with { Rules = s.Rules.SetItem(rule.Id, rule with { Value = 12, Source = "решение инженера" }), Profile = s.Profile with { Version = s.Profile.Version + 1, Approved = false } };
+#endif
+        return s;
+    }
+
+#if V6
+    private static ProjectState Stage4Edited(byte[] pdf)
+    {
+        var s = Edited(EstimateSamples.Stage4(pdf));
+        var v = s.Estimates.Values.MinBy(x => x.Order)!;
+        var rows = Estimator.Calculate(s, v).Rows;
+        s = EstimateEditor.SetEdit(s, v.Id, rows.First(x => x.Section == Section.Equipment).Key, e => e with { Quantity = 7, Discount = 3, Note = "согласовано с заказчиком" });
+        s = EstimateEditor.SetEdit(s, v.Id, rows.First(x => x.Section == Section.Work).Key, e => e with { Price = 777 });
+        s = EstimateEditor.AddManual(s, v.Id, new(Guid.NewGuid(), Section.Other, "Видеонаблюдение", "Проектирование", "услуга", 1, 10000, 45000, null, "вручную"));
+        var check = CheckReport.Create(s);
+        var warning = check.Issues.First(ReleasePolicy.NeedsDecision);
+        s = ReleasePolicy.Decide(s, warning, "принято инженером", new DateTimeOffset(2026, 12, 22, 9, 0, 0, TimeSpan.FromHours(5)));
+        s = EstimateEditor.Approve(s, v.Id, CheckReport.Create(s), VisitFile.Fingerprint(s), new DateTimeOffset(2026, 12, 22, 9, 30, 0, TimeSpan.FromHours(5))).State;
+        // После утверждения рабочая редакция уходит вперёд: редакция № 1 должна остаться прежней.
+        var cam = s.Devices.Values.Where(d => d.Type == DeviceType.Camera).MaxBy(d => d.Number)!;
+        return EstimateEditor.SetEdit(RouteEditor.MoveDevice(s, cam.Id, new(cam.X + 1.5, cam.Y)), v.Id, rows.First(x => x.Section == Section.Work).Key, e => e with { Price = 888 });
+    }
+#endif
+}

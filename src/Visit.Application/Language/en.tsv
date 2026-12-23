@@ -1,0 +1,3317 @@
+# Английский язык. Строка: русский текст, табуляция, перевод. Описание — tools/Visit.Lang/Program.cs.
+(выпрямлено).jpg	(straightened).jpg
+(высота неизвестна)	(height unknown)
+(исправлено)	(corrected)
+(линии {0})	(lines {0})
+(не согласован)	(not approved)
+(открыт)	(open)
+(постоянно было бы {0})	(continuous would be {0})
+(предварительно)	(preliminary)
+(предварительно, масштаб не подтверждён)	(preliminary, scale not confirmed)
+(предварительно: проверьте масштаб)	(preliminary: check the scale)
+(тестовая)	(test price)
+(только чтение)	(read-only)
+(черновик)	(draft)
++ вне проекта {0}	+ outside the project {0}
++ резерв {0}	+ reserve {0}
+, {0} {1} по курсу {2} от {3}	, {0} {1} at the rate {2} of {3}
+, {0} пикс./м — {1}	, {0} px/m — {1}
+, НЕ ХВАТАЕТ {0}	, SHORT BY {0}
+, а на плане написано {0}: проверьте границы и масштаб.	, but the plan says {0}: check the boundaries and the scale.
+, аналог	, equivalent
+, аналог {0}	, equivalent {0}
+, без модели {0}	, {0} without a model
+, без освещения	, no lighting
+, без порта останется {0}	, {0} will stay without a port
+, без цены	, no price
+, в справочнике подходящего нет	, the reference list has no suitable one
+, вместо «{0}»	, instead of “{0}”
+, глубина {0} мм	, depth {0} mm
+, есть позиции без цены	, some items have no price
+, ждёт размещения {0}U	, waiting for placement {0}U
+, закупка {0} ₸	, purchase {0} ₸
+, заполнение {0} % при пределе {1} %	, fill {0}%, limit {1}%
+, заполнение не рассчитано	, fill not calculated
+, купить {0}	, to buy {0}
+, линий: {0}	, lines: {0}
+, на плане написано {0}.	, the plan says {0}.
+, не записано: {0}	, not applied: {0}
+, не проверено	, not checked
+, не учтены камеры без данных: {0}	, cameras without data not counted: {0}
+, не хватает {0}	, short by {0}
+, неполно	, incomplete
+, неполно — нет данных: {0}{1}	, incomplete, no data: {0}{1}
+, ниже порога	, below threshold
+, остаток {0}	, {0} left
+, остаток {0} Вт.	, {0} W left.
+, от заказчика {0}	, from the customer {0}
+, ответственный {0}	, responsible: {0}
+, плотность неизвестна: в модели нет разрешения	, density unknown: the model has no resolution
+, по плану {0}	, on the plan {0}
+, подходит «{0}»	, “{0}” fits
+, порт {0}	, port {0}
+, предел неизвестен	, limit unknown
+, предел шкафа не задан	, the cabinet limit is not set
+, расчёт	, calculated
+, снять {0}	, to remove {0}
+, требуется {0} ч	, {0} h required
+, у исполнителя {0}	, from the contractor {0}
+, угол по вертикали неизвестен, кадр 16 : 9	, vertical angle unknown, frame 16 : 9
+, уже на объекте {0}	, already on site {0}
+, цена не задана	, no price set
+, черновик	, draft
+. Данные неполные, дефицит может быть больше	. The data is incomplete, the deficit may be larger
+. На 10 м: {0} пикс./м, {1}	. At 10 m: {0} px/m, {1}
+. Не хватает {0} Вт.	. Short by {0} W.
+. Неполно: {0}{1}	. Incomplete: {0}{1}
+. Предел: {0}	. Limit: {0!}
+. Факт: {0}	. Actual: {0!}
+0 линий	0 lines
+0 потоков	0 streams
+1 ТБ = 1000 ГБ = 10¹² байт.	1 TB = 1000 GB = 10¹² bytes.
+1 — без надбавки, задайте свою	1: no surcharge, set your own
+10·n·lg(расстояние)	10·n·lg(distance)
+2 подключения	2 connections
+2 устройства	2 devices
+3D может работать медленно: {0}.\n\nВключить облегчённый режим? Объекты и порты в нём те же, отключаются подложка, прозрачность и сглаживание. Режим можно сменить над моделью.	3D may be slow: {0}.\n\nTurn on simplified mode? It keeps the same objects and ports but turns off the underlay, transparency and smoothing. You can switch the mode above the model.
+70 % аванс, 30 % после сдачи	70% advance, 30% after handover
+: названо мест	: places named
+: не понято, к чему относится число	: it is not clear what the number refers to
+; от заказчика {0}	; from the customer {0}
+; поток {0} Мбит/с{1}	; stream {0} Mbit/s{1!}
+; у исполнителя {0}	; from the contractor {0}
+Enter. Новая строка — Shift+Enter	Enter. New line: Shift+Enter
+IP-адрес	IP address
+IP-адрес вне подсети «{0}»	The IP address is outside the subnet “{0}”
+IP-адрес занят шлюзом сети «{0}»	The IP address is taken by the gateway of the network “{0}”
+IP-адрес записан неверно	The IP address is written incorrectly
+IP-адрес повторяется в сети «{0}»: {1}	The IP address is repeated in the network “{0}”: {1}
+IP-адреса	IP addresses
+IP-адреса не скопированы: {0}. Назначьте новые.	IP addresses are not copied: {0}. Assign new ones.
+IP-телефония	IP telephony
+PDF защищён паролем. Сохраните копию без пароля.	The PDF is protected with a password. Save a copy without a password.
+PDF, DWG, DXF, JPG или PNG	PDF, DWG, DXF, JPG or PNG
+RAID 10: число дисков должно быть чётным.	RAID 10: the number of disks must be even.
+SFP-модули линии	SFP modules of the line
+SFP-модули не выбраны	SFP modules not selected
+SFP-модули не выбраны, дальность и скорость не проверены	SFP modules are not selected, range and speed are not checked
+SFP-модули: 2 × {0}	SFP modules: 2 × {0}
+SFP-модуль	SFP module
+SFP-модуль быстрее порта {0} «{1}»	The SFP module is faster than port {0} of “{1}”
+Shift + протянуть по пустому месту	Shift + drag on empty space
+Shift или Ctrl + щелчок	Shift or Ctrl + click
+Shift при перемещении и рисовании	Shift while moving and drawing
+Wi-Fi не проверен, не хватает данных: {0}	Wi-Fi is not checked, missing data: {0!}
+Wi-Fi точка	Wi-Fi point
+Wi-Fi точка (5)	Wi-Fi point (5)
+X {0} → {1}, Y {2} → {3} м по плану.	X {0} → {1}, Y {2} → {3} m on the plan.
+X, м	X, m
+Y, м	Y, m
+ZIP набора не открывается: {0}	The package ZIP cannot be opened: {0!}
+_База	_Database
+_Вид	_View
+_Клиенты	_Clients
+_Оборудование	E_quipment
+_План	_Plan
+_Правка	_Edit
+_Сеть	_Network
+_Справка	_Help
+_Файл	_File
+ip-камера	IP camera
+{0} ({1}): повреждён	{0} ({1}): damaged
+{0} (из ред. {1})	{0} (from rev. {1})
+{0} = {1} м	{0} = {1} m
+{0} {1}, нет курса	{0} {1}, no exchange rate
+{0} × {1} м	{0} × {1} m
+{0} × {1}, {2} к/с	{0} × {1}, {2} fps
+{0} × {1}, {2}: полезно {3}{4}	{0} × {1}, {2}: usable {3}{4}
+{0} Вт	{0} W
+{0} Вт·ч	{0} Wh
+{0} ГБ	{0} GB
+{0} КБ	{0} KB
+{0} Камеры поставлены по углам.	{0!} The cameras are placed in the corners.
+{0} Мбит/с	{0} Mbit/s
+{0} Место — {1}.	{0!} Location: {1}.
+{0} Название не прочитано.	{0!} The name was not read.
+{0} Смета: {1} → {2}.	{0!} Estimate: {1} → {2}.
+{0} ТБ	{0} TB
+{0} внутри блока	{0} inside a block
+{0} дБм	{0} dBm
+{0} дБм, {1}.	{0} dBm, {1}.
+{0} дБм{1}	{0} dBm{1}
+{0} дн.	{0} days
+{0} из	{0} of
+{0} из {1}	{0} of {1}
+{0} каб.	{0} cables
+{0} линии	{0} lines
+{0} м	{0} m
+{0} м (трасса и концы) больше {1} м: {2}	{0} m (route and ends) is more than {1} m: {2}
+{0} мм	{0} mm
+{0} на {1} м, {2}. Подходящие модели сверху, затем модели с неполными данными.	{0} at {1} m, {2}. Suitable models are at the top, then models with incomplete data.
+{0} не прочитаны. Прежний файл сохранён: {1}	{0!}: could not be read. The previous file is kept: {1}
+{0} пикс./м	{0} px/m
+{0} пикс./м на {1} м{2}: для «{3}» нужно {4}	{0} px/m at {1} m{2!}: “{3!}” needs {4}
+{0} портов	{0} ports
+{0} поток. ({1}{2})	{0} streams ({1}{2})
+{0} стоит в шкафу. Место в шкафу меняется в окне шкафа.	{0} is in a cabinet. Its place in the cabinet is changed in the cabinet window.
+{0} строки	{0} rows
+{0} ч	{0} h
+{0} шкафа, известно {1} {2}	cabinet {0!}, known {1} {2!}
+{0} – {1}. Время графика UTC{2}. Трудозатраты {3} чел.-ч, продолжительность {4} ч.	{0} – {1}. Schedule time UTC{2}. Labor {3} man-hours, duration {4} h.
+{0} — {1} м	{0} — {1} m
+{0} — оплачено отдельной строкой	{0}: paid for by a separate row
+{0} — проверка черновика	{0} — draft review
+{0} — схема сети	{0} — network diagram
+{0} — учтено в ставке	{0}: included in the rate
+{0} → {1} м	{0} → {1} m
+{0} → {1}.   Новые участки:	{0} → {1}.   New segments:
+{0} → {1}\n\nСмета: {2} → {3}{4}\nКритических замечаний по оборудованию варианта: {5} → {6}\n\nПрименить?	{0} → {1}\n\nEstimate: {2} → {3}{4}\nCritical equipment issues of the option: {5} → {6}\n\nApply?
+{0} → линия {1} → {2}: порт не назначен	{0} → line {1} → {2}: no port assigned
+{0}, PoE: устройства {1} Вт{2} + резерв {3} = {4} Вт; доступно {5};	{0}, PoE: devices {1} W{2} + reserve {3} = {4} W; available {5};
+{0}, {1} м	{0}, {1} m
+{0}, {1} м²	{0}, {1} m²
+{0}, {1} м², {2}{3}. Доли считаются по объединению видимых частей одной и той же зоны. Уже стоящие камеры не учитываются.	{0}, {1} m², {2}{3}. Shares are calculated from the union of the visible parts of the same zone. Cameras already in place are not counted.
+{0}, {1} шт	{0!}, {1} pcs
+{0}, {1}: {2} м, кабелей {3}{4}	{0!}, {1}: {2} m, {3} cables{4!}
+{0}, {1}: {2} м²{3}	{0}, {1}: {2} m²{3!}
+{0}, {1}{2}, лист {3} из {4}	{0}, {1}{2}, sheet {3} of {4}
+{0}, версия {1}. Движок: {2} {3}. Занимает {4} ГБ.	{0}, version {1}. Engine: {2} {3}. Takes {4} GB.
+{0}, единиц	{0}, units
+{0}, курс	{0}, rate
+{0}, лист {1}	{0}, sheet {1}
+{0}, местное время.	{0}, local time.
+{0}, от {1} пикс./м	{0}, from {1} px/m
+{0}, по плану «{1}».	{0}, under the plan “{1}”.
+{0}, подложка.{1}	{0}, underlay.{1}
+{0}, порт {1}	{0}, port {1}
+{0}, порт {1} ({2})	{0}, port {1} ({2!})
+{0}, порт {1}: {2}	{0}, port {1}: {2!}
+{0}, порт {1}{2}	{0}, port {1}{2}
+{0}, потоков {1}	{0}, {1} threads
+{0}, прайс от {1}{2}{3}	{0}, price list of {1}{2!}{3!}
+{0}, с запасом	{0}, with slack
+{0}, ставка	{0}, rate
+{0}, часы	{0}, hours
+{0}, чистая длина	{0}, net length
+{0}. Впишите часть суммы напротив каждого этапа, к которому она относится. Излишек сверх этапа показывается отдельно.	{0}. Enter part of the amount next to each stage it belongs to. Anything above the stage amount is shown separately.
+{0}. Время местное, UTC{1}. Для бригады добавьте работу каждому монтажнику.	{0}. Local time, UTC{1}. For a crew, add the job to each installer.
+{0}. Не меняется.{1}	{0}. Cannot be changed.{1}
+{0}. Пересчитано — {1}	{0!}. Recalculated: {1!}
+{0}. Состояние: {1}. Местное время {2} (UTC{3}).{4}	{0}. Status: {1}. Local time {2} (UTC{3}).{4}
+{0}: {1} вместо {2}	{0!}: {1} instead of {2}
+{0}: {1} из {2} {3}{4}	{0}: {1} of {2} {3}{4}
+{0}: {1} м{2}	{0}: {1} m{2}
+{0}: {1} не размещён на юните и не показан.	{0}: {1} is not placed on a rack unit and is not shown.
+{0}: {1} → {2} дн.	{0}: {1!} → {2} days
+{0}: {1} → {2} м	{0}: {1} → {2} m
+{0}: {1}. Не размещено.	{0!}: {1!}. Not placed.
+{0}: {1}. Следующие устройства этого типа получат ту же модель.	{0}: {1}. The next devices of this type will get the same model.
+{0}: {1}.\nФакт: {2}. Предел: {3}.	{0}: {1}.\nActual: {2}. Limit: {3}.
+{0}: {1}.\nФакт: {2}. Предел: {3}.\n\nРешение относится к этому факту и пределу: если они изменятся, понадобится новое. Отмена правок его не убирает.	{0}: {1}.\nActual: {2}. Limit: {3}.\n\nThe decision applies to this actual value and limit: if they change, a new one is needed. Undoing edits does not remove it.
+{0}: {1}\nвсего {2}{3}{4}{5}{6}{7}	{0}: {1}\ntotal {2}{3}{4}{5}{6}{7}
+{0}: «{1}» не подходит, нужно число{2}.	{0}: “{1}” is not valid, a number is required{2}.
+{0}: больше предела шкафа	{0!}: above the cabinet limit
+{0}: в показанном состоянии объекта этой камеры нет.	{0}: this camera does not exist in the shown state of the site.
+{0}: в проекте нет шкафа и место не указано. Сначала поставьте шкаф.	{0!}: the project has no cabinet and no place is specified. Place a cabinet first.
+{0}: введите дату и время, например 25.12.2026 09:00.	{0}: enter a date and time, for example 25.12.2026 09:00.
+{0}: введите дату, например 20.12.2026.	{0}: enter a date, for example 20.12.2026.
+{0}: введите дату, например 25.12.2026.	{0}: enter a date, for example 25.12.2026.
+{0}: введите дату.	{0}: enter a date.
+{0}: введите сумму.	{0}: enter an amount.
+{0}: введите целое число месяцев.	{0}: enter a whole number of months.
+{0}: введите число.	{0}: enter a number.
+{0}: видно {1} %, слепая {2} м²{3}	{0}: visible {1}%, blind {2} m²{3}
+{0}: видно {1} %, слепая часть {2} м², камер {3}{4}.	{0}: visible {1}%, blind part {2} m², cameras {3}{4!}.
+{0}: выберите строку.	{0}: select a row.
+{0}: высота {1} → {2} м	{0}: height {1} → {2} m
+{0}: дата «{1}» не распознана.	{0}: the date “{1}” was not recognized.
+{0}: два курса на {1}.	{0}: two rates for {1}.
+{0}: записано.	{0}: saved.
+{0}: записей {1} вместо {2}	{0!}: {1} records instead of {2}
+{0}: запись не найдена. Обновите список.	{0!}: the record was not found. Refresh the list.
+{0}: затрата распределена неверно	{0!}: a cost is assigned incorrectly
+{0}: линий {1}, {2} м с запасом.	{0}: {1} lines, {2} m with slack.
+{0}: место выбрано расчётом обзора.	{0}: the place was chosen by the coverage calculation.
+{0}: модель назвала количество {1}, которого нет в тексте.	{0}: the model named the quantity {1}, which is not in the text.
+{0}: модель назвала оборудование, которого нет в тексте: {1}.	{0}: the model named equipment that is not in the text: {1!}.
+{0}: нагрузка {1} Вт, время работы {2}{3}.{4}	{0}: load {1!} W, runtime {2!}{3!}.{4!}
+{0}: нагрузка {1} Вт, резерв {2} Вт, бюджет {3}	{0}: load {1} W, reserve {2} W, budget {3!}
+{0}: нагрузка {1} Вт{2}, энергия {3}.	{0}: load {1} W{2}, energy {3}.
+{0}: нагрузка больше предела	{0!}: the load is above the limit
+{0}: названо мест {1}, а количество одно. Напишите «по {2} …» или количество для каждого места.	{0}: {1} places are named but only one quantity. Write «по {2} …» or a quantity for each place.
+{0}: наклон {1}° → {2}°	{0}: tilt {1}° → {2}°
+{0}: не хватает данных — {1}{2}	{0!}: missing data — {1!}{2!}
+{0}: нет записи {1}	{0!}: record {1} is missing
+{0}: новое название «{1}»	{0}: new name “{1}”
+{0}: новых бухт {1}, закупить {2} м; расход {3} м; остаток {4} м.	{0}: new coils {1}, to purchase {2} m; used {3} m; left {4} m.
+{0}: нужна сумма больше нуля с точностью до тиына.	{0!}: an amount greater than zero, to the nearest tiyn, is required.
+{0}: нужная плотность недостижима	{0}: the required density cannot be reached
+{0}: нужно {1}, будет назначено {2}{3}	{0}: {1} needed, {2} will be assigned{3}
+{0}: нужно не меньше {1} дисков.	{0!}: at least {1} disks are required.
+{0}: нужно портов {1}, подходит свободных {2}{3}. Соединения между коммутаторами не учтены.	{0}: {1} ports needed, {2} suitable free{3}. Links between switches are not counted.
+{0}: оборудование {1}, материалы {2}, работы {3}, прочее {4}, налог {5}.	{0!}: equipment {1}, materials {2}, work {3}, other {4}, tax {5}.
+{0}: окончательные документы.	{0}: final documents.
+{0}: перенести {1} на {2} м	{0}: move {1!} by {2} m
+{0}: перенести в центр «{1}»	{0}: move to the center of “{1}”
+{0}: платёж распределён неверно	{0!}: a payment is allocated incorrectly
+{0}: поворот {1}° → {2}°	{0}: rotation {1}° → {2}°
+{0}: полезная ёмкость {1} при потребности {2}.{3}	{0!}: usable capacity {1!}, required {2!}.{3!}
+{0}: портов больше {1}, на панели они не показаны.	{0}: more than {1} ports, they are not shown on the panel.
+{0}: порты всех линий назначены.	{0}: all lines have ports.
+{0}: потоки {1} + накладные {2} + запас {3} = {4} на {5} сут.	{0}: streams {1} + overhead {2} + reserve {3} = {4} for {5} days.
+{0}: потоков {1}, срок {2}	{0}: {1} streams, retention {2!}
+{0}: предложений {1}	{0}: {1} suggestions
+{0}: принято больше суммы договора	{0!}: more is accepted than the contract amount
+{0}: размер показан условно, в карточке модели нет высоты или глубины.	{0}: the size is approximate, the model card has no height or depth.
+{0}: расчётный вид недоступен, не хватает данных: {1}. Выберите модель камеры справа.	{0}: the calculated view is not available, missing data: {1}. Select a camera model on the right.
+{0}: расчёту обзора хватило камер: {1}. Остальные поставлены по углам.	{0}: the coverage calculation needed {1} cameras. The rest are placed in the corners.
+{0}: строк {1}. Новых {2}, без изменений {3}, изменившихся {4}, неоднозначных {5}. Для изменившихся и неоднозначных строк выберите решение. «Оформить замену» оставит старую запись и свяжет с ней новую.	{0}: {1} rows. New {2}, unchanged {3}, changed {4}, ambiguous {5}. Choose a decision for changed and ambiguous rows. “Record as replacement” keeps the old record and links the new one to it.
+{0}: только черновик.\n{1}	{0}: draft only.\n{1}
+{0}: угол {1}° нельзя показать плоским кадром. Используйте обзор на плане.	{0}: an angle of {1}° cannot be shown as a flat frame. Use the coverage on the plan.
+{0}: укажите название.	{0!}: enter a name.
+{0}: число портов неизвестно, выберите модель.	{0}: number of ports unknown, select a model.
+{0}: шкафов несколько, укажите какой.	{0!}: there are several cabinets, specify which one.
+{0}: щёлкните место установки. Esc — закончить.	{0}: click the place of installation. Esc to finish.
+{0}: этажа {1} в проекте нет.	{0!}: the project has no floor {1}.
+{0}: этапы не равны сумме договора	{0!}: the stages do not equal the contract amount
+{0}U без места	{0}U without a place
+{0}\n\nВаши правки остаются в этом окне. Сохраните их под другим именем и сравните файлы.	{0}\n\nYour changes stay in this window. Save them under another name and compare the files.
+{0}\n\nВыбрать резервную копию? Она будет проверена отдельно, а повреждённая база останется рядом.	{0}\n\nChoose a backup? It will be checked separately, and the damaged database will stay nearby.
+{0}\n\nПорты, назначенные вручную, не изменятся. Назначить?	{0}\n\nPorts assigned manually will not change. Assign?
+{0}\nВерсия {1}\n\nРедактор планов и расчёт кабеля. Работает без интернета.\n\nVISIT SERVICE	{0}\nVersion {1}\n\nPlan editor and cable calculation. Works without the internet.\n\nVISIT SERVICE
+{0}\nПроект, расчёты и документы доступны без модели.	{0}\nThe project, calculations and documents are available without the model.
+{0}{1} Мбит/с{2}	{0!}{1} Mbit/s{2!}
+{0}{1}: {2} файл(ов) в {3}.{4}	{0}{1}: {2} file(s) in {3}.{4}
+{0}Левая кнопка — поворот, правая — сдвиг, колесо — масштаб, двойной щелчок — приблизить объект	{0}Left button rotates, right button pans, wheel zooms, double click zooms to an object
+{0}Порты RJ-45: {1} → {2}, занято {3}. Назначения портов сохраняются.{4}{5}	{0!}RJ-45 ports: {1} → {2}, {3} used. Port assignments are kept.{4!}{5!}
+«{0}» используется на плане. Сначала смените тип у участков.	“{0}” is used on the plan. Change the type of the segments first.
+«{0}» на другом этаже. Перенос между этажами делается в свойствах устройства.	“{0}” is on another floor. Moving between floors is done in the device properties.
+«{0}» не подходит по условиям: {1}.\n\nВсё равно выбрать?	“{0}” does not meet the conditions: {1}.\n\nSelect it anyway?
+«{0}» нельзя записать: {1} Исправьте или отклоните это предложение.	“{0}” cannot be applied: {1} Correct or reject this suggestion.
+«{0}» создан в более новой версии VISIT Project Pro и не будет перезаписан. Выберите другое имя.	“{0}” was created in a newer version of VISIT Project Pro and will not be overwritten. Choose another name.
+«{0}» уже отмечено к снятию.	“{0}” is already marked for removal.
+«{0}» — {1}, а устройство — {2}.	“{0}” is a {1!}, but the device is a {2!}.
+«{0}» — не дата	“{0}” is not a date
+«{0}» — не цена	“{0}” is not a price
+«{0}», закупка	“{0}”, purchase
+«{0}», количество	“{0}”, quantity
+«{0}», коэффициент	“{0}”, factor
+«{0}», наша цена	“{0}”, our price
+«{0}», норма	“{0}”, norm
+«{0}», ставка	“{0}”, rate
+«{0}», цена клиента	“{0}”, client price
+«{0}». Высота {1} м — обычная для этого вида. Модель нужно выбрать.	“{0}”. Height {1} m is usual for this type. A model must be selected.
+«{0}». Место — {1}. Модель нужно выбрать.	“{0}”. Location: {1}. A model must be selected.
+«{0}»: {1} — нужно {2} число.	“{0}”: {1} must be a {2} number.
+«{0}»: {1} — нужно число не меньше {2}.	“{0}”: {1} must be a number not less than {2}.
+«{0}»: активность — от 0 до 100 %.	“{0}”: activity must be from 0 to 100%.
+«{0}»: введите дату подтверждения.	“{0}”: enter the confirmation date.
+«{0}»: введите фактическую длину.	“{0}”: enter the actual length.
+«{0}»: выберите состояние — установлено или нет.	“{0}”: choose the status, installed or not.
+«{0}»: зданий {1}, этажей {2}, устройств {3}, кабельных линий {4}.	“{0}”: buildings {1}, floors {2}, devices {3}, cable lines {4}.
+«{0}»: нет курса {1}. Введите курс с датой.	“{0}”: no {1} rate. Enter a rate with a date.
+«{0}»: нет курса. Введите курс или снимите выбор.	“{0}”: no exchange rate. Enter the rate or clear the selection.
+«{0}»: нужно {1}число.	“{0}”: a {1}number is required.
+«{0}»: подсеть записывается как 192.168.1.0/24.	“{0}”: write the subnet as 192.168.1.0/24.
+«{0}»: предел не больше 100 %.	“{0}”: the limit must not exceed 100%.
+«{0}»: работа «{1}» неизвестна.	“{0}”: unknown work type “{1}”.
+«{0}»: сечение должно быть больше нуля.	“{0}”: the cross-section must be greater than zero.
+«{0}»: укажите источник значения, например паспорт изделия.	“{0}”: enter the source of the value, for example the product datasheet.
+«{0}»: укажите источник значения.	“{0}”: enter the source of the value.
+«{0}»: условия «{1}» нет в таблице условий.	“{0}”: the condition “{1}” is not in the condition table.
+«{0}»: шлюз должен быть адресом внутри подсети.	“{0}”: the gateway must be an address inside the subnet.
+«Цена клиента» — готовая цена, общая наценка к ней не добавляется. Если она пуста, цена клиента = закупка + наценка. Новая закупочная цена записывается и в справочник проекта; остальные варианты сохраняют свою.	“Client price” is a final price, the general markup is not added to it. If it is empty, client price = purchase + markup. A new purchase price is also written to the project reference list; the other options keep theirs.
+· {0} каб.	· {0} cables
+· внутри {0}	· {0} inside
+· закреплён	· pinned
+Ёмкость	Capacity
+Автоматически	Automatic
+Автономная работа	Backup operation
+Автономной работы не хватает на {0} ч при нагрузке {1} Вт	Backup time is short by {0} h at a load of {1} W
+Автосохранение	Autosave
+Автосохранение каждые {0} мин.	Autosave every {0} min.
+Автосохранение проекта «{0}» не выполнено: {1}	Project “{0}” was not autosaved: {1}
+Автосохранённая копия от {0} повреждена и не может быть открыта. Файл оставлен: {1}	The autosaved copy of {0} is damaged and cannot be opened. The file is kept: {1}
+Автотрасса	Auto route
+Автотрасса (A)	Auto route (A)
+Автотрасса не проходит через неё	Auto route does not cross it
+Автотрасса: {0}	Auto route: {0}
+Автотрасса: щёлкните два устройства. Программа покажет варианты с длиной и ценой.	Auto route: click two devices. The program shows options with length and price.
+Адрес	Address
+Адрес {0} заменяется первым свободным в сети «{1}».	The address {0} is replaced by the first free one in the network “{1}”.
+Адрес объекта не указан	Site address not specified
+Адреса заданы у всех сетевых устройств.	All network devices have addresses.
+Адреса сравниваются только внутри одной сети. Одинаковые подсети в изолированных сетях допустимы.	Addresses are compared only within one network. Identical subnets in isolated networks are allowed.
+Аккумулятор	Battery
+Аккумулятор ИБП	UPS battery
+Аккумуляторы	Batteries
+Акт выполненных работ	Work completion certificate
+Активность, %	Activity, %
+Аналог для	Equivalent of
+Артикул	Part number
+Архив	Archive
+Архив {0} дн.: в проекте ещё нет регистратора, срок не к чему отнести.	Archive {0} days: the project has no recorder yet, so there is nothing to apply the period to.
+Архив и ИБП	Archive and UPS
+Архиву не хватает {0} на {1} сут.{2}	The archive is short by {0!} for {1} days.{2!}
+БИН / ИИН	BIN / IIN
+БИН {0}	BIN {0}
+БИН или ИИН	BIN or IIN
+База CRM занята другим окном. Повторите через несколько секунд.	The CRM database is used by another window. Try again in a few seconds.
+База CRM изменена в другом окне программы. Данные обновлены: проверьте их и повторите действие.	The CRM database was changed in another window of the program. The data is refreshed: check it and repeat the action.
+База CRM повреждена. Файл не изменён; восстановите данные из резервной копии.	The CRM database is damaged. The file has not changed; restore the data from a backup.
+База CRM создана более новой версией программы (версия {0}, поддерживается до {1}). Она оставлена без изменений: обновите программу.	The CRM database was created by a newer version of the program (version {0}, supported up to {1}). It is left unchanged: update the program.
+База CRM: {0}	CRM database: {0!}
+База в резервной копии повреждена.	The database in the backup is damaged.
+База восстановлена из копии от {0}. Прежняя сохранена: {1}	The database was restored from the backup of {0}. The previous one is kept: {1}
+База клиентов восстановлена из копии. Повреждённая сохранена: {0}	The client database was restored from the backup. The damaged one is kept: {0}
+База клиентов недоступна, проектирование работает без неё. {0}	The client database is not available; design works without it. {0}
+База клиентов открыта с замечаниями:\n{0}	The client database was opened with issues:\n{0}
+База сравнения	Compared with
+Банковские реквизиты	Bank details
+Без RAID	No RAID
+Без КП…	Without quotation…
+Без кабелей	Without cables
+Без модели: {0}. Их порты не учтены.	Without a model: {0}. Their ports are not counted.
+Без объекта, время этого компьютера.	No site, time of this computer.
+Без освещения	No lighting
+Без подложки, прозрачности и сглаживания, с упрощёнными фигурами. Состав объектов тот же	No underlay, transparency or smoothing, simplified shapes. The set of objects is the same
+Без решения осталось: {0}. В проект они не попадут.\n\nЗаписать только принятые?	Undecided: {0}. They will not go into the project.\n\nApply only the accepted ones?
+Без ручных правок: {0}	Manual edits removed: {0}
+Бесперебойное питание	Uninterruptible power
+Битрейт основного потока	Main stream bitrate
+Битрейт части камер неизвестен: входящий поток регистратора не проверен.	The bitrate of some cameras is unknown: the incoming stream of the recorder is not checked.
+Битрейт, Мбит/с	Bitrate, Mbit/s
+Блок розеток	Power strip
+Бренд	Brand
+Бригада	Crew
+Бригада, вариант «{0}»	Crew, option “{0}”
+Бригада…	Crew…
+Будет взято	To be used
+Будет импортировано: линий {0}, подписей {1}, слоёв {2}	To be imported: {0} lines, {1} texts, {2} layers
+Буфер пуст. Выделите устройства и нажмите Ctrl+C.	The clipboard is empty. Select devices and press Ctrl+C.
+Бухта {0} м	Coil {0} m
+Бухты и отрезки	Coils and offcuts
+Бухты и отрезки проекта	Project coils and offcuts
+Бухты и отрезки…	Coils and offcuts…
+Было	Before
+Было, м	Before, m
+Бюджет PoE {0} → {1} Вт при нагрузке {2} Вт, останется {3} Вт.	PoE budget {0} → {1} W at a load of {2} W, {3} W left.
+В базе CRM есть записи неизвестного вида: {0}. Обновите программу.	The CRM database has records of an unknown type: {0}. Update the program.
+В каталоге нет дисков с известной ёмкостью.	The catalog has no disks with a known capacity.
+В каталоге нет коммутатора PoE с заполненными характеристиками для {0} устройств и {1} Вт.	The catalog has no PoE switch with complete parameters for {0} devices and {1} W.
+В каталоге нет модели «{0}».	The catalog has no model “{0}”.
+В каталоге нет подходящей модели. Добавьте карточку или измените проект вручную.	The catalog has no suitable model. Add a card or change the project manually.
+В каталоге нет регистратора на {0} каналов.	The catalog has no recorder for {0} channels.
+В копии	In the backup
+В копии нет части {0}.	The backup has no part {0}.
+В копию не вошли файлы, которых не было уже тогда: {0}.	Files that were already missing at that time are not in the backup: {0}.
+В наборе не указаны лицензии модели и программы запуска. Без них набор не устанавливается.	The package does not state the licenses of the model and the runtime. It cannot be installed without them.
+В наборе нет файла {0}. Выберите папку или ZIP целиком.	The package has no file {0}. Select the whole folder or ZIP.
+В наборе нет файла «{0}».	The package has no file “{0}”.
+В наличии у исполнителя	In the contractor's stock
+В одной фразе несколько действий. Дайте их по очереди.	There are several actions in one phrase. Give them one at a time.
+В описании набора неверный код. Допустимы латинские буквы, цифры, точка и дефис.	The package description has an invalid code. Latin letters, digits, dots and hyphens are allowed.
+В описании набора нет контрольной суммы файла «{0}».	The package description has no checksum for the file “{0}”.
+В описании набора нет названия или модели.	The package description has no name or model.
+В папке уже есть:\n{0}\n\nЗаменить?	Already in the folder:\n{0}\n\nReplace?
+В подсети «{0}» не хватает адресов для всех устройств.	The subnet “{0}” does not have enough addresses for all devices.
+В проекте должен остаться хотя бы один этаж.	The project must keep at least one floor.
+В проекте есть более новая редакция {0} на {1}. Договор остаётся на прежней сумме.	The project has a newer revision {0} for {1}. The contract keeps its previous amount.
+В проекте нет ИБП.	The project has no UPS.
+В проекте нет источника PoE с подключёнными устройствами.	The project has no PoE source with connected devices.
+В проекте нет кабельных линий.	The project has no cable lines.
+В проекте нет камер, точек доступа и другой нагрузки: подбирать нечего.	The project has no cameras, access points or other loads: there is nothing to select.
+В проекте нет камер.	The project has no cameras.
+В проекте нет оборудования с подтверждённой установкой. Введите фактические данные монтажа.	The project has no equipment with confirmed installation. Enter the as-built data.
+В проекте нет оборудования.	The project has no equipment.
+В проекте нет регистратора или видеосервера.	The project has no recorder or video server.
+В проекте нет регистратора или видеосервера: срок хранения не к чему отнести.	The project has no recorder or video server: there is nothing to apply the retention to.
+В проекте нет таких устройств: {0}.	The project has no such devices: {0!}.
+В проекте остаётся снимок выбранной карточки: правка каталога его не меняет.	The project keeps a snapshot of the selected card: editing the catalog does not change it.
+В пространстве модели нет поддерживаемых линий и текста.	The model space has no supported lines or text.
+В просьбе не назван вид устройства. Уточните, о чём речь.	The request does not name a type of device. Please specify it.
+В профиле правил не задан порог «{0}».	The “{0!}” threshold is not set in the rule profile.
+В рамке ничего нет.	There is nothing in the frame.
+В смете нет позиций с закупочной ценой: выберите модели оборудования или проложите кабель.	The estimate has no items with a purchase price: select equipment models or route cable.
+В смете нет строк.	The estimate has no rows.
+В тенге	In tenge
+В файле WAV нет звука.	The WAV file has no sound.
+В файле нет строк с оборудованием.	The file has no equipment rows.
+В черновике правятся только предложения. Остальные объекты меняйте в проекте.	Only suggestions can be edited on the draft. Change other objects in the project.
+В шкафу не хватает {0}U	The cabinet is short by {0}U
+В шкафу пусто. Выберите инструмент оборудования и щёлкните по шкафу.	The cabinet is empty. Choose an equipment tool and click the cabinet.
+В шкафу: {0}	In the cabinet: {0}
+В этом варианте	In this option
+В этом проекте уже есть свои данные моделей, взяты они: {0}.	This project already has its own model data, which is used: {0}.
+В этом разделе карточек нет. Нажмите «Новая модель».	There are no cards in this section. Click “New model”.
+В этот период работ нет	No jobs in this period
+ВН	ВН
+ВОЛС	ВОЛС
+Важность	Severity
+Валюта	Currency
+Валюта по умолчанию	Default currency
+Вариант	Option
+Вариант «{0}» уже есть.	The option “{0}” already exists.
+Вариант «{0}», строк {1}.	Option “{0}”, {1} rows.
+Вариант «{0}»: {1}	Option “{0}”: {1}
+Вариант сметы или утверждённая редакция	Estimate option or approved revision
+Вариантов нет. {0}	No options. {0}
+Вариантов сметы в проекте нет. Создайте смету на вкладке «Смета».	The project has no estimate options. Create an estimate on the “Estimate” tab.
+Варианты исправления выделенного замечания	Ways to fix the selected issue
+Варианты расстановки	Placement options
+Варианты трассы	Route options
+Варианты трассы между двумя устройствами	Route options between two devices
+Введите команду или вопрос.	Type a command or a question.
+Введите неотрицательное число.	Enter a non-negative number.
+Введите ставку налога или выберите «без налога».	Enter the tax rate or choose “no tax”.
+Введите сумму без налога. Если налога нет, она равна сумме договора.	Enter the amount without tax. If there is no tax, it equals the contract amount.
+Введите текст напоминания.	Enter the text of the reminder.
+Вдоль стен, прямые углы	Along walls, right angles
+Ведомость объёмов работ	Bill of quantities
+Величина	Value
+Вентиляторы	Fans
+Вернуть обычное расположение	Restore the usual layout
+Вернуть позицию в смету	Return the item to the estimate
+Вертикальный переход	Vertical transition
+Вертикальный переход…	Vertical transition…
+Вертикальный участок	Vertical segment
+Весь объект	Whole site
+Весь проект	Whole project
+Взаимное положение корпусов в проекте не задано: линия в другой корпус показана выходом вверх.	The relative position of the buildings is not set in the project: a line to another building is shown as an upward exit.
+Взять количество из проекта	Take the quantity from the project
+Вид	Type
+Вид затрат	Cost type
+Вид с камеры	Camera view
+Вид сзади	Rear view
+Вид спереди	Front view
+Видеонаблюдение	Video surveillance
+Видеосервер	Video server
+Видно {0} %, слепая часть {1} м²\nПерекрытие камер {2} м²\n{3}: {4} %{5}\nПороги: {6}	Visible {0}%, blind part {1} m²\nCamera overlap {2} m²\n{3}: {4}%{5}\nThresholds: {6}
+Видно, %	Visible, %
+Включить	Turn on
+Вместе с устройством удалятся его кабельные линии: {0}.	These cable lines will be deleted with the device: {0}.
+Вне шкафа	Not in a cabinet
+Внеплановый выезд…	Unplanned visit…
+Внешняя ссылка «{0}»	External reference “{0}”
+Внимание	Attention
+Внутренняя заметка	Internal note
+Внутренняя запись: в документы заказчика не попадает.	Internal record: it does not appear in customer documents.
+Внутренняя смета	Internal estimate
+Возврат	Refund
+Возвраты, ₸	Refunds, ₸
+Возврат…	Refund…
+Возвращено, ₸	Refunded, ₸
+Вопросы: {0} из {1}	Questions: {0} of {1}
+Восстановленная база не совпала с копией: {0}.	The restored database did not match the backup: {0!}.
+Вперёд	Forward
+Впишите сумму хотя бы напротив одного этапа.	Enter an amount next to at least one stage.
+Время	Time
+Время автономной работы	Backup time
+Время должно быть больше нуля.	The time must be greater than zero.
+Время работы не определено.	Runtime not determined.
+Вручную проект не сохранялся.	The project was never saved manually.
+Все бренды	All brands
+Все клиенты	All clients
+Все места в шкафу назначаются заново.	All places in the cabinet are assigned again.
+Все предложения	All suggestions
+Все работы	All work
+Все суммы без налога. Аванс доходом не считается: прибыль возникает при приёмке работ.	All amounts are without tax. An advance is not income: profit arises when the work is accepted.
+Всего без налога {0}, налог {1}.	Total without tax {0}, tax {1}.
+Всего для заказчика: {0}{1}	Total for the customer: {0}{1}
+Всего помещений {0}, площадь {1} м².	Rooms in total {0}, area {1} m².
+Всего устройств: {0}.	Devices in total: {0}.
+Всего: {0} → {1}, разница {2}. Прибыль: {3} → {4}.	Total: {0} → {1}, difference {2}. Profit: {3} → {4}.
+Вставить	Paste
+Вставить здесь	Paste here
+Вставить, в том числе в другой открытый проект	Paste, also into another open project
+Вставка	Paste
+Вставка блока (INSERT)	Block insert (INSERT)
+Вставлено: {0}{1}.	Pasted: {0}{1}.
+Вставьте текст задания или загрузите текстовый файл. Например: «На первом этаже 6 камер в коридоре. Архив 30 дней».	Paste the text of the brief or load a text file. For example: «На первом этаже 6 камер в коридоре. Архив 30 дней».
+Встреча	Meeting
+Вся трасса линии {0}	Whole route of line {0}
+Всё время	All time
+Вт	W
+Вт·ч	Wh
+Второй конец перехода должен быть на другом этаже. Выберите этаж вверху.	The other end of the riser must be on another floor. Select a floor at the top.
+Входит в работу	Included work
+Входы BNC	BNC inputs
+Входящий поток	Incoming stream
+Входящий поток, предел	Incoming stream limit
+Выберите PDF или Word для текстовых документов.	Choose PDF or Word for text documents.
+Выберите клиента в списке слева.	Select a client in the list on the left.
+Выберите клиента или объект в списке слева.	Select a client or a site in the list on the left.
+Выберите место.	Choose a place.
+Выберите модели у устройств проекта: заменять пока нечего.	Select models for the project devices: there is nothing to replace yet.
+Выберите объект в списке слева.	Select a site in the list on the left.
+Выберите порты двух разных устройств.	Select ports of two different devices.
+Выберите столбец артикула или наименования.	Select the part number or name column.
+Выберите столбец оптовой или дилерской цены.	Select the wholesale or dealer price column.
+Выберите строку: ниже появятся исходные записи каждой суммы.	Select a row: the source records of each amount appear below.
+Выберите утверждённую редакцию в списке на вкладке «Смета».	Select an approved revision in the list on the “Estimate” tab.
+Выберите хотя бы один формат чертежей.	Choose at least one drawing format.
+Выберите шкаф.	Select a cabinet.
+Выбор	Select
+Выбор (V)	Select (V)
+Выбор модели: {0}	Select model: {0}
+Выбрана {0}. Щёлкните места установки, Esc — закончить.	{0} selected. Click the installation points, Esc to finish.
+Выбранный клиент	Selected client
+Выбранный объект	Selected site
+Выбрано: {0}	Selected: {0}
+Выбрать	Select
+Выбрать SFP…	Select SFP…
+Выбрать модель	Select model
+Выбрать папку…	Choose folder…
+Выбрать файл	Choose file
+Выбрать…	Select…
+Выгружает модель. При следующем обращении она загрузится снова	Unloads the model. It will load again on the next request
+Выгружено: {0}, строк {1}	Exported: {0}, {1} rows
+Выгрузить открытую таблицу в CSV…	Export open table to CSV…
+Выгрузка: {0}	Export: {0}
+Выделенный участок трассы	Selected route segment
+Выделено: {0}	Selected: {0}
+Выделено: {0}.	Selected: {0}.
+Выделите занятый порт.	Select an occupied port.
+Выделите зону наблюдения.	Select a surveillance zone.
+Выделите зону наблюдения: щёлкните её границу или подпись.	Select a surveillance zone: click its border or label.
+Выделите камеру на плане или в 3D либо выберите её в списке вверху.	Select a camera on the plan or in 3D, or choose it in the list at the top.
+Выделите оборудование.	Select equipment.
+Выделите объект, чтобы приблизить его.	Select an object to zoom to it.
+Выделите предложение, чтобы исправить его. Объект можно передвинуть и на черновике.	Select a suggestion to correct it. You can also move the object on the draft.
+Выделите строку ведомости.	Select a row of the bill of materials.
+Выделите строку сметы.	Select an estimate row.
+Выделите устройства или объекты плана, чтобы повторить их.	Select devices or plan objects to duplicate them.
+Выделите устройства или объекты плана, чтобы скопировать их.	Select devices or plan objects to copy them.
+Выделите устройства или объекты плана.	Select devices or plan objects.
+Выделите устройство, участок или линию, чтобы изменить свойства.	Select a device, a segment or a line to edit its properties.
+Выделить всё на текущем этаже	Select all on the current floor
+Выделить всё на этаже	Select all on the floor
+Выделить линию {0}	Select line {0}
+Выделить рамкой	Select with a frame
+Выезд	Visit
+Выезд удалён	Visit deleted
+Выезды	Visits
+Вызывная панель	Door station
+Выполнена	Done
+Выполнено	Done
+Выполнить	Run
+Выполнить эту команду	Run this command
+Выпуск документов	Issue documents
+Выпуск комплекта	Issue document set
+Выпустить КП или смету…	Issue quotation or estimate…
+Выпустить комплект проекта…	Issue project document set…
+Выпустить…	Issue…
+Выпущен {0}, файлов {1}	Issued: {0}, {1} files
+Выпущено: {0}, файлов {1}	Issued: {0}, {1} files
+Вырезано	Cut
+Вырезано: {0}. Вставить — Ctrl+V.	Cut: {0}. Press Ctrl+V to paste.
+Вырезать	Cut
+Вырезать выделенное на плане	Cut the selection on the plan
+Высота	Height
+Высота {0} м недопустима: от 0 до 50 м от пола.	A height of {0} m is not allowed: from 0 to 50 m above the floor.
+Высота {0} м, поворот {1}°, наклон {2}°, угол {3}°{4}. Расчёт по модели проекта, не снимок с камеры.	Height {0} m, rotation {1}°, tilt {2}°, angle {3}°{4}. Calculated from the project model, not a camera image.
+Высота {0}U → {1}U.{2}{3}{4}	Height {0}U → {1}U.{2!}{3!}{4!}
+Высота в стойке	Rack height
+Высота должна быть больше нуля.	The height must be greater than zero.
+Высота должна быть от 0 до 100 м.	The height must be between 0 and 100 m.
+Высота наблюдения, м	Viewing height, m
+Высота не распознана как число.	The height was not recognized as a number.
+Высота неизвестна: {0}	Height unknown: {0}
+Высота новых участков. Подъёмы и спуски к устройствам добавляются автоматически.	Height of new segments. Rises and drops to devices are added automatically.
+Высота объекта	Object height
+Высота от пола этажа. Кабель пересчитается.	Height above the floor. The cable will be recalculated.
+Высота прокладки, м	Routing height, m
+Высота прямоугольника, м (или мм, см)	Height of the rectangle, m (or mm, cm)
+Высота точки, м	Point height, m
+Высота трассы после перехода, м	Route height after the transition, m
+Высота узла	Node height
+Высота узлов от пола, м	Node height above floor, m
+Высота установки камер, м	Camera mounting height, m
+Высота установки, м	Mounting height, m
+Высота устройства	Device height
+Высота участка	Segment height
+Высота шкафа	Cabinet height
+Высота шкафа неизвестна: выберите модель шкафа.	The cabinet height is unknown: select a cabinet model.
+Высота, м	Height, m
+Высота, материал стен, смена и другие надбавки сметы	Height, wall material, shift and other estimate surcharges
+Выход	Exit
+Выше	Up
+Выше шкафа: {0}	Above the cabinet: {0}
+ГБ	GB
+Гарантия	Warranty
+Гарантия по	Warranty until
+Гарантия с	Warranty from
+Гарантия, месяцев	Warranty, months
+Где находится проект «{0}»?	Where is the project “{0}”?
+Глубже шкафа «{0}»	“{0}” is deeper than the cabinet
+Глубже шкафа: {0}, {1} мм	Deeper than the cabinet: {0}, {1} mm
+Глубина	Depth
+Глубина, м	Depth, m
+Говорите…	Speak…
+Голос	Voice
+Голос не установлен	Voice is not installed
+Голос не установлен. Откройте «Модели…» и установите набор распознавания речи из файлов.	Voice is not installed. Open “Models…” and install the speech recognition package from files.
+Голос: {0} из {1}	Voice: {0} of {1}
+Горячие клавиши	Keyboard shortcuts
+Готовые файлы проверены: внутренних сведений нет.	The finished files were checked: no internal information.
+Гофра	Flexible conduit
+График	Schedule
+Группа	Group
+Группу можно перетащить на плане. Перемещение и удаление отменяются одним нажатием Ctrl+Z.	You can drag the group on the plan. Moving and deleting are undone with one Ctrl+Z.
+ДАННЫЕ НЕПОЛНЫЕ:\n{0}{1}	INCOMPLETE DATA:\n{0}{1}
+ДЕФИЦИТ {0} Вт	DEFICIT {0} W
+ДФ	ДФ
+Да	Yes
+Далее	Next
+Дальность	Range
+Дальность подсветки	Illumination range
+Данные неполные:	Incomplete data:
+Данные неполные: {0}.	Incomplete data: {0}.
+Дата	Date
+Дата договора	Contract date
+Дата подтверждения ещё не наступила.	The confirmation date is in the future.
+Дата прайса	Price list date
+Дата установки	Installation date
+Дата цены	Price date
+Даёт заказчик	From the customer
+Двери, окна и помещения найдены при условной ширине здания 30 м. После задания масштаба распознайте план ещё раз.	Doors, windows and rooms were found assuming a building width of 30 m. Recognize the plan again after setting the scale.
+Дверь	Door
+Движения {0}; остатки, переплата и просрочка на {1}. Долг одного объекта платежами другого не уменьшается.	Movements {0}; balances, overpayment and overdue as of {1}. Payments for one site do not reduce the debt of another.
+Двойной щелчок по участку	Double-click on a segment
+Двойной щелчок по шкафу	Double-click on a cabinet
+Действие	Action
+Действия с предметом или вставка в это место	Actions with the item or paste at this place
+Действует последний курс не позже сегодняшней даты. Введённый курс не меняет цены, уже перенесённые в смету.	The latest rate not later than today applies. An entered rate does not change prices already transferred to the estimate.
+Действует, дней (пусто — не указывать)	Valid for, days (empty: not shown)
+Демонтаж	Dismantling
+День	Day
+Дилер	Dealer
+Дилерская цена	Dealer price
+Диск	Disk
+Диски архива	Archive disks
+Диски не выбраны.	No disks selected.
+Диски не подходят: {0}	The disks do not fit: {0!}
+Диски: {0}	Disks: {0}
+Дисков	Disks
+Длина {0}	Length of {0}
+Длина {0}, толщина {1}.	Length {0}, thickness {1}.
+Длина вертикального участка задаётся высотами.	The length of a vertical segment is set by the heights.
+Длина изделия, м	Piece length, m
+Длина лотка равна нулю.	The tray length is zero.
+Длина перехода	Riser length
+Длина перехода должна быть больше нуля.	The riser length must be greater than zero.
+Длина перехода, м (пусто — по отметкам этажей)	Riser length, m (empty: from floor elevations)
+Длина по плану, м	Length on the plan, m
+Длина подключения (трасса и концы, без процента закупки) больше допустимой	The connection length (route and ends, without the purchase percentage) exceeds the limit
+Длина предварительная: масштаб плана не подтверждён.	The length is preliminary: the plan scale is not confirmed.
+Длина участка	Segment length
+Длина участка должна быть не меньше 0,01 м.	The segment length must not be less than 0,01 m.
+Длина, м	Length, m
+Длина, м (отметки этажей совпадают)	Length, m (floor elevations are equal)
+Длина, м (пусто — по отметкам этажей, {0} м)	Length, m (empty: from floor elevations, {0} m)
+Для голоса установите Microsoft Visual C++ Redistributable 2015–2022 (x64) и перезапустите программу. Остальные функции работают без него.	For voice, install Microsoft Visual C++ Redistributable 2015–2022 (x64) and restart the program. Everything else works without it.
+Для заказчика	For the customer
+Для инженера	For the engineer
+Для клиента	For the client
+Для кого	For
+Для монтажника	For the installer
+Для назначения «{0}» плотности хватает на {1} м² из {2}	The density is sufficient for “{0!}” on {1} m² of {2}
+Для отрезка укажите тип кабеля.	Specify the cable type for an offcut.
+Для предела: трасса и концы {0} м. {1}	For the limit: route and ends {0} m. {1}
+Для работ, у которых нет проекта в программе.	For work that has no project in the program.
+Для расстановки не хватает характеристик «{0}»: {1}.	Placement needs parameters of “{0}”: {1!}.
+Для сравнения нужны два варианта или утверждённая редакция.	Comparison needs two options or an approved revision.
+Для сравнения нужны хотя бы два варианта.	At least two options are needed for comparison.
+До работ	Before work
+Добавить	Add
+Добавить аккумуляторы {0} × {1}	Add batteries {0} × {1}
+Добавить здание или территорию…	Add building or area…
+Добавить излом	Add bend point
+Добавить коммутатор {0}	Add switch {0}
+Добавить предмет к выделению или убрать из него	Add an item to the selection or remove it
+Добавить строку	Add row
+Добавить строку…	Add row…
+Добавить этаж…	Add floor…
+Добавить…	Add…
+Добавлен	Added
+Добавлен файл «{0}»	File “{0}” added
+Добавлено файлов: {0}. Они хранятся в базе программы и попадают в резервную копию.	Files added: {0}. They are stored in the program database and included in the backup.
+Добавьте первого клиента кнопкой «Клиент…»	Add the first client with the “Client…” button
+Договор	Contract
+Договор {0} от {1}	Contract {0!} dated {1}
+Договор без КП	Contract without quotation
+Договор без налога {0}, уже принято {1}. Можно принять ещё {2}.	Contract without tax {0}, already accepted {1}. Another {2} can be accepted.
+Договор без связи с КП. Налог: {0}.	Contract not linked to a quotation. Tax: {0}.
+Договор заключается по утверждённой редакции КП. Утвердите вариант и обновите связь с проектом.	A contract is made from an approved quotation revision. Approve an option and update the project link.
+Договор и платежи	Contract and payments
+Договор по утверждённому КП	Contract from approved quotation
+Договор принят полностью.{0}	The contract is fully accepted.{0}
+Договор удалён	Contract deleted
+Договоров нет. Договор создаётся по утверждённой редакции КП связанного проекта: сумма копируется и от дальнейших правок проекта не зависит.	No contracts. A contract is created from an approved quotation revision of the linked project: the amount is copied and does not depend on later project changes.
+Договоры	Contracts
+Документ	Document
+Документ «{0}» на ту же сумму и дату уже записан.	The document “{0}” for the same amount and date is already recorded.
+Документ «{0}» на ту же сумму уже записан: «{1}», {2}.	The document “{0}” for the same amount is already recorded: “{1}”, {2}.
+Документ не записан: {0} Закройте файл в другой программе и повторите.	The document was not written: {0!} Close the file in the other program and try again.
+Документы	Documents
+Документы выпускаются на русском языке при любом языке программы.	Documents are issued in Russian whatever the program language.
+Документы ещё не выпускались.	No documents have been issued yet.
+Должность	Position
+Доли затраты должны быть положительными, по одной на каждую сдачу.	Cost shares must be positive, one per handover.
+Домофония	Intercom
+Допуск {0} %. Уточните размер или задайте масштаб заново. Метраж предварительный.	The tolerance is {0}%. Correct the dimension or set the scale again. Lengths are preliminary.
+Допустимая нагрузка	Permitted load
+Допустимого пути нет. Мешают: {0}.\n\nОни выделены на плане красным. Если кабель там разрешён, начертите проход (инструмент «Проход») и повторите построение. Линия не создана.	There is no permitted path. In the way: {0}.\n\nThey are highlighted in red on the plan. If cable is allowed there, draw a passage (the “Passage” tool) and build the route again. No line was created.
+Доступная энергия на выходе	Energy available at the output
+Другая сторона	Other side
+Другие варианты: {0}.	Other options: {0!}.
+Другие системы	Other systems
+Другое	Other
+Дубль: общая затрата записана несколько раз	Duplicate: a shared cost is recorded several times
+Дубль: такая строка в этой системе уже есть	Duplicate: this system already has such a row
+Дубль: эта позиция уже посчитана из проекта	Duplicate: this item is already counted from the project
+Ед.	Unit
+Единиц	Units
+Единица	Unit
+Единицы чертежа	Drawing units
+Есть у нас	We have
+Журнал выпусков	Issue log
+Журнал выпусков…	Issue log…
+Журнал изменений базы	Database change log
+Журнал изменений…	Change log…
+За монтажником записаны работы. Отметьте его как неработающего.	The installer has jobs. Mark the installer as inactive.
+За пределами модели	Outside the model
+Загружено из {0}: {1} строк. Цены сметы не изменились: перенесите их командой «Подобрать цены поставщиков».	Loaded from {0}: {1} rows. Estimate prices have not changed: transfer them with “Match supplier prices”.
+Загружено строк: {0}.\n\nПодобрать цены для варианта «{1}» сейчас?	Rows loaded: {0}.\n\nMatch prices for the option “{1}” now?
+Загрузите план этажа	Load a floor plan
+Загрузится строк: {0}, с ошибкой: {1}, требуют внимания: {2}. Цены проекта загрузка не меняет.	Rows to load: {0}, with errors: {1}, need attention: {2}. Loading does not change project prices.
+Загрузить	Load
+Загрузить TXT…	Load TXT…
+Загрузить курсы из Excel…	Load rates from Excel…
+Загрузить план	Load plan
+Загрузить план этажа	Load a floor plan
+Загрузить план…	Load plan…
+Загрузить прайс поставщика…	Load supplier price list…
+Загрузка процессора на поток	Processor load per stream
+Задание заказчика	Customer brief
+Задания: {0} из {1}	Briefs: {0} of {1}
+Задать масштаб	Set scale
+Задача	Task
+Заказчик	Customer
+Заканчивается гарантия: {0}	Warranty ends: {0}
+Закончить запись	Finish recording
+Закончить лоток или многоугольник	Finish a tray or a polygon
+Закрепить положение	Pin position
+Закрепить участок	Pin segment
+Закрепление участка	Segment pinned
+Закрепление участков не скопировано.	Pinning of segments is not copied.
+Закреплённый участок	Pinned segment
+Закрывает обзор до своей высоты, кабелю не мешает	Blocks the view up to its height, does not affect cable
+Закрыт	Closed
+Закрыть	Close
+Закрыть без записи	Close without applying
+Закрыть вкладку проекта	Close the project tab
+Закрыть проект	Close project
+Закупка	Purchase
+Закупка {0} ₸.	Purchase {0} ₸.
+Закупка оборудования, которое уже есть на объекте или поставляет заказчик	Purchase of equipment that is already on site or supplied by the customer
+Закупка, ₸	Purchase, ₸
+Закупка: {0}\nПригодный остаток: {1}	Purchase: {0}\nUsable remainder: {1}
+Закупочная цена	Purchase price
+Закупочная цена, ₸	Purchase price, ₸
+Замена	Replacement
+Замена действует только в этом варианте. Модели проекта и другие варианты не меняются.	A replacement applies only to this option. The project models and other options do not change.
+Замена модели в варианте	Model replaced in the option
+Замена: {0}	Replacement: {0}
+Заменить	Replace
+Заменить «{0}» на {1}	Replace “{0}” with {1}
+Заменить базу	Replace database
+Заменить можно только моделью того же типа.	A model can only be replaced by one of the same type.
+Заменить на {0}	Replace with {0}
+Заменить план этого этажа? Устройства и трассы сохранятся, масштаб нужно будет задать заново.	Replace the plan of this floor? Devices and routes are kept; the scale will have to be set again.
+Замены моделей в варианте…	Model replacements in option…
+Замены моделей, вариант «{0}»	Model replacements, option “{0}”
+Заменяет надбавку	Replaces surcharge
+Заменяет: {0}, {1}	Replaces: {0}, {1}
+Заменяется на: {0}, {1}	Replaced by: {0}, {1}
+Замер быстродействия	Performance test
+Замер быстродействия…	Performance test…
+Замер выполнен.	The test is done.
+Замер займёт около минуты: сохранение и открытие копии, пересчёты, показ модели в двух режимах. Проект не изменится. Не пользуйтесь программой до окончания.	The test takes about a minute: saving and opening a copy, recalculations, showing the model in two modes. The project does not change. Do not use the program until it finishes.
+Замер не выполнен. {0}	The test failed. {0}
+Замер: {0}	Test: {0}
+Замеры Wi-Fi не скопированы.	Wi-Fi measurements are not copied.
+Заметка	Note
+Заметка: {0}	Note: {0}
+Замечание	Issue
+Замечаний нет.	There are no issues.
+Замечаний нет. Проверены длины, лотки, раскрой, порты, PoE, адреса, магистрали, архив, ИБП, шкафы, обзор и Wi-Fi.	No issues. Lengths, trays, cutting, ports, PoE, addresses, trunks, archive, UPS, cabinets, coverage and Wi-Fi were checked.
+Замечания	Issues
+Занят	Occupied
+Занят вне проекта	Used outside the project
+Занято {0}U, свободно {1}U{2}{3}	Used {0}U, free {1}U{2}{3}
+Занятые порты	Occupied ports
+Занятые порты и нагрузка оборудования вне проекта не скопированы.	Occupied ports and the load of equipment outside the project are not copied.
+Запас {0} % недопустим.	A slack of {0}% is not allowed.
+Запас {0} %: {1} м.	Slack {0}%: {1} m.
+Запас архива	Archive reserve
+Запас в конце	Slack at the end
+Запас в конце, м (пусто — по устройству)	Slack at the end, m (empty: by device)
+Запас в начале	Slack at the start
+Запас в начале, м (пусто — по устройству)	Slack at the start, m (empty: by device)
+Запас кабеля	Cable slack
+Запас кабеля {0} → {1} %	Cable slack {0} → {1}%
+Запас кабеля…	Cable slack…
+Запас линии	Line slack
+Запас линии, м	Line slack, m
+Запас на концах: {0} м у «{1}» и {2} м у «{3}». Добавляется один раз на линию.	Slack at the ends: {0} m at “{1}” and {2} m at “{3}”. Added once per line.
+Запас на конце линии	Slack at the line end
+Запас на конце линии: {0} м	Slack at the line end: {0} m
+Запас не может быть отрицательным.	Slack cannot be negative.
+Запас патч-корда	Patch cord slack
+Запас самой линии: {0} м.	Own slack of the line: {0} m.
+Запас — от 0 до 100 %.	Slack must be from 0 to 100%.
+Запас, м	Slack, m
+Записанный файл не совпал с проектом. Прежняя версия сохранена.	The written file did not match the project. The previous version is kept.
+Записано одной правкой: {0}{1}. Отменить — Ctrl+Z.	Applied as one change: {0}{1}. Undo with Ctrl+Z.
+Записано. Внимание: у исполнителя «{0}» две работы одновременно, {1}–{2}.	Saved. Note: “{0}” has two jobs at the same time, {1}–{2}.
+Записать	Save
+Записать выезд…	Record visit…
+Записать принятые: {0}	Apply accepted: {0}
+Записать решение инженера по предупреждению	Record an engineer decision on a warning
+Записей	Records
+Записей нет.	No records.
+Записи	Records
+Запись	Record
+Запись WAV|*.wav	WAV recording|*.wav
+Запись {0} с  {1}	Recording {0} s  {1}
+Запись {0}, служебные данные {1}, резерв {2}. Нужно {3}.	Recording {0!}, service data {1!}, reserve {2!}. Needed {3!}.
+Запись из файла…	Recording from file…
+Запись календаря удалена	Calendar entry deleted
+Запись команды	Command recording
+Запись на регистратор вне группы не скопирована.	Recording to a recorder outside the group is not copied.
+Запись не началась (код {0}).	Recording did not start (code {0}).
+Запись проекта	Project record
+Заполнение {0} % при пределе {1} %	Fill {0}%, limit {1}%
+Заполнение не проверено: у кабеля не задано сечение	Fill not checked: the cable has no cross-section set
+Заполнение, %	Fill, %
+Заполнение: не задан тип лотка	Fill: the tray type is not set
+Заполнение: у кабеля не задано сечение	Fill: the cable has no cross-section set
+Заполняйте только подтверждённое. Пустая строка означает «не подтверждено»: в исполнительной документации факт останется пустым, проектное значение вместо него не ставится. Изменённая строка добавляет новую запись, прежняя остаётся в истории.	Fill in only what is confirmed. An empty row means “not confirmed”: the actual value stays empty in the as-built documentation and the design value is not used instead. A changed row adds a new record, the previous one stays in the history.
+Запретная зона	Restricted zone
+Запретная зона (Z)	Restricted zone (Z)
+Зарплата	Wages
+Затрата	Cost
+Затрата удалена	Cost deleted
+Затраты	Costs
+Затраты отнесены к сдаче	Costs assigned to the handover
+Затраты сдачи, ₸	Handover costs, ₸
+Затраты, ₸	Costs, ₸
+Затухание в одной стене	Attenuation in one wall
+Заявка	Request
+Звонок	Call
+Здание	Building
+Здание не добавлено: проверьте названия и отметку.	The building was not added: check the names and the elevation.
+Здание целиком	Whole building
+Здание целиком в 3D	Whole building in 3D
+Зеркало (RAID 1)	Mirror (RAID 1)
+Знаменатель масштаба, 1:	Scale denominator, 1:
+Значение	Value
+Зон наблюдения на плане нет. Начертите зону, чтобы посчитать обзор и слепые места.	There are no surveillance zones on the plan. Draw a zone to calculate coverage and blind spots.
+Зона без освещения: у «{0}» не задана дальность подсветки.	The zone has no lighting: the illumination range of “{0}” is not set.
+Зона наблюдения	Surveillance zone
+Зона наблюдения (N)	Surveillance zone (N)
+ИБП	UPS
+ИИ: {0}. {1}.	AI: {0}. {1}.
+ИТОГО потоков {0}	TOTAL streams {0}
+Идентификатор	Identifier
+Идентификатор заказчика	Customer identifier
+Идентификация	Identification
+Из них с PoE	Of these with PoE
+Из одной группы действует одно условие. Коэффициент 1 — без надбавки. «С высоты» включает условие само для частей выше отметки. «Спросить» — без отметки стоимость считается неполной. Работы — через запятую:	Only one condition of a group applies. Factor 1 means no surcharge. “From height” switches the condition on for parts above the mark. “Ask” means the cost is incomplete until the mark is set. Work types, separated by commas:
+Из открытого проекта…	From the open project…
+Из чего сложилась строка «{0}»	What makes up the row “{0}”
+Изв. охранный	Intrusion detector
+Изв. пожарный	Fire detector
+Известный размер должен быть больше нуля.	The known dimension must be greater than zero.
+Известный размер между точками. Без единицы — метры, можно 12000 мм или 1200 см	Known distance between the points. Without a unit it is metres; 12000 mm or 1200 cm also works
+Известный размер, м	Known dimension, m
+Извещатель охранный	Intrusion detector
+Извещатель пожарный	Fire detector
+Излишек, ₸	Excess, ₸
+Изменение нарушает связи данных: {0}.	The change breaks data links: {0!}.
+Изменения	Changes
+Изменится масштаб уже нанесённых объектов.\n\nКабель с запасом: {0} → {1} м\nЛотки: {2} → {3} м\n\nПрименить масштаб?	The scale of objects already drawn will change.\n\nCable with slack: {0} → {1} m\nTrays: {2} → {3} m\n\nApply the scale?
+Изменить строку…	Edit row…
+Изменить: «поставь две камеры в холле», «перенеси камеру 4 на 2 метра вправо», «поверни камеру 4 на 90 градусов», «высота камеры 4 — 3 метра», «архив 30 дней», «удали камеру 4», «отмени».	Change: «поставь две камеры в холле», «перенеси камеру 4 на 2 метра вправо», «поверни камеру 4 на 90 градусов», «высота камеры 4 — 3 метра», «архив 30 дней», «удали камеру 4», «отмени».
+Изменить…	Edit…
+Измерение закончено.	Measurement finished.
+Измерения	Measuring
+Измеренный или расчётный уровень сигнала	Measured or calculated signal level
+Измеренный уровень	Measured level
+Измеренный уровень, дБм (пусто — оценка)	Measured level, dBm (empty: estimate)
+Измеряю…	Measuring…
+Изображение (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg	Image (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg
+Изображение PNG (*.png)|*.png	PNG image (*.png)|*.png
+Изображение не сохранено. {0}	The image was not saved. {0}
+Изображение пустое: линий не найдено.	The image is empty: no lines found.
+Изображения|*.jpg;*.jpeg;*.png	Images|*.jpg;*.jpeg;*.png
+Импорт из Excel…	Import from Excel…
+Импорт оборудования	Equipment import
+Импорт оборудования: {0}	Equipment import: {0}
+Импорт отменён, проект не изменён.	Import cancelled, the project has not changed.
+Импорт чертежа	Drawing import
+Импортировано из {0}. Новые устройства стоят слева от плана: перетащите их на места.	Imported from {0}. The new devices are to the left of the plan: drag them into place.
+Импортировать	Import
+Имя	Name
+Имя проекта	Project name
+Имя устройства	Device name
+Инструменты	Tools
+Интервал автосохранения…	Autosave interval…
+Интервал не изменён: введите целое число от 1 до 60.	The interval was not changed: enter a whole number from 1 to 60.
+Интервал, минут (от 1 до 60)	Interval, minutes (1 to 60)
+Исполнение	Mounting type
+Исполнитель	Contractor
+Исполнительная ведомость оборудования	As-built equipment list
+Исполнительная документация	As-built documentation
+Исполнительные схемы	As-built diagrams
+Исполнительный кабельный журнал	As-built cable schedule
+Исправить	Correct
+Исправить перспективу фото	Correct photo perspective
+Исправить…	Fix…
+Исправление	Fix
+Исправление замечания	Fix issue
+Исправление перспективы	Perspective correction
+Исправно	Working
+Источник	Source
+Источник и признаки	Source and marks
+Источник и работы	Source and work
+Источник поставки	Supply source
+Источник правила	Rule source
+Источник предела	Limit source
+Источник цены	Price source
+Итог неполный: строк без цены {0}.	The total is incomplete: rows without a price: {0}.
+Итого	Total
+Итого, м	Total, m
+Ищу стены, проёмы и помещения…	Looking for walls, openings and rooms…
+К выделенному	To selection
+К закупке: {0} = {1} м.	To purchase: {0} = {1} m.
+К объекту	Go to site
+К сдаче {0} на {1}, ₸	To the handover of {0} for {1}, ₸
+К строке сметы	To estimate row
+К устройству не подходят кабельные линии.	No cable lines go to the device.
+К/с	fps
+КП отправлено	Quotation sent
+Кабелей	Cables
+Кабелей нет	No cables
+Кабелей: {0}, всего по участку {1} м\n{2}	Cables: {0}, {1} m in total along the segment\n{2}
+Кабель	Cable
+Кабель {0} ₸/м{1}, новый лоток {2} ₸/м{3},	Cable {0} ₸/m{1!}, new tray {2} ₸/m{3!},
+Кабель «{0}» используется в линии {1}. Сначала смените тип у линии.	The cable “{0}” is used in line {1}. Change the type of the line first.
+Кабель закупается целыми бухтами, лотки — целыми изделиями. Заказчик оплачивает отрезанные метры (Р08).	Cable is purchased in whole coils, trays in whole pieces. The customer pays for the metres cut (Р08).
+Кабель с запасом: {0} м. Лотки: {1} м.	Cable with slack: {0} m. Trays: {1} m.
+Кабель, с запасом	Cable, with slack
+Кабель, чистая длина	Cable, net length
+Кабельная линия	Cable line
+Кабельная линия (L)	Cable line (L)
+Кабельный журнал	Cable schedule
+Кабельный канал	Cable trunking
+Кабельных линий в проекте нет.	The project has no cable lines.
+Кадр	Frame
+Каждая запись связана с редакцией сметы и состоянием проекта.	Each entry is linked to the estimate revision and the state of the project.
+Каждая строка: движения своего периода и остатки на его конец. Поле «Период» здесь не применяется.	Each row shows the movements of its own period and the balances at its end. The “Period” field does not apply here.
+Как в проекте	As in the project
+Как для коммутатора	As for a switch
+Как для шкафа	As for a cabinet
+Как назвать? Например: переименуй {0} в «Вход».	What should it be called? For example: «переименуй {0} в «Вход»».
+Календарь	Calendar
+Калибровка	Calibration
+Камер	Cameras
+Камер {0}, каналов {1}{2}.	Cameras {0}, channels {1}{2!}.
+Камера	Camera
+Камера (1)	Camera (1)
+Камера, м	Camera, m
+Камеры появятся на плане после подтверждения; каждую можно переставить.	The cameras appear on the plan after you confirm; you can move each of them.
+Канал перегружен на {0} Мбит/с: {1}	The link is overloaded by {0} Mbit/s: {1!}
+Каналы	Channels
+Каналы записи	Recording channels
+Картинку не удалось прочитать. Сохраните логотип в PNG или JPEG и повторите.	The picture could not be read. Save the logo as PNG or JPEG and try again.
+Каталог	Catalog
+Каталог не прошёл проверку после записи.	The catalog did not pass the check after writing.
+Каталог не сохранён: {0}	The catalog was not saved: {0!}
+Каталог оборудования	Equipment catalog
+Каталог оборудования не прочитан, открыты тестовые карточки. Прежний файл сохранён: {0}	The equipment catalog could not be read, test cards are open. The previous file is kept: {0}
+Каталог пуст. Добавьте модели: «Оборудование → Каталог…».	The catalog is empty. Add models: “Equipment → Catalog…”.
+Каталог…	Catalog…
+Качество помощника	Assistant quality
+Класс IK	IK rating
+Класс IP	IP rating
+Клиент	Client
+Клиенты	Clients
+Клиенты и объекты	Clients and sites
+Клиенты, договоры и платежи хранятся на этом компьютере отдельно от проектов.	Clients, contracts and payments are stored on this computer separately from projects.
+Клиент…	Client…
+Книга Excel (*.xlsx)|*.xlsx	Excel workbook (*.xlsx)|*.xlsx
+Когда	When
+Кодек	Codec
+Кол-во	Qty
+Колесо	Wheel
+Количество	Quantity
+Количество = основание × норма, с округлением вверх. Норма 0 отключает позицию. Столбец «Устройство» действует только для основания «устройство».	Quantity = basis × norm, rounded up. A norm of 0 turns the item off. The “Device” column applies only to the “device” basis.
+Количество и цена не могут быть отрицательными.	The quantity and the price cannot be negative.
+Количество изменено вручную и отличается от проекта	The quantity was changed manually and differs from the project
+Количество не может быть отрицательным.	The quantity cannot be negative.
+Количество — целое число.	The quantity must be a whole number.
+Количество, {0}	Quantity, {0}
+Колонна	Column
+Команда содержит «не». Напишите её без отрицания, чтобы ничего не изменить по ошибке.	The command contains «не» (not). Write it without the negation so that nothing is changed by mistake.
+Команды и вопросы пишите и произносите по-русски.	Type and speak commands and questions in Russian.
+Команды: {0} из {1}	Commands: {0} of {1}
+Коммерческое предложение	Quotation
+Коммерческое предложение для заказчика	Quotation for the customer
+Коммутатор	Switch
+Коммутатор (3)	Switch (3)
+Коммутатор и регистратор для устройств проекта	Switch and recorder for the project devices
+Коммутатор, м	Switch, m
+Коммутаторов и шкафов с линиями нет.	There are no switches or cabinets with lines.
+Коммутация портов	Port patching
+Комплект {0}	Document set: {0!}
+Комплект выпущен. Не сформированы:\n{0}	The set was issued. Not produced:\n{0}
+Компоновка шкафа	Cabinet layout
+Конец	End
+Контакт	Contact
+Контакт удалён	Contact deleted
+Контакты	Contacts
+Контр. размер (C)	Control dim. (C)
+Контрольная точка Wi-Fi: щёлкните место. Уровень можно измерить и ввести справа или оценить расчётом.	Wi-Fi check point: click the place. You can measure the level and enter it on the right or estimate it by calculation.
+Контрольный размер	Control dimension
+Контрольный размер {0} м	Control dimension {0} m
+Контрольный размер {0} м: по плану {1} м, расхождение {2} % при допуске {3} %.	Control dimension {0} m: {1} m on the plan, deviation {2}%, tolerance {3}%.
+Контрольный размер: щёлкните два конца известного размера, по которому масштаб не задавался.	Control dimension: click the two ends of a known dimension that was not used to set the scale.
+Контрольных размеров: {0}, расхождение до {1} %	Control dimensions: {0}, deviation up to {1}%
+Конфликт правил: {0}	Rule conflict: {0!}
+Конфликт: участок трассы закреплён. Отпустите кнопку, чтобы выбрать исправление.	Conflict: a route segment is pinned. Release the button to choose a fix.
+Копировать	Copy
+Копирую и проверяю {0}	Copying and checking {0}
+Копия	Copy
+Копия группы	Copy of the group
+Копия исправна. Рабочая база не изменялась.	The backup is intact. The working database has not changed.
+Копия от {0} развёрнута отдельно: контрольные суммы, число записей, связи и итоги совпали.{1}\n\n«Заменить базу» поставит её вместо рабочей. Прежняя база останется рядом в отдельной папке.	The backup from {0} was unpacked separately: checksums, record counts, links and totals match.{1}\n\n“Replace database” puts it in place of the working one. The previous database stays nearby in a separate folder.
+Копия сохранена: {0}. Записей {1}, файлов {2}.{3}	Backup saved: {0}. Records {1}, files {2}.{3}
+Копия хранит свои цены, расценки, условия и замены моделей: дальше варианты меняются независимо. Количества всегда берутся из проекта.	A copy keeps its own prices, rates, terms and model replacements: after that the options change independently. Quantities always come from the project.
+Коэф.	Factor
+Коэффициент	Factor
+Кратчайший	Shortest
+Крепится сзади	Mounted at the rear
+Критерий: меньше новой длины, затем дешевле, затем меньше бухт (Р05 не согласовано).	Criterion: less new length, then cheaper, then fewer coils (Р05 not agreed).
+Критическая ошибка	Critical error
+Критических {0}, предупреждений {1}, рекомендаций {2}, не проверено {3}.	Critical {0}, warnings {1}, recommendations {2}, not checked {3}.
+Критических замечаний: {0} → {1}.	Critical issues: {0} → {1}.
+Критических: {0}, предупреждений: {1}, рекомендаций: {2}, не проверено: {3}. Щёлкните строку, чтобы показать объект.	Critical: {0}, warnings: {1}, recommendations: {2}, not checked: {3}. Click a row to show the object.
+Куда перенести? Укажите сторону плана и расстояние или помещение.	Where to? Give a side of the plan and a distance, or a room.
+Купить	To buy
+Курс	Rate
+Курсы валют	Exchange rates
+Курсы валют…	Exchange rates…
+Курсы из {0}:\n{1}{2}\n\nЗаписать?	Exchange rates from {0}:\n{1}{2}\n\nSave them?
+Курсы не загружены: в строке {0} направление «{1}» не распознано.	The rates were not loaded: in row {0} the direction “{1}” was not recognized.
+Курсы не загружены: проверьте строку {0}.	The rates were not loaded: check row {0}.
+Курсы не найдены. Нужны столбцы: валюта, дата, курс, при необходимости — единиц и направление.	No exchange rates found. Columns required: currency, date, rate and, if needed, units and direction.
+Курсы сохранены. Цены, уже перенесённые в смету, не изменились.	Exchange rates saved. Prices already transferred to the estimate have not changed.
+Л{0}	Л{0}
+Левая панель: инструменты и каталог	Left panel: tools and catalog
+Лестница	Stairs
+Линии	Lines
+Линии к устройствам вне группы не скопированы: {0}.	Lines to devices outside the group are not copied: {0}.
+Линии получат порты по порядку{0}. Заданные вручную порты не меняются.	Lines get ports in order{0!}. Ports set manually do not change.
+Линии через другие этажи не скопированы: {0}.	Lines through other floors are not copied: {0}.
+Линий {0}, чистая длина {1} м, с запасом {2} м.	Lines {0}, net length {1} m, with slack {2} m.
+Линий без порта нет.	There are no lines without a port.
+Линий внутри группы: {0}, наружу: {1}	Lines inside the group: {0}, going out: {1}
+Линий нет.	There are no lines.
+Линий: {0}    Чистая длина: {1} м    С запасом: {2} м    Лотки: {3} м	Lines: {0}    Net length: {1} m    With slack: {2} m    Trays: {3} m
+Линия	Line
+Линия {0}	Line {0}
+Линия {0} разворачивается в этой точке, излом нельзя убрать.	Line {0} turns back at this point, the bend point cannot be removed.
+Линия {0}: введите уложенную длину больше нуля.	Line {0}: enter an installed length greater than zero.
+Линия {0}: трасса прерывается.	Line {0}: the route is broken.
+Линия длиннее дальности SFP-модуля	The line is longer than the SFP module range
+Линия должна начинаться и заканчиваться на устройстве.	A line must start and end at a device.
+Линия начинается на устройстве. Щёлкните камеру или другое устройство.	A line starts at a device. Click a camera or another device.
+Линия не найдена.	The line was not found.
+Линия: щёлкните первое устройство, точки поворота и последнее устройство. Щелчок по лотку или трассе — общий участок. Shift — прямой угол, Backspace — убрать точку.	Line: click the first device, the turning points and the last device. Clicking a tray or a route makes a shared segment. Shift for a right angle, Backspace to remove a point.
+Лист Excel слишком большой.	The Excel sheet is too large.
+Лист «{0}» (импортируется только модель)	Layout “{0}” (only the model is imported)
+Лицензия «{0}» отмечена как не разрешающая коммерческое использование. Набор не установлен.	The license “{0}” is marked as not allowing commercial use. The package was not installed.
+Лицензия модели: {0}. Лицензия движка: {1}. Источник: {2}.	Model license: {0}. Engine license: {1}. Source: {2}.
+Логотип	Logo
+Логотип больше 5 МБ. Уменьшите изображение.	The logo is larger than 5 MB. Reduce the image.
+Логотип для документов	Logo for documents
+Логотип…	Logo…
+Лотки	Trays
+Лотки, всего	Trays, total
+Лотки, всего: {0} м. Каждый участок считается один раз, сколько бы кабелей в нём ни шло.	Trays, total: {0} m. Each segment is counted once, however many cables run in it.
+Лотки, каналы и трубы	Trays, trunking and conduits
+Лотки, каналы и трубы…	Trays, trunking and conduits…
+Лотков в проекте нет.	The project has no trays.
+Лоток	Tray
+Лоток (T)	Tray (T)
+Лоток {0}	Tray {0}
+Лоток переполнен, нужно сечение {0} мм²{1}	The tray is overfilled, a cross-section of {0} mm² is required{1!}
+Лоток уже на объекте	Tray already on site
+Лоток: укажите точки, завершите клавишей Enter или двойным щелчком. Shift — прямой угол.	Tray: click the points and finish with Enter or a double click. Shift for a right angle.
+МГц	MHz
+Марка, модель или тип	Brand, model or type
+Маркировка	Label
+Маркировка {0}	Label {0}
+Маркировка линии	Line label
+Маркировка линий	Line labels
+Масса	Weight
+Массовое удаление голосом и текстом не выполняется. Удаляйте устройства по одному или выделите их на плане.	Bulk deletion by voice or text is not performed. Delete devices one at a time or select them on the plan.
+Масштаб	Scale
+Масштаб (K)	Scale (K)
+Масштаб взят из единиц чертежа	Scale taken from the drawing units
+Масштаб задан по размеру {0} м	Scale set from a dimension of {0} m
+Масштаб задан по размеру {0} м.	The scale is set from a dimension of {0} m.
+Масштаб и ширина листа должны быть больше нуля.	The scale and the sheet width must be greater than zero.
+Масштаб не задан, длины предварительные.	The scale is not set, the lengths are preliminary.
+Масштаб не изменён. {0}	The scale was not changed. {0}
+Масштаб не изменён: введите числа.	The scale was not changed: enter numbers.
+Масштаб не изменён: размер не распознан как число.	The scale was not changed: the dimension was not recognized as a number.
+Масштаб не подтверждён	The scale is not confirmed
+Масштаб не подтверждён — метраж предварительный	Scale not confirmed: lengths are preliminary
+Масштаб не подтверждён, длина предварительная.	The scale is not confirmed, the length is preliminary.
+Масштаб плана	Plan scale
+Масштаб планов	Plan scale
+Масштаб по размерам не определён: надписи не прочитаны или расходятся. Задайте размер вручную.	The scale could not be determined from dimensions: the labels were not read or do not agree. Set a dimension manually.
+Масштаб по размеру {0} м	Scale from the dimension {0} m
+Масштаб расходится с размером {0} м	The scale does not match the dimension of {0} m
+Масштаб чертежа	Drawing scale
+Масштаб чертежа 1:N…	Drawing scale 1:N…
+Масштаб: щёлкните два конца известного размера.	Scale: click the two ends of a known dimension.
+Материал	Material
+Материалы	Materials
+Материалы, которые уже есть	Materials already in stock
+Материалы, которые уже есть…	Materials already in stock…
+Мбит/с	Mbit/s
+Меняется общий процент проекта. Профили типов кабеля и отдельных линий прежние.	The general percentage of the project changes. The profiles of cable types and separate lines stay the same.
+Места для дисков	Disk bays
+Места получит только неразмещённое оборудование.	Only equipment without a place gets one.
+Место	Location
+Место в шкафу	Place in the cabinet
+Метраж предварительный: масштаб плана не подтверждён.	The lengths are preliminary: the plan scale is not confirmed.
+Микрофон не найден. Подключите его или введите команду текстом.	No microphone found. Connect one or type the command.
+Микрофон не открылся (код {0}). Проверьте доступ: Параметры Windows → Конфиденциальность → Микрофон → классические приложения.	The microphone could not be opened (code {0}). Check access: Windows Settings → Privacy → Microphone → desktop apps.
+Минимум доказан полным перебором.	The minimum is proven by exhaustive search.
+Минимум стоимости	Lowest cost
+Моделей: {0}. Выберите модель и щёлкните место на плане.	Models: {0}. Choose a model and click a place on the plan.
+Модели и голос	Models and voice
+Модели и голос…	Models and voice…
+Модели каталога	Catalog models
+Модели оборудования с фото и поиском	Equipment models with photos and search
+Модели…	Models…
+Модель	Model
+Модель 3D	3D model
+Модель 3D или план	3D model or plan
+Модель «{0}» уже есть.	The model “{0}” already exists.
+Модель вернула неразборчивый ответ. Повторите или введите команду точнее.	The model returned an unclear answer. Try again or type the command more precisely.
+Модель вернула ошибку {0}. {1}	The model returned error {0}. {1}
+Модель готовит ответ…	The model is preparing an answer…
+Модель для плана, чата и задания	Model for plans, chat and briefs
+Модель добавила число, которого не было в просьбе: {0}. Проверьте команду.	The model added a number that was not in the request: {0}. Check the command.
+Модель камеры не выбрана: камеры поставлены по углам, обзор не рассчитан.	No camera model is selected: the cameras are placed in the corners, coverage is not calculated.
+Модель не выбрана	No model selected
+Модель не выбрана, характеристики неизвестны	No model selected, parameters unknown
+Модель не запустилась за {0} мин.	The model did not start in {0} min.
+Модель не ответила за {0} мин и остановлена.	The model did not answer in {0} min and was stopped.
+Модель не установлена: работают правила	No model installed: rules are used
+Модель по проекту	Design model
+Модель построена по координатам и высотам проекта. Просмотр ничего в проекте не меняет.	The model is built from the project coordinates and heights. Viewing does not change anything in the project.
+Модель проекта	Project model
+Модель прочитала просьбу так: «{0}».	The model read your request as: “{0}”.
+Модель шкафа	Cabinet model
+Модель: {0}	Model: {0}
+Можно выделить несколько строк с Shift или Ctrl	Select several rows with Shift or Ctrl
+Можно принять ещё {0} без налога.	Another {0} without tax can be accepted.
+Монтаж	Installation
+Монтажник	Installer
+Монтажники	Installers
+Монтажники записаны.	Installers saved.
+Монтажники…	Installers…
+Мощность PoE на входе устройства	PoE power at the device input
+Мощность PoE на порту коммутатора	PoE power at the switch port
+Мощность неизвестна: {0}. Итог неполный.	Power unknown: {0}. The total is incomplete.
+Мощность неизвестна: {0}{1}. Бюджет PoE по ним не проверен, выберите модели.	Power unknown: {0}{1!}. The PoE budget is not checked for them, select models.
+Мощность передатчика	Transmitter power
+Мышь на плане	Mouse on the plan
+НЕ РАЗМЕЩЕНА	NOT PLACED
+НЕ загрузится: {0}	WILL NOT load: {0!}
+НЕ отправляйте заказчику.	DO NOT send to the customer.
+НЕ отправляйте заказчику: внутри закупка и прибыль.	DO NOT send to the customer: purchase prices and profit are inside.
+На {0}: поступило {1} − возвращено {2} = {3}. Остаток {4}, просрочено {5}, переплата {6}.	As of {0}: received {1} − refunded {2} = {3}. Balance {4}, overdue {5}, overpaid {6}.
+На листе больше {0} строк. Разделите файл.	The sheet has more than {0} rows. Split the file.
+На одних этапах излишек, на других долг. Распределите {0}: измените этап у платежа.	Some stages are overpaid while others have debt. Allocate {0}: change the stage of the payment.
+На основе	Based on
+На сколько градусов повернуть?	By how many degrees should it rotate?
+На сколько метров перенести?	How many metres should it move?
+На удаляемый этап записаны платежи или сдача. Сначала перенесите их.	The stage being deleted has payments or a handover. Move them first.
+На этаже есть устройства, трассы или геометрия. Сначала удалите их.	The floor has devices, routes or geometry. Delete them first.
+На этаже нечего выделять.	There is nothing to select on this floor.
+На этаже уже есть объекты. После исправления фото они останутся на своих координатах и могут не совпасть с планом.\n\nПродолжить?	The floor already has objects. After the photo is corrected they stay at their coordinates and may not match the plan.\n\nContinue?
+На этих дисках поместится примерно {0} дн.	These disks will hold about {0} days.
+На этом этаже нет плана.	This floor has no plan.
+Наблюдение	Observation
+Набор занят. Остановите модель и повторите установку. ({0})	The package is in use. Stop the model and install again. ({0!})
+Набор модели (*.zip)|*.zip	Model package (*.zip)|*.zip
+Набор модели не читается: {0}	The model package cannot be read: {0}
+Набор не удалён полностью: {0}	The package was not removed completely: {0}
+Набор удалён.	Package removed.
+Наборы ставятся из заранее подготовленных файлов. Программа ничего не скачивает и ничего не отправляет: модель запускается на этом компьютере и доступна только самой программе.	Packages are installed from files prepared in advance. The program downloads nothing and sends nothing: the model runs on this computer and only the program itself can use it.
+Наведите указатель на предмет: расстояние и плотность пикселей. Положение камеры меняется на плане и в свойствах справа.	Point at an object to see the distance and pixel density. Change the camera position on the plan and in the properties on the right.
+Нагрузка PoE вне проекта, Вт	PoE load outside the project, W
+Нагрузка PoE, Вт	PoE load, W
+Нагрузка больше мощности ИБП	The load is above the UPS power
+Нагрузка вне проекта	Load outside the project
+Нагрузка вне проекта, Вт	Load outside the project, W
+Нагрузка канала «{0}», {1} Мбит/с	Load of the link “{0}”, {1} Mbit/s
+Нагрузок {0}, портов нужно {1}{2}, у имеющихся коммутаторов {3}. PoE: {4} Вт{5}, у имеющихся {6} Вт. Нужно {7} шт: {8} портов PoE, {9} Вт{10}.	Loads {0}, ports needed {1}{2!}, existing switches have {3}. PoE: {4} W{5!}, existing {6} W. {7} pcs needed: {8} PoE ports, {9} W{10!}.
+Назад	Back
+Название	Name
+Название «{0}» повторяется.	The name “{0}” is repeated.
+Название варианта	Option name
+Название варианта пустое или повторяется.	The option name is empty or repeated.
+Название и согласование профиля…	Profile name and approval…
+Название налога	Tax name
+Название объекта	Object name
+Название профиля	Profile name
+Назначен дважды	Assigned twice
+Назначение	Purpose
+Назначение зоны	Zone purpose
+Назначение портов	Port assignment
+Назначения портов, патч-корды и радиоканалы не скопированы.	Port assignments, patch cords and radio links are not copied.
+Назначенная работа	Assigned work
+Назначено портов: {0}, не хватает: {1}.	Ports assigned: {0}, missing: {1}.
+Назначить порты	Assign ports
+Назначить свободные порты: {0}	Assign free ports: {0}
+Назначить свободный адрес	Assign a free address
+Наибольшая нагрузка	Maximum load
+Наибольший диск	Largest disk
+Наименование	Name
+Наименьшая освещённость	Minimum illumination
+Найдена дуга открывания.	A door swing arc was found.
+Найдено:	Found:
+Найдены линии остекления.	Glazing lines were found.
+Найдены равные ступени.	Equal steps were found.
+Накладные расходы архива	Archive overhead
+Наклон вниз, °	Tilt down, °
+Наклон есть только у камер.	Only cameras have a tilt.
+Наклон камеры	Camera tilt
+Наклон отсчитывается вниз от горизонтали.	The tilt is counted down from the horizontal.
+Наклон — от −90 до 90°.	The tilt must be from −90 to 90°.
+Наличие	In stock
+Наличие проверено	Stock checked
+Налог	Tax
+Написано локальной моделью. Числа берите из расчёта.	Written by the local model. Take the numbers from the calculation.
+Напоминание	Reminder
+Напоминание выполнено	Reminder done
+Напоминание отложено	Reminder postponed
+Напоминание…	Reminder…
+Напоминания	Reminders
+Направление	Direction
+Например: 1, 2, 10-16	For example: 1, 2, 10-16
+Настройка	Setup
+Настройка действует до закрытия программы: {0}	The setting works until the program is closed: {0}
+Наценка	Markup
+Наценка на материалы	Materials markup
+Наценка на материалы, %	Materials markup, %
+Наценка на оборудование	Equipment markup
+Наценка на оборудование, %	Equipment markup, %
+Наценка на работы	Work markup
+Наценка на работы, %	Work markup, %
+Наценка строки заменяет общую. Скидка применяется после наценки и коэффициентов. Программа не подставляет ставку налога: введите свою.	A row markup replaces the general one. The discount is applied after the markup and factors. The program does not fill in a tax rate: enter yours.
+Наценка, %	Markup, %
+Наценки и налог	Markups and tax
+Наценки, налог и платежи…	Markups, tax and payments…
+Начало	Start
+Начало и конец линии совпадают.	The start and the end of the line are the same.
+Начать запись. Распознанный текст появится в поле ввода, его можно исправить	Start recording. The recognized text appears in the input box, where you can edit it
+Начертите помещение или дайте ему название на плане, либо поставьте устройство инструментом слева.	Draw the room or name it on the plan, or place the device with a tool on the left.
+Наша цена	Our price
+Наша цена за единицу, ₸	Our price per unit, ₸
+Наша цена, ₸	Our price, ₸
+Наши затраты входят в себестоимость ровно один раз. «В цене работ» — отдельной строки у заказчика нет. «Заменяет надбавку» — условие, за которое уже платят этой строкой.	Our costs are counted in the cost exactly once. “In work price” means the customer sees no separate row. “Replaces surcharge” is the condition already paid for by this row.
+Не больше камер	Maximum cameras
+Не включать	Leave off
+Не вошли отсутствующие файлы: {0}.	Missing files were not included: {0}.
+Не всё оборудование размещено по юнитам	Not all equipment is placed on rack units
+Не задана наша цена, себестоимость занижена	Our price is not set, the cost is too low
+Не закупается и не монтируется	Not purchased and not installed
+Не записано: {0} Проект не изменён.	Not applied: {0} The project has not changed.
+Не менять эту цену	Do not change this price
+Не найден столбец «Дата».	The column «Дата» was not found.
+Не найден файл	File not found
+Не найден файл «{0}» объекта «{1}».	The file “{0}” of the site “{1}” was not found.
+Не найдена строка заголовков со столбцом «Модель». Ожидаемые столбцы: {0}.	The header row with the column «Модель» was not found. Expected columns: {0}.
+Не найдены заголовки «Валюта», «Дата», «Курс».	The headers «Валюта», «Дата», «Курс» were not found.
+Не определено	Not defined
+Не от ИБП	Not from a UPS
+Не отнесено, ₸	Not assigned, ₸
+Не отнесены к сдачам затраты {0}.	Costs of {0} are not assigned to handovers.
+Не подключены	Not connected
+Не подходит к проекту: {0}	Does not fit the project: {0}
+Не подходит: {0} {1}	Does not fit: {0} {1}
+Не помещается по высоте шкафа «{0}»	“{0}” does not fit the cabinet height
+Не понял команду. Проект не изменён.	I did not understand the command. The project has not changed.
+Не понял, какое устройство. Назовите вид и номер, например «камеру 4».	It is not clear which device you mean. Name the type and the number, for example «камеру 4».
+Не понял, что поставить. Например: «поставь две камеры в холле».	It is not clear what to place. For example: «поставь две камеры в холле».
+Не попадёт на план	Will not appear on the plan
+Не проверено	Not checked
+Не проверено: {0}.	Not checked: {0!}.
+Не распознано и требует внимания: {0}	Not recognized and needs attention: {0}
+Не сохранено: {0}	Not saved: {0!}
+Не сохранять	Don't save
+Не сформированы: {0}	Not produced: {0}
+Не требуется	Not required
+Не удалось открыть проект: {0}	The project could not be opened: {0!}
+Не удалось прочитать страницу {0}.	Page {0} could not be read.
+Не удалось сохранить проект: {0}	The project could not be saved: {0!}
+Не указано помещение.	No room specified.
+Не установлено. Программа работает без неё: команды, распознавание плана по правилам, расчёты и документы доступны.	Not installed. The program works without it: commands, rule-based plan recognition, calculations and documents are available.
+Не учтено	Not included
+Не учтено в «{0}»: {1}	Not included in “{0}”: {1}
+Не хватает	Missing
+Не хватает данных	Missing data
+Не хватает данных: {0}	Missing data: {0!}
+Не хватает данных: {0}.	Missing data: {0!}.
+Не хватает места: нужно {0} ГБ, свободно {1} ГБ.	Not enough space: {0} GB needed, {1} GB free.
+Не хватает портов: {0} — {1}. Соединения между коммутаторами не учтены	Not enough ports: {0} — {1!}. Links between switches are not counted
+Не хватило памяти для показа страницы PDF.	There was not enough memory to show the PDF page.
+Не число: «{0}».	Not a number: “{0}”.
+Неделя	Week
+Недопустимая высота прокладки.	The routing height is not allowed.
+Недопустимый путь в наборе: «{0}».	Invalid path in the package: “{0}”.
+Неисправно	Faulty
+Непредвиденная ошибка: {0}\n\nПроект остаётся открытым. Сохраните его под новым именем.\nПодробности: {1}	Unexpected error: {0}\n\nThe project stays open. Save it under a new name.\nDetails: {1}
+Непредвиденные расходы	Contingency
+Непредвиденные расходы, % себестоимости	Contingency, % of cost
+Неприменимо: {0}	Cannot be applied: {0}
+Нет	No
+Нет ни бухт, ни отрезков для этого кабеля.	There are no coils or offcuts for this cable.
+Ни один документ не сформирован. {0}	No documents were produced. {0}
+Ни одна цена не выбрана.	No price is selected.
+Ниже	Down
+Ниже обнаружения	Below detection
+Ниже порога.	Below the threshold.
+Нижний юнит (пусто — не размещено)	Lowest unit (empty: not placed)
+Нижняя панель: таблицы и итоги	Bottom panel: tables and totals
+Ничего не найдено.	Nothing found.
+Новая линия	New line
+Новая модель	New model
+Новая работа	New job
+Новая рабочая редакция из ред. {0}	New working revision from rev. {0}
+Новая рабочая редакция из утверждённой	New working revision from approved
+Новая строка сметы	New estimate row
+Новая трасса, м	New route, m
+Новое	New
+Новое здание	New building
+Новое здание или территория	New building or area
+Новое устройство: {0}	New device: {0}
+Новые координаты X {0}, Y {1} м.	New coordinates X {0}, Y {1} m.
+Новый вариант сметы	New estimate option
+Новый излом	New bend point
+Новый клиент	New client
+Новый лоток	New tray
+Новый объект клиента «{0}»	New site of the client “{0}”
+Новый объект: {0}	New object: {0}
+Новый переход	New riser
+Новый по заявке…	New from request…
+Новый проект	New project
+Новый проект (Ctrl+N)	New project (Ctrl+N)
+Новый проект на отдельной вкладке	New project on a separate tab
+Новый проект по заявке	New project from request
+Новый этаж	New floor
+Новых предложений нет.	There are no new suggestions.
+Номер	Number
+Номер договора	Contract number
+Номер предложения	Quotation number
+Норма	Norm
+Норма, ч	Norm, h
+Нормы расхода	Consumption norms
+Нормы расхода…	Consumption norms…
+Нужен файл JPG или PNG размером до 5 МБ.	A JPG or PNG file up to 5 MB is required.
+Нужен хотя бы один тип кабеля.	At least one cable type is required.
+Нужен хотя бы один этап оплаты.	At least one payment stage is required.
+Нужна хотя бы одна сеть.	At least one network is required.
+Нужная доля зоны, %	Required share of the zone, %
+Нужно	Needed
+Нужно {0} м, доступные бухты и отрезки уже заняты.	{0} m needed, the available coils and offcuts are already used.
+Нужно {0} м, самый длинный источник {1} м. Соединять отрезки нельзя.	{0} m needed, the longest source is {1} m. Offcuts cannot be joined.
+Нужно {0} на {1} сут.{2} Полезная ёмкость считается по RAID.	{0} needed for {1} days.{2} Usable capacity is calculated for the RAID level.
+Нужно неотрицательное число.	A non-negative number is required.
+Нужно сечение {0} мм²{1}	Required cross-section {0} mm²{1}
+Нужное время работы, ч	Required runtime, h
+Нужное сечение, мм²	Required section, mm²
+Нужны два устройства с портами. Выберите им модели.	Two devices with ports are needed. Select models for them.
+О программе	About
+О чём	About
+ОС	ОС
+Обзор и Wi-Fi	Coverage and Wi-Fi
+Обзор камер	Camera coverage
+Обзор камер на высоте 1,5 м	Camera coverage at a height of 1,5 m
+Обзор на высоте зоны, вне зон — 1,5 м	Coverage at zone height, 1,5 m outside zones
+Обзор неполон: {0}{1}	Coverage is incomplete: {0!}{1!}
+Обзор: {0}, высота 1,5 м	Coverage: {0}, height 1,5 m
+Область	Scope
+Облегчённый режим	Simplified mode
+Облегчённый режим.	Simplified mode.
+Обнаружение	Detection
+Обновить маркировку линий	Update line labels
+Обновлена связь с проектом	Project link updated
+Обновлены редакции проекта	Project revisions updated
+Обозначение	Tag
+Обойти модель на 180°, например осмотреть шкаф сзади	Go around the model by 180°, for example to look at the rear of a cabinet
+Оборудование	Equipment
+Оборудование из проекта	Equipment from the project
+Оборудование объекта	Site equipment
+Оборудование покупает	Equipment is purchased by
+Оборудование удалено из карточки	Equipment deleted from the card
+Оборудование шкафа	Cabinet equipment
+Оборудование: {0}	Equipment: {0}
+Оборудования в проекте нет.	The project has no equipment.
+Оборудования нет	No equipment
+Оборудования нет.	No equipment.
+Обоснование	Reasoning
+Обращение	Conversation
+Обращение удалено	Conversation deleted
+Обращения	Conversations
+Обращения и разговоры	Requests and conversations
+Обследование	Survey
+Обслуживание	Service
+Обслуживание: {0}	Service: {0}
+Обходится автотрассой	Auto route goes around it
+Общая скидка, %	General discount, %
+Общие	Shared
+Общий бюджет PoE	Total PoE budget
+Общий лоток	Shared tray
+Общий процент проекта.	General percentage of the project.
+Объект	Site
+Объект до и после модернизации	Site before and after modernization
+Объект и редакция КП договора не меняются. Создайте новый договор.	The site and the quotation revision of a contract do not change. Create a new contract.
+Объект нельзя передать другому клиенту: с ним связаны договоры и платежи.	The site cannot be moved to another client: contracts and payments are linked to it.
+Объект плана	Object
+Объект принадлежит другому клиенту.	The site belongs to another client.
+Объектив камеры	Camera lens
+Объекты	Sites
+Объекты без размеров	Objects without dimensions
+Объекты выключенного слоя «{0}»	Objects of the switched-off layer “{0}”
+Объекты сверх предела сложности чертежа	Objects above the drawing complexity limit
+Объект…	Site…
+Объём	Volume
+Объём оценён по доле движения	The volume is estimated from the share of motion
+Один столбец выбран для двух полей.	One column is selected for two fields.
+Одна строка — один человек в одной задаче. Задачи с одинаковой очередью идут одновременно, очереди — друг за другом. Зарплата = часы × ставка каждого и в цену заказчика не добавляется.	One row is one person in one task. Tasks with the same order run in parallel, orders follow each other. Pay = hours × rate of each person and is not added to the customer price.
+Окна	Windows
+Окно	Window
+Окончание	End
+Окончательный комплект по редакции {0}.	Final set for revision {0}.
+Описание	Description
+Описание набора не прочитано: {0}	The package description could not be read: {0!}
+Описание набора пустое.	The package description is empty.
+Опишите обращение.	Describe the conversation.
+Опишите решение.	Describe the decision.
+Оплата	Payment
+Оплата «{0}», {1}: осталось {2}	Payment “{0}”, {1!}: {2} left
+Оплата по договору	Contract payment
+Оплата…	Payment…
+Оплатить до	Pay by
+Оповещатель	Sounder
+Оповещение	Public address
+Опт	Wholesale
+Опт. кросс	Fiber panel
+Оптический кросс	Fiber patch panel
+Оптовая цена	Wholesale price
+Оптоволоконная сеть	Fiber network
+Органайзер	Organizer
+Освещение зоны	Zone lighting
+Освободить память	Free memory
+Основание	Basis
+Основание изменилось после ручной поправки	The basis has changed since the manual correction
+Основание, условия и замечания	Basis, conditions and remarks
+Основание: {0}. Налог: {1}.	Basis: {0}. Tax: {1}.
+Оставить участок и достроить ответвление	Keep the segment and add a branch
+Остальные {0} — на вкладке «Проверка».	The other {0} are on the “Check” tab.
+Остальные правки сохраняются.	The other edits are kept.
+Остальные устройства, м	Other devices, m
+Останется	Left over
+Останется: {0}.	Remaining: {0}.
+Остаток	Balance
+Остаток, м	Left, m
+Остаток, ₸	Balance, ₸
+Остаётся одна строка.	One row stays.
+Ответ модели не получен.	No answer was received from the model.
+Ответ ниже относится к проекту «{0}».	The answer below is about the project “{0}”.
+Ответа нет. Спросите иначе.	No answer. Try asking differently.
+Ответственный	Responsible
+Отвод тепла	Heat dissipation
+Отклонение, ₸	Deviation, ₸
+Отклонено. Проект не изменён.	Rejected. The project has not changed.
+Отклонить	Reject
+Отклонить выделенные	Reject selected
+Открепить и применить правку	Unpin and apply the change
+Открепить участок	Unpin segment
+Открепление участка	Segment unpinned
+Открыт проект «{0}»{1}	Project “{0}” opened{1}
+Открыта рабочая редакция с прежними ценами и условиями. Разницу показывает «Сравнить варианты и редакции».	A working revision with the previous prices and terms is open. “Compare options and revisions” shows the difference.
+Открытые проекты	Open projects
+Открытый проект не связан с этим объектом.	The open project is not linked to this site.
+Открыть	Open
+Открыть копию	Open the copy
+Открыть помощника	Open assistant
+Открыть проект	Open a project
+Открыть резервную копию…	Open backup…
+Открыть шкаф	Open the cabinet
+Открыть шкаф…	Open cabinet…
+Открыть…	Open…
+Отличия: в проекте → в файле	Differences: project → file
+Отмена	Cancel
+Отменено.	Undone.
+Отменено: {0}	Undone: {0!}
+Отменить	Undo
+Отменить последнюю правку	Undo the last change
+Отменить правку	Cancel the change
+Отменить правку этого проекта	Undo a change in this project
+Отменять нечего.	Nothing to undo.
+Отметить как общий лоток	Mark as shared tray
+Отметка на объекте важнее отметки этажа, та — отметки проекта. Высота без отметки берётся из проекта. Из одной группы действует одно условие.	A mark on an object overrides the floor mark, which overrides the project mark. A height without a mark is taken from the project. Only one condition of a group applies.
+Отметка пола, м	Floor elevation, m
+Отметка ставится у работ, напоминаний и обслуживания. Оплата закрывается платежом.	Jobs, reminders and service can be marked as done. A payment stage is closed by a payment.
+Отметки этажей совпадают. Укажите длину перехода.	The floor elevations are equal. Enter the riser length.
+Отметьте хотя бы один документ.	Tick at least one document.
+Отнесено к сдачам, ₸	Assigned to handovers, ₸
+Отнести к ней все непринятые затраты	Assign all open costs to it
+Отнести непринятые затраты	Assign open costs
+Отправить	Send
+Отрезки действуют только в этом проекте. Отрезок заказчика не закупается и ему не выставляется. Пустое количество бухт — без ограничения. Чтобы запретить размер, удалите строку.	Offcuts apply to this project only. A customer offcut is not purchased and is not billed to the customer. An empty number of coils means no limit. To forbid a size, delete the row.
+Отрезок {0} м{1}	Offcut {0} m{1}
+Отчёт не сохранён. {0}	The report was not saved. {0}
+Отчёты	Reports
+Оформить замену…	Record replacement…
+Охранная сигнализация	Intrusion alarm
+Очередь	Order
+Очередь — целое число от 1.	The order must be a whole number from 1.
+П_роект	P_roject
+ПС	ПС
+Память	Memory
+Память для системы и программы	Memory for the system and program
+Память на поток	Memory per stream
+Папка для восстановления не пуста. Выберите новую папку.	The folder for restoring is not empty. Choose a new folder.
+Папка для документов	Folder for documents
+Папка для комплекта	Folder for the set
+Папка или файл набора не найдены.	The package folder or file was not found.
+Папка набора с файлом visit-ai.json	Package folder with visit-ai.json
+Папка не создана: {0}	The folder was not created: {0}
+Патч-корд	Patch cord
+Патч-корд: {0}, порт {1} — {2}, порт {3}	Patch cord: {0}, port {1} — {2}, port {3}
+Патч-кордов в шкафу: {0}	Patch cords in the cabinet: {0}
+Патч-кордов и радиоканалов пока нет.	There are no patch cords or radio links yet.
+Патч-корды	Patch cords
+Патч-корды и радиоканалы	Patch cords and radio links
+Патч-корды и радиоканалы…	Patch cords and radio links…
+Патч-корды…	Patch cords…
+Патч-панель	Patch panel
+Первый срок	First due date
+Первый этаж	First floor
+Перегрузка PoE: не хватает {0} Вт ({1}){2}	PoE overload: short by {0} W ({1!}){2!}
+Перед связыванием проект «{0}» нужно сохранить. Сохранить сейчас?	The project “{0}” must be saved before linking. Save it now?
+Перезапустить	Restart
+Переименовать вариант…	Rename option…
+Перекрытие, м²	Overlap, m²
+Перекрытий	Slabs
+Перемещение группы	Move the group
+Перемещение объекта плана	Plan object moved
+Перемещение узла	Node moved
+Перемещение устройства	Device moved
+Перенесено устройств: {0}.	Devices transferred: {0}.
+Перенесено цен: {0}. Утверждённые редакции и другие варианты не изменились.	Prices transferred: {0}. Approved revisions and other options have not changed.
+Перенести в смету	Transfer to estimate
+Перенос	Relocation
+Переносятся устройства открытого проекта, установка которых подтверждена. Уже перенесённые обновятся без повторов.	Devices of the open project whose installation is confirmed are transferred. Those already transferred are updated without duplicates.
+Переплата	Overpaid
+Переплата, ₸	Overpaid, ₸
+Пересечение на {0}U: {1} и {2}	Overlap at {0}U: {1} and {2}
+Пересечение: {0}, {1}–{2}: «{3}» и «{4}»	Overlap: {0}, {1}–{2}: “{3}” and “{4}”
+Перетащите оборудование мышью или задайте место кнопками. Перенос на другой вид меняет сторону крепления.	Drag equipment with the mouse or set its place with the buttons. Moving it to the other view changes the mounting side.
+Переход между этажами	Riser between floors
+Переход не добавлен: проверьте числа.	The riser was not added: check the numbers.
+Переход связывает разные этажи или корпуса.	A riser connects different floors or buildings.
+Переход этажей	Riser
+Переход этажей (P)	Riser (P)
+Переход: {0} — {1}	Riser: {0} — {1}
+Переход: {0} ↔ {1}\nДлина: {2} м, кабелей: {3}	Riser: {0} ↔ {1}\nLength: {2} m, cables: {3}
+Переход: щёлкните точку на этом этаже, выберите другой этаж вверху и щёлкните точку там.	Riser: click a point on this floor, select another floor at the top and click a point there.
+Переходы	Risers
+Период	Period
+Период обслуживания — от 1 до 120 месяцев.	The service period is from 1 to 120 months.
+Период с	Period from
+Перспектива исправляется только у фотографии JPG или PNG.	Perspective can be corrected only in a JPG or PNG photo.
+Перспектива: щёлкните углы известного прямоугольника на фото: левый верхний, правый верхний, правый нижний, левый нижний.	Perspective: click the corners of a known rectangle on the photo: top left, top right, bottom right, bottom left.
+Письмо	Letter
+Питание	Power supply
+Питание PoE	PoE supply
+Питание от ИБП	UPS supply
+Питание от ИБП вне группы не скопировано.	Power from a UPS outside the group is not copied.
+План	Plan
+План 2D	2D plan
+План IP-адресов	IP address plan
+План «{0}» повреждён или отсутствует. Трассы и расчёты доступны, подложку нужно загрузить заново.	The plan “{0}” is damaged or missing. Routes and calculations are available, the underlay must be loaded again.
+План и факт затрат	Planned and actual costs
+План не загружен	No plan loaded
+План не загружен, длины участков предварительные	No plan loaded, segment lengths are preliminary
+План не загружен. {0}	The plan was not loaded. {0}
+План обслуживания	Service plan
+План обслуживания относится к другому объекту.	The service plan belongs to another site.
+План прочитан за {0} с. Проверьте предложения: распознавание может ошибаться.	Plan read in {0} s. Check the suggestions: recognition can make mistakes.
+План с тех пор изменился. Распознайте его ещё раз.	The plan has changed since then. Recognize it again.
+План слишком сложный для построения вдоль стен. Упростите стены этажа.	The plan is too complex to route along walls. Simplify the walls of the floor.
+План удалён	Plan deleted
+План черновика	Draft plan
+План этажа	Floor plan
+План, ₸	Planned, ₸
+План: {0}	Plan: {0}
+План: {0}, ₸	Plan: {0}, ₸
+Плановые затраты не могут быть отрицательными.	Planned costs cannot be negative.
+Планы и чертежи|*.pdf;*.dwg;*.dxf;*.jpg;*.jpeg;*.png	Plans and drawings|*.pdf;*.dwg;*.dxf;*.jpg;*.jpeg;*.png
+Планы обслуживания	Service plans
+Планы этажей не совмещены: переход между ними показан наклонно. На длину это не влияет, она считается по высоте.	The floor plans are not aligned: the riser between them is shown sloped. This does not affect the length, which is calculated from the height.
+Планы: {0} из {1}	Plans: {0} of {1}
+Платежи и возвраты	Payments and refunds
+Платежи составляют {0} %, нужно 100 %.	Payments add up to {0}%, 100% is required.
+Платежи: название = процент	Payments: name = percentage
+Платёж	Payment
+Платёж «{0}»: напишите «Аванс = 70».	Payment “{0}”: write it as “Advance = 70”.
+Платёж по этапу…	Payment for stage…
+Платёж удалён	Payment deleted
+Площадь	Area
+Площадь {0} м²	Area {0} m²
+Площадь фигуры равна нулю.	The area of the shape is zero.
+Площадь: {0} м²{1}	Area: {0} m²{1}
+По высоте, м	Vertical, m
+По годам	By year
+По договору есть платежи, сдача или затраты. Удалить его нельзя.	The contract has payments, a handover or costs. It cannot be deleted.
+По клиентам	By client
+По месяцам	By month
+По объектам	By site
+По плану	By plan
+По плану {0} м, по высоте {1} м. Чистая длина {2} м.	On the plan {0} m, vertical {1} m. Net length {2} m.
+По плану есть выезды. Остановите его через «Изменить…».	The plan has visits. Stop it with “Edit…”.
+По плану, м	On plan, m
+По плану: {0} м\nРасхождение: {1} %, {2} {3} %	On the plan: {0} m\nDeviation: {1}%, {2} of {3}%
+По проекту	By project
+По проекту заключён договор. Связь сохраняется.	There is a contract for the project. The link is kept.
+По расчёту	Calculated
+По расчёту, м	Calculated, m
+По редакции {0} разрешён только черновик:\n{1}	Only a draft is allowed for revision {0}:\n{1}
+По сдачам распределено больше, чем потрачено: {0} из {1}.	More is assigned to handovers than was spent: {0} of {1}.
+По существующим лоткам	Through existing trays
+По типу устройства	By device type
+По устройству	By device
+По утверждённому КП…	From approved quotation…
+По участку проходят линии: {0}. Сначала удалите их.	These lines run through the segment: {0}. Delete them first.
+По участку проходят линии: {0}.\n\nУдалить участок вместе с ними? Остальные линии сохранятся.	These lines run through the segment: {0}.\n\nDelete the segment together with them? Other lines are kept.
+По этажам: {0}	By floor: {0}
+По этапам распределено {0} из {1}.	{0} of {1} is allocated to stages.
+По этой редакции будет разрешён ТОЛЬКО ЧЕРНОВИК:\n{0}	This revision will allow a DRAFT ONLY:\n{0}
+По этой редакции уже заключён {0}. Вторая запись удвоила бы долг и прибыль.	There is already a contract for this revision: {0!}. A second record would double the debt and the profit.
+По_мощник	_Assistant
+Повернуть на 90°	Rotate by 90°
+Поворот {0} на {1}°.	Rotation {0!} by {1}°.
+Поворот плана	Plan rotated
+Поворот устройства	Device rotation
+Поворот, °	Rotation, °
+Повторено.	Redone.
+Повторено: {0}	Redone: {0!}
+Повторить	Redo
+Повторить выделенное рядом	Duplicate the selection
+Повторить отменённую правку	Redo the undone change
+Повторить рядом	Duplicate
+Повторы массива блоков (MINSERT)	Block array copies (MINSERT)
+Повторяется у нескольких линий	Repeated on several lines
+Повторять нечего.	Nothing to redo.
+Подбираю…	Selecting…
+Подбор камеры	Camera selection
+Подбор шкафа	Cabinet selection
+Подведённая мощность	Supplied power
+Поддерживаемые RAID	Supported RAID levels
+Поддерживается WAV с 16-битным звуком без сжатия.	Only uncompressed 16-bit WAV is supported.
+Подключено	Connected
+Подложка	Underlay
+Подложка недоступна. Загрузите план заново.	The underlay is not available. Load the plan again.
+Подобрать	Find
+Подобрать диски…	Select disks…
+Подобрать камеру…	Find camera…
+Подобрать оборудование	Select equipment
+Подобрать цены поставщиков…	Match supplier prices…
+Подобрать цены…	Match prices…
+Подобрать шкаф…	Select cabinet…
+Подсеть	Subnet
+Подсеть «{0}» не распознана. Пример: 192.168.1.0/24.	The subnet “{0}” was not recognized. Example: 192.168.1.0/24.
+Подходят несколько линий.	Several lines match.
+Подходят несколько мест: {0}.	Several places match: {0}.
+Подходят несколько помещений.	Several rooms match.
+Подходят несколько устройств. Выберите одно.	Several devices match. Choose one.
+Подходят несколько этажей.	Several floors match.
+Подходящие шкафы сверху: учтены высота с резервом, наибольшая глубина и масса оборудования.	Suitable cabinets are at the top: height with reserve, the greatest depth and the weight of the equipment are taken into account.
+Подходящих лотков нет.	There are no suitable trays.
+Пожарная сигнализация	Fire alarm
+Позже	Later
+Позиции, к которой относится правка, в проекте больше нет	The item the edit refers to is no longer in the project
+Позиция	Item
+Позиция есть в проекте, но удалена из сметы	The item is in the project but deleted from the estimate
+Поиск	Search
+Поиск в каталоге	Search the catalog
+Поиск по бренду и модели	Search by brand and model
+Пока курсор стоит в поле ввода, клавиши относятся к тексту. Работают только сочетания раздела «Проекты» и {0}.	While the cursor is in an input field, the keys apply to the text. Only the shortcuts of the “Projects” section and {0} work.
+Показан {0}	Showing {0}
+Показан объект до работ: перемещать оборудование можно в другом виде.	The site is shown before the work: move equipment in another view.
+Показатели	Figures
+Показатель затухания Wi-Fi	Wi-Fi path loss exponent
+Показать	Show
+Показать или скрыть левую панель	Show or hide the left panel
+Показать или скрыть свойства	Show or hide the properties
+Показать или скрыть таблицы	Show or hide the tables
+Показать план	Show plan
+Показать целиком	Show everything
+Показать: «покажи второй этаж», «открой модель», «вид с камеры 4», «выдели шкаф 1», «проверь проект».	Show: «покажи второй этаж», «открой модель», «вид с камеры 4», «выдели шкаф 1», «проверь проект».
+Покрытие, слепые части и подбор камер	Coverage, blind parts and camera selection
+Полезно	Usable
+Полезный объём дисков {0}: {1}.	Usable disk capacity {0!}: {1!}.
+Полезный объём дисков не рассчитан.	The usable disk capacity is not calculated.
+Полка	Shelf
+Полная длина: {0} м	Full length: {0} m
+Полная проверка всех зданий, этажей и систем (F9)	Full check of all buildings, floors and systems (F9)
+Положение предложения исправлено на черновике.	The position of the suggestion was corrected on the draft.
+Получено, ₸	Received, ₸
+Помещение	Room
+Помещение (R)	Room (R)
+Помещение {0}	Room {0}
+Помещений на плане нет. Начертите их или распознайте план.	There are no rooms on the plan. Draw them or recognize the plan.
+Помещения «{0}» на плане нет.	There is no room “{0}” on the plan.
+Помещения и зоны	Rooms and zones
+Помощник	Assistant
+Помощник — {0}	Assistant — {0}
+Поправка	Correction
+Поправка к расчёту {0} {1} (0 — убрать)	Correction to the calculated {0} {1} (0 to remove)
+Поправка материала	Material correction
+Поправка не изменена: нужно число.	The correction was not changed: a number is required.
+Поправка…	Correction…
+Порог выполнен.	The threshold is met.
+Порог сигнала Wi-Fi	Wi-Fi signal threshold
+Пороги DORI должны возрастать от обнаружения к идентификации.	DORI thresholds must increase from detection to identification.
+Пороги: {0}	Thresholds: {0}
+Порт	Port
+Порт {0} «{1}» занят.	Port {0} of “{1}” is occupied.
+Порт {0} «{1}» занят. Выберите свободный порт или снимите прежнее подключение.	Port {0} of “{1}” is occupied. Select a free port or remove the existing connection.
+Порт {0} назначен дважды: {1}	Port {0} is assigned twice: {1!}
+Порт {0} не подходит: {1}.	Port {0} is not suitable: {1!}.
+Порт {0}: {1} ({2}, линия {3})	Port {0}: {1!} ({2}, line {3})
+Порт {0}: нагрузка больше предела PoE порта ({1})	Port {0}: the load is above the PoE limit of the port ({1!})
+Порт {0}: патч-корд есть, кабельной линии нет	Port {0}: there is a patch cord but no cable line
+Порт в конце ({0})	Port at the end ({0})
+Порт в начале ({0})	Port at the start ({0})
+Порт занят оборудованием вне проекта. Измените список занятых портов в свойствах устройства.	The port is used by equipment outside the project. Change the list of occupied ports in the device properties.
+Порт линии	Line port
+Порт назначен на оборудование, которого нет на этом конце линии	The port is assigned to equipment that is not at this end of the line
+Порт уже свободен.	The port is already free.
+Портов {0}: для {1} линий{2}. Порты назначаются сразу.{3}	Ports {0}: for {1} lines{2!}. Ports are assigned at once.{3!}
+Портов и PoE хватает: нужно {0}, есть {1}; {2} Вт из {3} Вт.	There are enough ports and PoE: {0} needed, {1} available; {2} W of {3} W.
+Портов, мощности PoE и каналов записи хватает.	There are enough ports, PoE power and recording channels.
+Порты	Ports
+Порты RJ-45	RJ-45 ports
+Порты SFP	SFP ports
+Порты записываются так: 1, 2, 10-16.	Write ports like this: 1, 2, 10-16.
+Порты не назначены линиям: {0}. Свободных подходящих портов достаточно	Ports are not assigned to lines: {0}. There are enough free suitable ports
+Порты, занятые вне проекта	Ports used outside the project
+После работ	After work
+После утверждения редакции {0} проект изменился. Чертежи не совпадут с утверждённым КП, поэтому возможен только черновик.	The project has changed since revision {0} was approved. The drawings will not match the approved quotation, so only a draft is possible.
+Последние двести записей.	The last two hundred records.
+Последний день оплаты	Last payment day
+Поставить {0} × {1}	Install {0} × {1}
+Поставить камеры	Place cameras
+Поставка заказчика	Supplied by the customer
+Поставщик	Supplier
+Поставщик не выбран	Supplier not selected
+Поставьте на план шкаф: в него предлагается оборудование. Место шкафа выбирает инженер.	Place a cabinet on the plan: equipment is suggested for it. The engineer chooses the place of the cabinet.
+Построить	Build
+Поступило, ₸	Received, ₸
+Поступления за вычетом возвратов	Receipts less refunds
+Поступления и возвраты	Receipts and refunds
+Посчитано программой по данным проекта.	Calculated by the program from the project data.
+Потери PoE в кабеле	PoE loss in the cable
+Потери в кабеле должны быть меньше 100 %.	Cable loss must be less than 100%.
+Потерь нет.	Nothing is lost.
+Поток	Stream
+Поток «{0}»	Stream “{0}”
+Потоки есть у всех камер.	All cameras have streams.
+Потоки записи	Recording streams
+Потоки записи…	Recording streams…
+Потоки камер	Camera streams
+Потоки…	Streams…
+Потребление	Power consumption
+Потребление от сети	Mains consumption
+Потребность в CSV…	Requirement to CSV…
+Потребность в оборудовании	Equipment requirement
+Почта	Email
+Поэтажные планы	Floor plans
+Пояснение модели	Explanation by the model
+Пояснительная записка	Explanatory note
+Правая кнопка	Right button
+Правая панель: свойства	Right panel: properties
+Правило	Rule
+Правило запаса	Slack rule
+Правка	Editing
+Правка затрагивает закреплённые участки трасс. Проект не изменён: открепите их или выполните правку на плане.	The change affects pinned route segments. The project has not changed: unpin them or make the change on the plan.
+Правка изменит закреплённые участки:\n{0}\n\nПроект пока не изменён. Выберите, что сделать.	The change alters pinned segments:\n{0}\n\nThe project has not changed yet. Choose what to do.
+Правка меняет закреплённые участки.	The change alters pinned segments.
+Правка отменена: закреплённый участок не изменён.	The change was cancelled: the pinned segment has not changed.
+Правки проекта	Project changes
+Прайс поставщика	Supplier price list
+Прайс: {0}	Price list: {0}
+Прайсы	Price lists
+Прайсы не загружены: «Смета» → «Загрузить прайс поставщика».	No price lists loaded: “Estimate” → “Load supplier price list”.
+Предварительно: проверьте масштаб	Preliminary: check the scale
+Предел	Limit
+Предел PoE на порт	PoE limit per port
+Предел длины для {0}: {1} м. С предельной длиной сравнивается {2} м: {3}.	Length limit for {0}: {1} m. The length compared with the limit is {2} m: {3!}.
+Предел длины, м	Length limit, m
+Предел загрузки магистрали	Trunk load limit
+Предел заполнения, шаг креплений и полезное сечение — типовые начальные значения. Уточните их по паспорту изделия и нормам вашего проекта.	The fill limit, support spacing and usable cross-section are typical initial values. Verify them against the product datasheet and the codes of your project.
+Предел порта, Вт	Port limit, W
+Предел, %	Limit, %
+Предлагаемые адреса:\n{0}{1}\n\nЗаданные адреса не меняются. Применить?	Suggested addresses:\n{0}{1}\n\nExisting addresses do not change. Apply?
+Предложение	Suggestion
+Предложение исправлено. Примите его, если всё верно.	The suggestion was corrected. Accept it if everything is right.
+Предложений	Offers
+Предложений нет. {0}	No suggestions. {0}
+Предложений нет.\n{0}	No suggestions.\n{0}
+Предложения для выделенной позиции. Щёлкните нужное:	Offers for the selected item. Click the one you need:
+Предложения по заданию	Suggestions from the brief
+Предложить IP-адреса	Suggest IP addresses
+Предоставляет заказчик: {0} → {1}.	Provided by the customer: {0} → {1}.
+Предоставляет заказчик:\n{0}	Provided by the customer:\n{0}
+Предупреждение	Warning
+Предыдущий открытый проект	Previous open project
+Прежнее устройство «{0}» останется в проекте с работой «Замена».	The old device “{0}” stays in the project with the work “Replacement”.
+Прежние цены	Previous prices
+Препятствие обзору	View obstacle
+Прервано. Проект не изменён.	Stopped. The project has not changed.
+Прервано. Установленные наборы не изменились.	Stopped. Installed packages have not changed.
+Прервать	Stop
+Прервать рисование, вернуться к выбору, снять выделение	Stop drawing, return to selection, clear the selection
+Приближённый подбор: лучший найденный результат, минимум не доказан.	Approximate selection: the best result found, the minimum is not proven.
+Приблизить или отдалить	Zoom in or out
+Прибыль считается по договору. Создайте его на вкладке «Договор и платежи».	Profit is calculated per contract. Create one on the “Contract and payments” tab.
+Прибыль, ₸	Profit, ₸
+Прибыль{0} {1}\nНаценка {2}, маржинальность {3}	Profit{0} {1}\nMarkup {2}, margin {3}
+Пригодные материалы только для этого объекта: программа не ведёт склад. Своё не закупается, но его цена входит в себестоимость. Переданное заказчиком в смету не входит. Отрезки кабеля задаются в «Бухты и отрезки».	Usable materials for this site only: the program does not keep stock. Your own material is not purchased, but its price is included in the cost. Material from the customer is not included in the estimate. Cable offcuts are set in “Coils and offcuts”.
+Применить	Apply
+Примечание	Note
+Принято {0}, отклонено {1}, без решения {2}. Черновик показывает всё, кроме отклонённого; проект пока не изменён.	Accepted {0}, rejected {1}, undecided {2}. The draft shows everything except the rejected ones; the project has not changed yet.
+Принято предложение: {0}	Suggestion accepted: {0!}
+Принято предложений: {0}	Suggestions accepted: {0}
+Принято, ₸	Accepted, ₸
+Принятые работы	Accepted work
+Принять	Accept
+Принять все	Accept all
+Принять выделенные	Accept selected
+Принять показанные без решения	Accept shown without a decision
+Принять…	Accept…
+Причина	Reason
+Приёмка работ	Work acceptance
+Проверен весь проект. Окончательные документы разрешены.	The whole project was checked. Final documents are allowed.
+Проверен весь проект. Пока возможен только черновик, причин: {0}.	The whole project was checked. Only a draft is possible for now, reasons: {0}.
+Проверено	Checked
+Проверил	Checked by
+Проверить	Check
+Проверить и восстановить копию…	Check and restore backup…
+Проверить качество…	Check quality…
+Проверить на черновике…	Review on draft…
+Проверить проект	Check project
+Проверка	Check
+Проверка не выполнена	Not checked
+Проверка не выполнена, не хватает данных:	Not checked, missing data:
+Проверка проекта	Project check
+Проверка проекта…	Checking the project…
+Проверка пройдена: по редакции можно выпустить окончательные документы.	The check passed: final documents can be issued from this revision.
+Проверка резервной копии	Backup check
+Проверка: {0}.\n{1}	Check: {0}.\n{1}
+Проверьте распознанный текст в поле ввода и нажмите «Отправить».	Check the recognized text in the input box and click “Send”.
+Проверьте условия: высота больше нуля, доля до 100 %, камер от 1 до 64.	Check the conditions: height above zero, share up to 100%, 1 to 64 cameras.
+Проверяю файлы…	Checking files…
+Прогноз остальной части, отдельно от факта: выручка {0}, {1}. Уже потрачено по непринятым работам {2}.	Forecast for the rest, separate from the actuals: revenue {0}, {1}. Already spent on work not yet accepted: {2}.
+Программа была закрыта с несохранёнными изменениями.\n\nАвтосохранённая копия от {0}, кабель с запасом {1} м\n\n{2}\nОн останется как есть, пока вы не сохраните проект.\n\nОткрыть автосохранённую копию?	The program was closed with unsaved changes.\n\nAutosaved copy of {0}, cable with slack {1} m\n\n{2}\nIt will stay as it is until you save the project.\n\nOpen the autosaved copy?
+Программа запуска модели завершилась во время ответа.	The model runtime exited while answering.
+Программа запуска модели завершилась с кодом {0}. {1}	The model runtime exited with code {0}. {1}
+Программа запуска модели не найдена. Установите набор заново.	The model runtime was not found. Install the package again.
+Программа запуска модели не стартовала: {0}	The model runtime did not start: {0!}
+Продажная цена	Sale price
+Продолжить	Continue
+Проект	Project
+Проект VISIT (*.visit)|*.visit	VISIT project (*.visit)|*.visit
+Проект «{0}»	Project “{0}”
+Проект «{0}» закрыт.	Project “{0}” is closed.
+Проект «{0}» связан с объектом. Утверждённых редакций КП: {1}.	The project “{0}” is linked to the site. Approved quotation revisions: {1}.
+Проект «{0}» уже открыт.	Project “{0}” is already open.
+Проект изменился во время проверки. Результат не показан: проверьте ещё раз.	The project changed during the check. The result is not shown: run the check again.
+Проект изменится после нажатия «Применить». Правку можно отменить (Ctrl+Z).	The project changes after you click “Apply”. You can undo the change (Ctrl+Z).
+Проект не сохранён, связь не создана.	The project was not saved, no link was created.
+Проект открыт только для чтения. Сохраните правки под другим именем.	The project is open read-only. Save your changes under another name.
+Проект с тех пор изменился. Повторите команду.	The project has changed since then. Repeat the command.
+Проект связан с объектом	Project linked to the site
+Проект создан в более новой версии VISIT Project Pro. Обновите программу.	The project was created in a newer version of VISIT Project Pro. Update the program.
+Проект уже открыт в другом окне или папка недоступна для записи.\n\nОн открыт только для чтения: сохранить правки можно под другим именем.	The project is already open in another window or the folder is not writable.\n\nIt is opened read-only: you can save changes under another name.
+Проект уже связан с объектом «{0}». Сначала снимите ту связь.	The project is already linked to the site “{0}”. Remove that link first.
+Проект, м	Design, m
+Проектирование	Design
+Проекты	Projects
+Производитель	Manufacturer
+Просмотр листов	Sheet preview
+Просмотр листов…	Preview sheets…
+Просрочено, ₸	Overdue, ₸
+Просрочка	Overdue
+Протянуть по пустому месту	Drag on empty space
+Профиль «{0}», версия {1}, {2}. Пустое значение отключает проверку: она остаётся невыполненной. Правка увеличивает версию и снимает согласование.	Profile “{0}”, version {1}, {2}. An empty value turns the check off: it stays not performed. An edit raises the version and removes the approval.
+Профиль не изменён: укажите название и «да» или «нет».	The profile was not changed: enter a name and “yes” or “no”.
+Профиль правил	Rule profile
+Профиль правил…	Rule profile…
+Проход	Passage
+Проход сквозь перекрытие, ₸	Slab penetration, ₸
+Проход сквозь стену, ₸	Wall penetration, ₸
+Проход: щёлкните начало и конец. Внутри полосы кабель может пересечь запретную зону или колонну.	Passage: click the start and the end. Inside the strip a cable may cross a restricted zone or a column.
+Процент (пусто — как в проекте)	Percentage (empty: as in the project)
+Процент запаса	Slack percentage
+Процент и концы	Percentage and ends
+Процент и концы: L × (1 + %) + A + B	Percentage and ends: L × (1 + %) + A + B
+Процент, %	Percentage, %
+Процессор	Processor
+Прочее	Other
+Прочитано «{0}», а по масштабу {1} м. Возможна ошибка чтения: исправьте или отклоните.	Read as “{0}”, but {1} m by scale. This may be a reading error: correct or reject it.
+Прочитано «{0}».	Read as “{0}”.
+Прочитано «{0}». Размеры расходятся, примите только верный.	Read as “{0}”. The dimensions do not agree, accept only the correct one.
+Прочитано «{0}». Согласуется размеров: {1} из {2}.	Read as “{0}”. Dimensions that agree: {1} of {2}.
+Прочитано моделью: проверьте.	Read by the model: please check.
+Проём ставится на стене. Сначала начертите стену или щёлкните ближе к ней.	An opening is placed on a wall. Draw a wall first or click closer to it.
+Проём: щёлкните два края на стене.	Opening: click its two edges on the wall.
+Проёмов без понятной двери или окна: {0}. Стена в этих местах прервана, проверьте их.	Openings without a clear door or window: {0}. The wall is interrupted there, check them.
+Прямоугольник — два щелчка по диагонали. С клавишей Ctrl ставьте любые углы, затем Enter.	Rectangle: two clicks along the diagonal. Hold Ctrl to place any corners, then press Enter.
+Пустая длина — расчёт по юнитам шкафа с запасом из профиля правил. Цвет или маркировка попадают на вид шкафа.	An empty length is calculated from the rack units with the slack from the rule profile. The color or label appears in the cabinet view.
+Пустая ставка — не задана: стоимость будет неполной. Точное устройство важнее «любое». Норма — человеко-часов на единицу. «Уже в ставке» — названия условий через запятую, которые повторно не начисляются.	An empty rate is not set: the cost will be incomplete. An exact device takes priority over “any”. The norm is man-hours per unit. “Already in rate” lists the names of conditions, separated by commas, that are not charged again.
+Пустая строка	Empty row
+Пустое поле — действует расчёт. Сейчас: {0} {1}, цена клиента {2}, наценка {3} %, скидка {4} %, сумма {5}.\nПо проекту: {6} {7} ({8}).	An empty field means the calculated value is used. Now: {0} {1}, client price {2}, markup {3}%, discount {4}%, amount {5}.\nBy project: {6} {7} ({8}).
+Пустой битрейт означает «неизвестно»: такой поток не считается нулевым. Расписание: «пн-пт 08:00-20:00; сб,вс 10:00-14:00», пусто — круглосуточно. Активность действует только при записи по движению.	An empty bitrate means “unknown”: such a stream is not counted as zero. The schedule uses Russian day names: «пн-пт 08:00-20:00; сб,вс 10:00-14:00», empty means around the clock. Activity applies only to motion recording.
+Путь: {0}	Path: {0}
+Р02	Р02
+Работа	Job
+Работа {0} ч	Runtime {0} h
+Работа должна заканчиваться позже, чем начинается.	A job must end later than it starts.
+Работа или этап	Job or stage
+Работа отмечена	Job marked
+Работа: {0} ч, {1} чел.-ч, смен {2}; по нормам {3} чел.-ч	Work: {0} h, {1} man-hours, {2} shifts; by norms {3} man-hours
+Работающих можно назначать на работы.	Active installers can be assigned to jobs.
+Работа…	Job…
+Работы	Work
+Работы в календаре	Calendar jobs
+Работы в календаре объекта: {0}. Трудозатраты {1} чел.-ч, продолжительность {2} ч.	Jobs in the site calendar: {0}. Labor {1} man-hours, duration {2} h.
+Работы и прибыль	Work and profit
+Работы не учтены.	Work is not included.
+Работы по смете «{0}»: прокладка {1} ₸/м, монтаж лотка {2} ₸/м, без надбавок.	Work from the estimate “{0}”: routing {1} ₸/m, tray installation {2} ₸/m, without surcharges.
+Работы, сроки и напоминания	Jobs, due dates and reminders
+Рабочая редакция	Working revision
+Рабочая редакция: файлы получат пометку «Черновик». Для окончательного комплекта выберите утверждённую редакцию на вкладке «Смета».	Working revision: files will be marked «Черновик» (draft). For the final set, select an approved revision on the “Estimate” tab.
+Рабочая редакция: файлы получат пометку «Черновик». Окончательные документы выпускаются по утверждённой редакции.	Working revision: files will be marked «Черновик» (draft). Final documents are issued from an approved revision.
+Радиоканал	Radio link
+Радиоканал до «{0}»	Radio link to “{0}”
+Радиоканал до «{0}» длиннее дальности	The radio link to “{0}” is longer than the range
+Радиоканал соединяет два радиомоста.	A radio link connects two wireless bridges.
+Радиомост	Wireless bridge
+Раз в сколько месяцев	Every how many months
+Раз в, месяцев	Every, months
+Разбираю задание…	Analyzing the brief…
+Разбираю команду…	Reading the command…
+Развернуть таблицу	Expand table
+Развернуть таблицу или вернуть план	Expand the table or bring back the plan
+Раздел	Section
+Разложить заново	Lay out again
+Разложить оборудование по юнитам	Lay out the equipment on rack units
+Размер	Dimension
+Размер {0} м по плану равен {1} м ({2} %)	The dimension {0} m measures {1} m on the plan ({2}%)
+Размер должен быть больше нуля.	The size must be greater than zero.
+Размер объекта	Object size
+Размер служит для сверки и масштаб не меняет. Удалить — клавиша Delete.	The dimension is for checking and does not change the scale. Press Delete to remove it.
+Размер чертежа: {0} × {1} м. Единицы: {2}.	Drawing size: {0} × {1} m. Units: {2}.
+Размер, м	Dimension, m
+Размерных линий без прочитанного числа: {0}.	Dimension lines without a readable number: {0}.
+Размерных линий не найдено. Задайте масштаб вручную.	No dimension lines found. Set the scale manually.
+Размеры в шкафу	Dimensions in the cabinet
+Размеры задаются только для прямоугольника. Многоугольник начертите заново.	Sizes can be set only for a rectangle. Draw the polygon again.
+Размеры и масштаб	Dimensions and scale
+Размеры чертежа DWG и DXF берутся из файла.	DWG and DXF drawing dimensions are taken from the file.
+Разместить остальное	Place the rest
+Размеченный набор	Labeled set
+Размеченный набор|{0}	Labeled set|{0}
+Разница	Difference
+Разница, м	Difference, m
+Разницу отнести на этап	Assign the difference to stage
+Разобрать	Analyze
+Разобрать задание…	Analyze brief…
+Разработал	Prepared by
+Разрешает кабелю пересечь зону или колонну	Allows cable to cross a zone or a column
+Разрешение по высоте	Vertical resolution
+Разрешение по ширине	Horizontal resolution
+Разрешённый проход	Permitted passage
+Раскрой	Cutting
+Раскрой «{0}»: {1}	Cutting of “{0}”: {1!}
+Расписание	Schedule
+Расписание «{0}» не распознано. Пример: пн-пт 08:00-20:00; сб,вс 10:00-14:00.	The schedule “{0}” was not recognized. Example: пн-пт 08:00-20:00; сб,вс 10:00-14:00.
+Распознавание	Recognition
+Распознавание плана	Plan recognition
+Распознавание речи	Speech recognition
+Распознать запись WAV	Recognize a WAV recording
+Распознать план	Recognize plan
+Распознать план этажа	Recognize floor plan
+Распознаю речь…	Recognizing speech…
+Расположение панелей возвращено.	The panel layout is restored.
+Распределите сумму по этапам: у каждого этапа одна положительная часть.	Allocate the amount to stages: each stage has one positive part.
+Расставить камеры в зоне…	Place cameras in zone…
+Расставить камеры…	Place cameras…
+Расстановка камер: {0}	Camera placement: {0}
+Расстановка по команде	Placement by command
+Расстояние до объекта должно быть больше нуля.	The distance to the object must be greater than zero.
+Расстояние до объекта, м	Distance to the object, m
+Расстояние по плану: {0} м{1}	Distance on the plan: {0} m{1}
+Рассчитать	Calculate
+Расход, м	Used, m
+Расценки работ	Work rates
+Расценки работ, вариант «{0}»	Work rates, option “{0}”
+Расценки работ…	Work rates…
+Расценки, условия, наценки варианта «{0}», реквизиты и логотип станут шаблоном для новых проектов. Прежний шаблон заменится. Цены, заказчик и правки строк в шаблон не попадут.\n\nСохранить?	The rates, terms and markups of the option “{0}”, the details and the logo will become the template for new projects. The previous template will be replaced. Prices, the customer and row edits do not go into the template.\n\nSave?
+Расчётная симуляция, F8	Calculated simulation, F8
+Расчётный вид с камеры: симуляция по данным проекта.	Calculated camera view: a simulation from the project data.
+Расчётный вид: {0}	Calculated view: {0}
+Регистратор	Recorder
+Регистраторов и видеосерверов нет.	There are no recorders or video servers.
+Регистратору не назначен ни один поток	No streams are assigned to the recorder
+Ред. {0}, «{1}» от {2}, {3}{4}	Rev. {0}, “{1}” of {2}, {3}{4!}
+Редакция	Revision
+Редакция {0}, «{1}» от {2}	Revision {0}, “{1}” of {2}
+Редакция КП	Quotation revision
+Режим	Mode
+Режим запаса	Slack mode
+Резерв PoE	PoE reserve
+Резерв нагрузки ИБП	UPS load reserve
+Резерв расширения меньше заданного	The expansion reserve is below the required value
+Резерв расширения шкафа	Cabinet expansion reserve
+Резерв расширения: {0}U	Expansion reserve: {0}U
+Резервная копия	Backup
+Резервная копия базы клиентов (*.visitcrm)|*.visitcrm	Client database backup (*.visitcrm)|*.visitcrm
+Резервная копия прежней версии не создана: {0}	No backup of the previous version was made: {0!}
+Резервная копия создана более новой версией программы. Обновите программу.	The backup was created by a newer version of the program. Update the program.
+Резервные копии	Backups
+Результат	Result
+Реквизиты и условия предложения	Quotation details and terms
+Реквизиты и условия предложения…	Quotation details and terms…
+Реквизиты клиента не заполнены.	The client details are not filled in.
+Реквизиты предложения	Quotation details
+Рекомендация	Recommendation
+Речь не распознана: {0}	The speech was not recognized: {0!}
+Речь не расслышана. Повторите ближе к микрофону.	The speech was not clear. Repeat closer to the microphone.
+Решение	Decision
+Решение записывается только по предупреждениям. Критическую ошибку и обязательную проверку нужно исправить.	A decision can be recorded only for warnings. A critical error or a mandatory check must be fixed.
+Решение инженера	Engineer decision
+Решение инженера записано	Engineer decision saved
+Решение…	Decision…
+Решить позже	Decide later
+Розетка	Outlet
+Розетка (4)	Outlet (4)
+Розетка, м	Outlet, m
+Розетки	Outlets
+Рулетка	Ruler
+Рулетка (M)	Ruler (M)
+Рулетка: щёлкните две точки.	Ruler: click two points.
+Ручное количество убирается, цены и скидка остаются.	The manual quantity is removed, prices and the discount stay.
+Ручных правок у этой строки нет.	This row has no manual edits.
+С высоты, м	From height, m
+С другой стороны	Other side
+С нужной плотностью, %	With required density, %
+С_мета	Esti_mate
+СИМУЛЯЦИЯ · {0}{1}	SIMULATION · {0}{1}
+СКС	Structured cabling
+СКУД	Access control
+СО	СО
+СРВ	СРВ
+СТОИМОСТЬ НЕПОЛНАЯ, новая сумма занижена:\n{0}	THE COST IS INCOMPLETE, the new total is too low:\n{0}
+Самая длинная: {0}, {1} м.	The longest: {0}, {1} m.
+Сборка шкафа	Cabinet assembly
+Сверить	Check
+Сверить масштаб с другим известным размером	Check the scale against another known dimension
+Сверьте его другим известным размером (C)	Check it against another known dimension (C)
+Светлая тема	Light theme
+Светлая тема.	Light theme.
+Свободен	Free
+Свод и каждая система отдельно	Summary and each system separately
+Свой запас, %	Own slack, %
+Свойства этажа	Floor properties
+Свойства этажа и здания…	Floor and building properties…
+Своя длина, м	Own length, m
+Своя наценка, %	Own markup, %
+Своя скидка, %	Own discount, %
+Своё значение	Own value
+Своё значение для каждой линии	Own value for each line
+Связанные проекты	Linked projects
+Связать открытый	Link the open one
+Связи, линии и номер не меняются.	Connections, lines and the number do not change.
+Связь с объектом не обновлена: {0}	The link to the site was not updated: {0}
+Связь с проектом снята	Project unlinked
+Сдан	Handed over
+Сдача	Handover
+Сдача {0}	Handover of {0}
+Сдача принадлежит другому договору.	The handover belongs to another contract.
+Сдача удалена	Handover deleted
+Сдачи	Handovers
+Сдвинуть план	Pan the plan
+Сделана ежедневная резервная копия базы клиентов.	The daily backup of the client database is done.
+Себест., ₸	Cost, ₸
+Себестоимость {0}\n  оборудование {1}\n  материалы {2}\n  зарплата {3}\n  транспорт, аренда {4}	Cost {0}\n  equipment {1}\n  materials {2}\n  wages {3}\n  transport, rental {4}
+Себестоимость работы считается по бригаде	The cost of work is calculated from the crew
+Сегодня	Today
+Сейчас	Now
+Сейчас {0} сут. Диски не меняются.	Now {0} days. The disks do not change.
+Сейчас, ₸	Now, ₸
+Серверная	Server room
+Серийный номер	Serial number
+Сетевого оборудования нет.	There is no network equipment.
+Сети	Networks
+Сети…	Networks…
+Сеть	Network
+Сеть и питание	Network and power
+Сеть используется устройством «{0}».	The network is used by the device “{0}”.
+Сеть устройства	Device network
+Сечение — площадь по наружному диаметру, нужна для проверки лотков. Начальные значения типовые: уточните по паспорту кабеля.	The cross-section is the area by outer diameter, needed to check trays. The initial values are typical: verify them against the cable datasheet.
+Сечение, мм²	Cross-section, mm²
+Сигнал Wi-Fi ниже порога ({0})	The Wi-Fi signal is below the threshold ({0!})
+Система	System
+Система линии	Line system
+Система устройства	Device system
+Скидка	Discount
+Скидка — до 100 %, смена — до 24 часов.	A discount is up to 100%, a shift is up to 24 hours.
+Скидка — от 0 до 100 %, наценка — не меньше −100 %.	The discount is from 0 to 100%, the markup is not below −100%.
+Скидка, %	Discount, %
+Скопировано: {0}. Вставить — Ctrl+V, в том числе в другом открытом проекте.	Copied: {0}. Press Ctrl+V to paste, also in another open project.
+Скопировать выделенное на плане	Copy the selection on the plan
+Скорость канала	Link speed
+Скорость порта	Port speed
+Скорость порта SFP	SFP port speed
+Скорость, Мбит/с	Speed, Mbit/s
+Скрытая прокладка	Concealed routing
+Скрытые объекты	Hidden objects
+Скрыть план и показать таблицу на всё окно (F6)	Hide the plan and show the table in the whole window (F6)
+Следующий открытый проект	Next open project
+Следующий срок	Next due date
+Следующий срок считается от последнего выезда по этому плану.	The next due date is counted from the last visit under this plan.
+Слепая часть зоны	Blind part of the zone
+Слепая часть зоны {0} м²	Blind part of the zone {0} m²
+Слепая часть, м²	Blind area, m²
+Слои	Layers
+Служебная пометка	Internal note
+Служебные заметки (не для заказчика)	Internal notes (not for the customer)
+Служебные заметки и поля сметы с закупкой в файлы для заказчика не попадают.	Internal notes and estimate fields with purchase prices do not go into customer files.
+Смет нет.	There are no estimates.
+Смет нет. Создайте вариант: оборудование, материалы и работы попадут в него из проекта.	There are no estimates. Create an option: equipment, materials and work are filled in from the project.
+Смета	Estimate
+Смета «{0}»: {1}	Estimate “{0}”: {1}
+Сначала введите фактические данные монтажа	Enter the as-built data first
+Сначала выберите модель шкафа с известной высотой.	Select a cabinet model with a known height first.
+Сначала добавьте монтажников кнопкой «Монтажники…».	First add installers with the “Installers…” button.
+Сначала загрузите план.	Load a plan first.
+Сначала задайте масштаб (K), затем сверяйте его контрольными размерами.	Set the scale first (K), then check it with control dimensions.
+Сначала задайте масштаб, затем сверяйте его контрольными размерами.	Set the scale first, then check it with control dimensions.
+Сначала начертите зону наблюдения (N).	Draw a surveillance zone first (N).
+Сначала поставьте регистратор или видеосервер.	Place a recorder or a video server first.
+Сначала просмотрите их на плане и в модели	Look at them on the plan and in the model first
+Сначала создайте вариант сметы	Create an estimate option first
+Сначала создайте вариант сметы.	Create an estimate option first.
+Сначала создайте договор.	Create a contract first.
+Сначала удалите объекты клиента.	Delete the sites of the client first.
+Снимок модели в проекте. Устройств с ним: {0}. Каталог не меняется.	Snapshot of the model in the project. Devices using it: {0}. The catalog does not change.
+Снят признак лотка	Tray mark removed
+Снятие назначения порта	Port released
+Снять назначение	Release port
+Снять признак общего лотка	Unmark as shared tray
+Снять с юнита	Remove from unit
+Снять связь	Unlink
+Снять связь с проектом «{0}»? Файл проекта не изменится.	Remove the link to the project “{0}”? The project file does not change.
+Совместимость	Compatibility
+Совпадает с режимом «{0}»: другого более выгодного пути нет.	Same as the mode “{0!}”: there is no better path.
+Согласован (да или нет)	Approved (yes or no)
+Содержание	Content
+Соединение не создано: выберите оба свободных порта.	No connection created: select both free ports.
+Соединение портов	Port connection
+Соединить	Connect
+Соединить порты…	Connect ports…
+Соединить…	Connect…
+Создан новый проект	New project created
+Создано потоков: {0}, запись на «{1}». Проверьте битрейт и расписание.	Streams created: {0}, recording to “{1}”. Check the bitrate and the schedule.
+Создать	Create
+Создать вариант…	Create option…
+Создать потоки	Create streams
+Создать потоки камер	Create camera streams
+Сократить срок хранения до {0} сут.	Reduce retention to {0} days
+Сопоставление	Match
+Соседние узлы уже соединены напрямую. Удалите лишний участок.	The adjacent nodes are already connected directly. Delete the extra segment.
+Соседние участки станут наклонными, если их концы окажутся на разной высоте.	Adjacent segments become sloped if their ends are at different heights.
+Состояние	Status
+Сохранена редакция {0}. Не забудьте сохранить проект.	Revision {0} saved. Do not forget to save the project.
+Сохранено: {0}	Saved: {0}
+Сохранено: {0}{1}	Saved: {0}{1}
+Сохранить	Save
+Сохранить PNG…	Save PNG…
+Сохранить в файл…	Save to file…
+Сохранить изменения в проекте «{0}»?	Save changes to the project “{0}”?
+Сохранить изменения карточки «{0}»?	Save changes to the card “{0}”?
+Сохранить как…	Save as…
+Сохранить карточку	Save card
+Сохранить под другим именем	Save under another name
+Сохранить расценки и реквизиты как шаблон	Save rates and details as template
+Сохранить резервную копию…	Save backup…
+Сохранить шаблон Excel…	Save Excel template…
+Сохранённый вами файл: {0}\n{1}	The file you saved: {0}\n{1}
+Спецификация	Specification
+Спецификация оборудования и материалов	Specification of equipment and materials
+Спросить	Ask
+Спросить: «почему такая длина у линии 4», «сколько кабеля», «хватает ли PoE», «на сколько дней хватит архива», «какая площадь холла», «что не так в проекте».	Ask: «почему такая длина у линии 4», «сколько кабеля», «хватает ли PoE», «на сколько дней хватит архива», «какая площадь холла», «что не так в проекте».
+Сравнение вариантов	Option comparison
+Сравнение вариантов для заказчика	Option comparison for the customer
+Сравнение вариантов и редакций	Comparison of options and revisions
+Сравнить варианты и редакции…	Compare options and revisions…
+Среда	Medium
+Срок архива {0} дн. недопустим.	An archive period of {0} days is not allowed.
+Срок гарантии — от 0 до 600 месяцев.	The warranty period is from 0 to 600 months.
+Срок действия — целое число дней.	The validity period must be a whole number of days.
+Срок работ	Lead time
+Срок хранения архива {0} дн.	Archive retention {0} days
+Срок хранения — 7, 14, 30, 60, 90 суток или своё число. Полезная ёмкость считается по выбранному RAID, 1 ТБ = 10¹² байт.	Retention is 7, 14, 30, 60, 90 days or your own number. Usable capacity is calculated for the selected RAID, 1 TB = 10¹² bytes.
+Срок хранения — от 1 до 3650 дней.	Retention must be from 1 to 3650 days.
+Срок, сут.	Retention, days
+Ставка налога	Tax rate
+Ставка налога, %	Tax rate, %
+Ставка, ₸	Rate, ₸
+Ставка, ₸/ч	Rate, ₸/h
+Стало	After
+Стало, м	After, m
+Стен	Walls
+Стена	Wall
+Стена (W)	Wall (W)
+Стена: щёлкайте точки углов. Shift — прямой угол, Esc — закончить.	Wall: click the corner points. Shift for a right angle, Esc to finish.
+Стены и помещения	Walls and rooms
+Стены не найдены. Распознаются стены, параллельные сторонам здания, на контрастном плане.	No walls found. Walls parallel to the sides of the building are recognized on a high-contrast plan.
+Стены, двери, окна, помещения и размеры текущего этажа	Walls, doors, windows, rooms and dimensions of the current floor
+Стоимость	Value
+Стоимость без налога, ₸	Value without tax, ₸
+Стоимость неполна: {0}	The cost is incomplete: {0!}
+Стоимость остатка, ₸	Value of remainder, ₸
+Стоимость принятых работ	Value of accepted work
+Стоимость, ₸	Value, ₸
+Сторона	Side
+Сторона крепления	Mounting side
+Стояк между этажами или линия между корпусами	Riser between floors or a line between buildings
+Строго по горизонтали или вертикали	Strictly horizontal or vertical
+Строка	Row
+Строка {0}: выберите запись проекта.	Row {0}: select a project record.
+Строка {0}: выберите решение.	Row {0}: choose a decision.
+Строка {0}: тип «{1}» не совпадает с записью «{2}».	Row {0}: the type “{1!}” does not match the record “{2}”.
+Строка добавится только в этот вариант.	The row is added to this option only.
+Строка заголовков	Header row
+Строка сметы: {0}	Estimate row: {0}
+Строка снова считается из проекта.	The row is calculated from the project again.
+Строка уже удалена. «Как в проекте» вернёт её.	The row is already deleted. “As in the project” brings it back.
+Строка, добавленная вручную	Row added manually
+Строки {0} указывают на одну и ту же запись.	Rows {0} point to the same record.
+Структурная схема сети	Network structure diagram
+Сумма	Amount
+Сумма без налога	Amount without tax
+Сумма без налога должна быть больше нуля и не больше суммы договора.	The amount without tax must be greater than zero and not above the contract amount.
+Сумма без налога, ₸	Amount without tax, ₸
+Сумма без налога. К сдаче затрата относится после приёмки работ.	Amount without tax. A cost is assigned to a handover after the work is accepted.
+Сумма без налога. Общую затрату разделите между сдачами; остаток относится к непринятым работам.	Amount without tax. Split a shared cost between handovers; the rest belongs to work not yet accepted.
+Сумма была	Amount before
+Сумма договора	Contract amount
+Сумма долей не равна 100 %	The shares do not add up to 100%
+Сумма изменена вручную, в КП было {0}.	The amount was changed manually; the quotation had {0}.
+Сумма с налогом	Amount with tax
+Сумма с налогом, ₸	Amount with tax, ₸
+Сумма стала	Amount after
+Сумма этапов должна равняться договору: {0}. В последний день оплаты этап ещё не просрочен.	The stages must add up to the contract amount: {0}. On the last payment day a stage is not yet overdue.
+Сумма, график 70/30 или другой и плановые затраты копируются из редакции. Сроки этапов задаются кнопкой «Этапы…».	The amount, the 70/30 or other schedule and the planned costs are copied from the revision. Stage due dates are set with the “Stages…” button.
+Сумма, ₸	Amount, ₸
+Суммарный PoE	Total PoE
+Схема сети	Network diagram
+Схема сети — {0}	Network diagram — {0}
+Схема сети…	Network diagram…
+Схемы оборудования и трасс	Equipment and route diagrams
+Считыватель	Reader
+ТБ	TB
+ТЛ	ТЛ
+Таблица CSV (*.csv)|*.csv	CSV table (*.csv)|*.csv
+Таблица не сохранена. {0}	The table was not saved. {0}
+Такого этажа нет. Выберите этаж.	There is no such floor. Choose a floor.
+Такой переход уже есть.	This riser already exists.
+Текст (*.txt)|*.txt	Text (*.txt)|*.txt
+Текст задания заказчика	Text of the customer brief
+Текст и таблицы	Text and tables
+Текст страницы {0} не прочитан.	The text of page {0} was not read.
+Тексты лицензий	License texts
+Телефон	Phone
+Теперь выберите другой этаж вверху и щёлкните второй конец перехода.	Now select another floor at the top and click the other end of the riser.
+Теперь открыт проект «{0}». Команды относятся к нему. Предложения выше принимаются только в том проекте, для которого сделаны.	The project “{0}” is open now. Commands apply to it. The suggestions above are accepted only in the project they were made for.
+Тепло	Heat
+Тепловыделение	Heat output
+Тип	Type
+Тип волокна	Fiber type
+Тип кабеля	Cable type
+Тип лотка	Tray type
+Тип не задан	Type not set
+Тип питания	Power type
+Типы кабеля	Cable types
+Типы кабеля…	Cable types…
+Типы лотков	Tray types
+Титульный лист	Title page
+Толщина должна быть больше нуля.	The thickness must be greater than zero.
+Толщина объекта	Object thickness
+Толщина, м	Thickness, m
+Только выбранный объект	Selected site only
+Только концы	Ends only
+Только процент	Percentage only
+Только черновик.	Draft only.
+Точка Wi-Fi	Wi-Fi check point
+Точка доступа	Access point
+Точка доступа, м	Access point, m
+Точки (POINT)	Points (POINT)
+Точки калибровки совпадают. Укажите две разные точки.	The calibration points are the same. Pick two different points.
+Точки контрольного размера совпадают. Укажите две разные точки.	The points of the control dimension are the same. Pick two different points.
+Точки — обзор двух и более камер	Dots: covered by two or more cameras
+Транспорт	Transport
+Транспорт и аренда	Transport and rental
+Транспорт, аренда и прочее, вариант «{0}»	Transport, rental and other, option “{0}”
+Транспорт, аренда и прочее…	Transport, rental and other…
+Трасса и концы / предел, м	Route and ends / limit, m
+Трасса проходит через препятствие «{0}»	The route goes through the obstacle “{0}”
+Трасса, м	Route, m
+Трассы	Routes
+Труба ПВХ	PVC conduit
+Труба ПНД	HDPE conduit
+Тёмная тема	Dark theme
+Тёмная тема. Печать и чертежи остаются светлыми.	Dark theme. Printouts and drawings stay light.
+У «{0}» нет порта {1}	“{0}” has no port {1}
+У «{0}» нет порта {1}.	“{0}” has no port {1}.
+У выбранного оборудования нет такого порта.	The selected equipment has no such port.
+У имеющегося коммутатора нет свободного порта для соединения с новым. Замените его моделью с большим числом портов.	The existing switch has no free port for a link to the new one. Replace it with a model with more ports.
+У исполнителя	At the contractor
+У каждой затраты должно быть название.	Every cost must have a name.
+У каждой строки должно быть название.	Every row must have a name.
+У объекта есть договор. Поставьте статус «Закрыт»: история и суммы сохранятся.	The site has a contract. Set the status “Closed”: the history and amounts are kept.
+У объекта есть работы или выезды. Поставьте статус «Закрыт».	The site has jobs or visits. Set the status “Closed”.
+У этажа нет плана.	The floor has no plan.
+У этажа нет плана. Загрузите PDF, чертёж или изображение.	The floor has no plan. Load a PDF, a drawing or an image.
+У этажей одинаковые отметки, они показаны один в другом. Задайте отметки в свойствах этажа.	The floors have the same elevations and are shown one inside another. Set the elevations in the floor properties.
+УДАЛЕНА ИЗ СМЕТЫ	DELETED FROM ESTIMATE
+Убрать излом	Remove bend point
+Убрать можно только излом между двумя участками без ответвлений и вертикальных переходов.	Only a bend point between two segments without branches or vertical transitions can be removed.
+Убрать последнюю точку	Remove the last point
+Убрать ручные правки строки или вернуть удалённую	Remove manual edits of the row or restore a deleted one
+Убрать устаревшую правку	Remove the outdated edit
+Угол {0}°{1}	Angle {0}°{1}
+Угол задан точно.	The angle is set exactly.
+Угол по вертикали, узкий	Vertical angle, narrow
+Угол по вертикали, широкий	Vertical angle, wide
+Угол по горизонтали, узкий	Horizontal angle, narrow
+Угол по горизонтали, широкий	Horizontal angle, wide
+Угол помещения, направление к центру.	Corner of the room, facing the center.
+Удаление варианта	Option deleted
+Удаление группы	Delete the group
+Удаление из сметы: {0}	Deleted from estimate: {0}
+Удаление излома	Bend point deleted
+Удаление контрольного размера	Control dimension deleted
+Удаление линии	Line deleted
+Удаление объекта плана	Plan object deleted
+Удаление устройства	Device deleted
+Удаление участка	Segment deleted
+Удаление этажа	Floor deleted
+Удалить	Delete
+Удалить «{0}» из карточки объекта?	Delete “{0}” from the site card?
+Удалить «{0}» с этого компьютера? Проекты не изменятся. Набор можно установить снова из файлов.	Remove “{0}” from this computer? Projects will not change. You can install the package again from its files.
+Удалить «{0}»?	Delete “{0}”?
+Удалить вариант	Delete option
+Удалить вариант «{0}» с его ценами, расценками и правками? Утверждённые редакции сохранятся.	Delete the option “{0}” with its prices, rates and edits? Approved revisions are kept.
+Удалить выделенное	Delete the selection
+Удалить выезд от {0}?	Delete the visit of {0}?
+Удалить группу: {0}	Delete the group: {0}
+Удалить запись на {0} от {1}?	Delete the record of {0} dated {1}?
+Удалить затрату «{0}»?	Delete the cost “{0}”?
+Удалить карточку «{0}» из каталога? В проектах снимок сохранится.	Delete the card “{0}” from the catalog? Projects keep their snapshot.
+Удалить клиента «{0}» и его контакты?	Delete the client “{0}” and its contacts?
+Удалить копию	Delete the copy
+Удалить набор	Remove package
+Удалить объект «{0}» вместе с его файлами и напоминаниями? Файлы проектов .visit останутся на месте.	Delete the site “{0}” with its files and reminders? The .visit project files stay in place.
+Удалить отсюда можно работу или напоминание.	Only a job or a reminder can be deleted here.
+Удалить переход	Delete riser
+Удалить повторную строку	Delete the duplicate row
+Удалить пустой этаж	Delete empty floor
+Удалить сдачу от {0}? Её затраты снова станут непринятыми.	Delete the handover of {0}? Its costs will become open again.
+Удалить строку	Delete row
+Удалить: {0}	Delete: {0}
+Удалён клиент «{0}»	Client “{0}” deleted
+Удалён объект «{0}»	Site “{0}” deleted
+Удлинитель PoE	PoE extender
+Уже в ставке	Already in rate
+Уже есть на объекте	Already on site
+Уже есть на плане и не предлагаются: {0}.	Already on the plan and not suggested: {0}.
+Уже на объекте	Already on site
+Уже принято работ на {0}: сумма без налога не может быть меньше.	Work for {0} is already accepted: the amount without tax cannot be less.
+Уже установлено	Already installed
+Узел {0}: неверная ссылка.	Node {0}: invalid reference.
+Узел трассы	Route node
+Укажите высоту в метрах.	Give the height in metres.
+Укажите дату прайса: 22.12.2026.	Enter the price list date: 22.12.2026.
+Укажите две разные точки.	Pick two different points.
+Укажите задачу.	Enter the task.
+Укажите запас кабеля в процентах, например «запас 10 процентов».	Give the cable slack as a percentage, for example «запас 10 процентов».
+Укажите исполнителя.	Enter the contractor.
+Укажите исполнителя: имя или должность.	Enter the worker: a name or a position.
+Укажите источник подтверждения: замер, метки на кабеле, акт, фото.	Enter the source of confirmation: measurement, marks on the cable, certificate, photo.
+Укажите название варианта.	Enter the option name.
+Укажите название и количество больше нуля.	Enter a name and a quantity greater than zero.
+Укажите название модели.	Enter the model name.
+Укажите наименование и количество больше нуля.	Enter a name and a quantity greater than zero.
+Укажите наклон вниз от горизонтали, от −90 до 90 градусов.	Give the tilt down from the horizontal, from −90 to 90 degrees.
+Укажите не менее двух точек лотка.	Pick at least two points of the tray.
+Укажите поставщика.	Enter the supplier.
+Укажите причину выезда.	Enter the reason for the visit.
+Укажите срок хранения архива в днях.	Give the archive retention in days.
+Укажите точку внутри участка, не на его конце.	Pick a point inside the segment, not at its end.
+Укажите ширину проёма вдоль стены.	Give the width of the opening along the wall.
+Указано несколько сторон. Перенесите по одной.	Several directions are given. Move in one direction at a time.
+Уровень — от −120 до 0 дБм.	The level must be from −120 to 0 dBm.
+Усиление антенны	Antenna gain
+Условие	Condition
+Условия	Terms
+Условия выделенного, этажа, проекта…	Conditions of selection, floor, project…
+Условия наблюдения	Viewing conditions
+Условия работ	Work conditions
+Условия работ…	Work conditions…
+Условия расчёта, вариант «{0}»	Calculation settings, option “{0}”
+Условия сложности	Difficulty terms
+Условия сложности работ не скопированы: они относятся к смете первого проекта.	Work conditions are not copied: they belong to the estimate of the first project.
+Условия сложности, вариант «{0}»	Difficulty terms, option “{0}”
+Условия сложности…	Difficulty terms…
+Установите набор распознавания речи: «Модели…»	Install the speech recognition package: “Models…”
+Установить из ZIP…	Install from ZIP…
+Установить из папки…	Install from folder…
+Установка из файлов, лицензии, проверка качества	Installation from files, licenses, quality check
+Установленная модель	Installed model
+Установленное оборудование	Installed equipment
+Установленное оборудование…	Installed equipment…
+Установлено	Installed
+Установлено: {0}. Контрольные суммы файлов совпали.	Installed: {0}. File checksums match.
+Устройства «{0} {1}» нет.	There is no device “{0!} {1}”.
+Устройства на разных этажах не связаны. Сначала задайте переход между этажами (P).	Devices on different floors are not connected. Add a riser between the floors first (P).
+Устройство	Device
+Устройство не подключено ни к одной линии	The device is not connected to any line
+Устройство уже удалено.	The device is already deleted.
+Утвердил	Approved by
+Утвердить вариант «{0}» на {1}?\n\nРедакция сохранит количества, цены, условия и реквизиты и больше не изменится. Новые условия вносятся в новую рабочую редакцию.	Approve the option “{0}” for {1}?\n\nThe revision keeps the quantities, prices, terms and details and will not change again. New terms go into a new working revision.
+Утвердить вариант…	Approve option…
+Утвердить…	Approve…
+Утверждён вариант «{0}»	Option “{0}” approved
+Утверждённая редакция не меняется. Выберите рабочий вариант или откройте новую редакцию: «Смета» → «Новая рабочая редакция из утверждённой».	An approved revision does not change. Select a working option or open a new revision: “Estimate” → “New working revision from approved”.
+Утверждённая сумма от проекта не зависит. Изменяйте её только по дополнительному соглашению: разница относится на выбранный этап.	The approved amount does not depend on the project. Change it only under a supplementary agreement: the difference goes to the selected stage.
+Утверждённых редакций	Approved revisions
+Утверждённых редакций КП нет. Свяжите проект с объектом и утвердите в нём вариант сметы.	There are no approved quotation revisions. Link the project to the site and approve an estimate option in it.
+Участки образуют петлю, излом нельзя убрать.	The segments form a loop, the bend point cannot be removed.
+Участок	Segment
+Участок {0}: нет узла.	Segment {0}: a node is missing.
+Участок трассы	Route segment
+Учёт и работы	Records and work
+Учётные и серийные номера и подтверждения монтажа не скопированы.	Inventory and serial numbers and installation confirmations are not copied.
+Файл	File
+Файл «{0}» в резервной копии повреждён.	The file “{0}” in the backup is damaged.
+Файл «{0}» изменён в другом окне или на другом компьютере после открытия. Он не перезаписан.	The file “{0}” was changed in another window or on another computer after it was opened. It was not overwritten.
+Файл «{0}» повреждён. Восстановите его из резервной копии.	The file “{0}” is damaged. Restore it from a backup.
+Файл «{0}» повреждён: контрольная сумма не совпадает. Скопируйте набор заново. Прежний набор не изменён.	The file “{0}” is damaged: the checksum does not match. Copy the package again. The previous package has not changed.
+Файл больше 1 МБ. Скопируйте из него нужную часть.	The file is larger than 1 MB. Copy the part you need from it.
+Файл больше 200 МБ. Уменьшите его.	The file is larger than 200 MB. Reduce it.
+Файл для заказчика не выпущен ({0}): {1}.	The customer file was not issued ({0}): {1!}.
+Файл ещё не выбран	No file chosen yet
+Файл модели речи не найден. Установите набор заново.	The speech model file was not found. Install the package again.
+Файл набора не прочитан: {0}	The set file could not be read: {0!}
+Файл набора пуст.	The set file is empty.
+Файл не записан: {0}	The file was not written: {0}
+Файл не импортирован. {0}{1}.	The file was not imported. {0!}{1!}.
+Файл не импортирован. Идентификатор «{0}» повторяется в строках {1}.	The file was not imported. The identifier “{0}” is repeated in rows {1}.
+Файл не открыт. {0}	The file was not opened. {0}
+Файл не похож на PNG или JPEG.	The file does not look like PNG or JPEG.
+Файл не похож на запись WAV.	The file does not look like a WAV recording.
+Файл не прочитан: {0}	The file could not be read: {0}
+Файл не прошёл проверку после записи.	The file did not pass the check after writing.
+Файл не распознан как книга Excel (.xlsx).	The file was not recognized as an Excel workbook (.xlsx).
+Файл не удалось прочитать как PDF.	The file could not be read as a PDF.
+Файл плана недоступен.	The plan file is not available.
+Файл проекта повреждён: {0}. Откройте резервную копию.	The project file is damaged: {0!}. Open a backup.
+Файл сохранён в старом формате .xls или защищён паролем. Сохраните его в Excel как .xlsx без пароля.	The file is in the old .xls format or protected with a password. Save it in Excel as .xlsx without a password.
+Файл удалён	File deleted
+Факт	Actual
+Факт на {0}: принято {1} − затраты этих сдач {2} = прибыль {3}.	Actual as of {0}: accepted {1} − costs of these handovers {2} = profit {3}.
+Факт, м	Actual, m
+Факт, ₸	Actual, ₸
+Фактическая затрата	Actual cost
+Фактические длины линий	As-built line lengths
+Фактические длины линий…	As-built line lengths…
+Фактические затраты	Actual costs
+Фиксированный резерв PoE	Fixed PoE reserve
+Фокусное расстояние вне диапазона объектива.	The focal length is outside the lens range.
+Фокусное расстояние, мм ({0}–{1})	Focal length, mm ({0}–{1})
+Фокусное расстояние, наибольшее	Maximum focal length
+Фокусное расстояние, наименьшее	Minimum focal length
+Форм-фактор	Form factor
+Формат листа	Sheet size
+Фото и документы	Photos and documents
+Фото и документы объекта	Photos and documents of the site
+Фото не изменено. {0}	The photo was not changed. {0}
+Фото не изменено: размеры не распознаны.	The photo was not changed: the dimensions were not recognized.
+Фотография модели	Photo of the model
+Фотография не сохранена: {0}	The photo was not saved: {0!}
+Фото…	Photo…
+Характеристика	Parameter
+Характеристики «{0}»	Parameters of “{0}”
+Характеристики модели	Model parameters
+Характеристики…	Parameters…
+Хранилище	Storage
+Хранилище…	Storage…
+Цвет	Color
+Цель {0} % не достигнута при {1} камерах.	The target of {0}% is not reached with {1} cameras.
+Цена	Price
+Цена была	Price before
+Цена клиента	Client price
+Цена клиента до скидки, ₸ (без наценки и коэффициентов)	Client price before discount, ₸ (without markup and factors)
+Цена клиента, ₸	Client price, ₸
+Цена клиента, ₸ (пусто — с наценкой)	Client price, ₸ (empty: with markup)
+Цена не задана.	No price set.
+Цена стала	Price after
+Цена, ₸	Price, ₸
+Цена, ₸/м	Price, ₸/m
+Цены	Prices
+Цены варианта…	Option prices…
+Цены не изменены: нужны неотрицательные числа.	The prices were not changed: non-negative numbers are required.
+Цены поставщиков	Supplier prices
+Цены проходов	Penetration prices
+Цены проходов…	Penetration prices…
+Цены, вариант «{0}»	Prices, option “{0}”
+Цены…	Prices…
+Ч в неделю	Hours per week
+Часов в смене	Hours per shift
+Часовой пояс объекта определяет, когда наступает день оплаты и срок напоминания.	The time zone of the site determines when the payment day and the reminder time begin.
+Часовой пояс — от −12 до +14 часов с шагом 15 минут, например 5.	The time zone is from −12 to +14 hours in 15-minute steps, for example 5.
+Частота	Frequency
+Частота кадров	Frame rate
+Часть {0} резервной копии слишком велика.	The part {0} of the backup is too large.
+Часы	Hours
+Часы от UTC	Hours from UTC
+Чем подтверждено	Confirmed by
+Через сутки	In 24 hours
+Черновик 3D	Draft 3D
+Чертежи	Drawings
+Чертежи не отмечены. Просмотр показывает листы чертежей.	No drawings are ticked. The preview shows drawing sheets.
+Чертёж не выпущен ({0}): {1}.	The drawing was not issued ({0}): {1!}.
+Чертёж не удалось прочитать. Сохраните его в формате DXF 2018 и повторите импорт. ({0})	The drawing could not be read. Save it as DXF 2018 and import it again. ({0!})
+Чертёж станет подложкой. Стены, помещения и проёмы отметьте сами: расчёт опирается только на подтверждённую геометрию.	The drawing becomes an underlay. Mark walls, rooms and openings yourself: calculations rely only on confirmed geometry.
+Четыре точки не образуют четырёхугольник. Отметьте углы прямоугольника по порядку.	The four points do not form a quadrilateral. Mark the corners of the rectangle in order.
+Число аккумуляторов	Number of batteries
+Число аккумуляторов — целое, от 0 до 100.	The number of batteries is a whole number from 0 to 100.
+Число дисков не может быть отрицательным.	The number of disks cannot be negative.
+Чистая, м	Net, m
+Читаю план…	Reading the plan…
+Чтение надписей: {0} из {1}	Reading labels: {0} of {1}
+Что делать	What to do
+Что добавить	What to add
+Что изменится	What changes
+Что происходит	Event
+Шаблон не сохранён. {0}	The template was not saved. {0}
+Шаблон сметы	Estimate template
+Шаблон сметы сохранён на этом компьютере.	The estimate template is saved on this computer.
+Шаблон сохранён: {0}. Строка с ОБР-1 — образец, замените её.	Template saved: {0}. The ОБР-1 row is a sample, replace it.
+Шаг крепл., м	Support spacing, m
+Ширина	Width
+Ширина {0}. {1}	Width {0}. {1!}
+Ширина левой панели	Width of the left panel
+Ширина листа целиком, мм	Full sheet width, mm
+Ширина отмеченного прямоугольника, м (или мм, см)	Width of the marked rectangle, m (or mm, cm)
+Ширина прохода, м	Passage width, m
+Ширина, м	Width, m
+Шкаф	Cabinet
+Шкаф (2)	Cabinet (2)
+Шкаф устройства	Device cabinet
+Шкаф, запись, питание	Cabinet, recording, power
+Шкаф, м	Cabinet, m
+Шлюз	Gateway
+Шт.	Qty
+Щёлкните место установки. Esc — закончить.	Click the installation point. Esc to finish.
+Щёлкните по шкафу, чтобы поставить оборудование внутрь, или по плану. Esc — закончить.	Click a cabinet to put the equipment inside, or click the plan. Esc to finish.
+Щёлкните устройство: трасса строится между двумя устройствами.	Click a device: the route is built between two devices.
+ЭС	ЭС
+Электронная почта	Email
+Электроснабжение	Power supply
+Электроточка	Power point
+Элемент проекта не найден.	The project item was not found.
+Энергия {0} Вт·ч, работа {1} ч.{2}{3}	Energy {0} Wh, runtime {1} h.{2!}{3!}
+Энергия {0} → {1} Вт·ч, работа {2} ч. Проверьте, что ИБП поддерживает эти модули.{3}	Energy {0} → {1} Wh, runtime {2} h. Check that the UPS supports these modules.{3!}
+Этаж	Floor
+Этаж и здание	Floor and building
+Этаж не добавлен: проверьте название и отметку.	The floor was not added: check the name and the elevation.
+Этаж не изменён: проверьте названия и отметку.	The floor was not changed: check the names and the elevation.
+Этаж предложения удалён.	The floor of the suggestion is deleted.
+Этаж: {0}	Floor: {0}
+Этап	Stage
+Этап «{0}»	Stage “{0}”
+Этап «{0}»: на {1} возвращено на {2} больше, чем получено.	Stage “{0}”: as of {1}, refunds exceed receipts by {2}.
+Этап принадлежит другому договору.	The stage belongs to another contract.
+Этапы	Stages
+Этапы договора повторяются.	The contract stages are repeated.
+Этапы оплаты	Payment stages
+Этапы оплаты записаны.	Payment stages saved.
+Этапы составляют {0}, а договор — {1}. Разница {2}.	The stages add up to {0}, the contract is {1}. The difference is {2}.
+Этапы…	Stages…
+Этих чисел нет в расчёте, не используйте их: {0}	These numbers are not in the calculation, do not use them: {0}
+Это вертикальный участок. Измените высоту соседнего участка или устройства.	This is a vertical segment. Change the height of the adjacent segment or device.
+Это другой проект: идентификатор не совпадает со связью «{0}».	This is another project: its identifier does not match the link “{0}”.
+Это замечание исчезнет.	This issue will disappear.
+Это не резервная копия CRM.	This is not a CRM backup.
+Это относится к проекту «{0}». Перейдите на его вкладку и повторите. Открытый сейчас проект не изменён.	This belongs to the project “{0}”. Go to its tab and repeat. The project that is open now has not changed.
+Этому получателю документ не выдаётся	This recipient does not get this document
+Этот вид файла в программе не показывается. Сохраните его и откройте своей программой.	The program does not show this type of file. Save it and open it in your own application.
+Этот год	This year
+Этот месяц	This month
+Этот файл открыт в другом окне или папка недоступна для записи. Выберите другое имя.	This file is open in another window or the folder is not writable. Choose another name.
+Этот файл открыт на вкладке «{0}». Выберите другое имя.	This file is open on the tab “{0}”. Choose another name.
+Эту правку можно принять или отклонить. Чтобы изменить её, дайте команду ещё раз с другими числами.	You can accept or reject this change. To alter it, give the command again with other numbers.
+Юнит {0} заняли сразу «{1}» и «{2}»	Unit {0} is occupied by both “{1}” and “{2}”
+Юнит — от 1 до 60.	The rack unit must be from 1 to 60.
+Юниты	Rack units
+Я понимаю команды и вопросы. Данные проекта меняются только после вашего подтверждения.	I understand commands and questions. Project data changes only after you confirm.
+Язык (Language)	Language (Язык)
+Язык «{0}» включится после перезапуска программы.\n\nПерезапустить сейчас? Программа предложит сохранить правки и снова откроет эти проекты.	The language “{0}” will be used after the program restarts.\n\nRestart now? The program will offer to save your changes and will open these projects again.
+Язык «{0}» включится при следующем запуске.	The language “{0}” will be used at the next start.
+Язык программы не изменится.	The program language will not change.
+активность	activity
+аналог	equivalent
+артикул повторяется, цену выберете при переносе в смету	the part number is repeated, you will choose the price when transferring to the estimate
+архив	archive
+без {0}	no {0}
+без модели	no model
+без налога	no tax
+без номера	without number
+без объекта	no site
+без освещения	no lighting
+без сметы	no estimate
+белый	white
+битрейт	bitrate
+битрейт потока «{0}»	bitrate of the stream “{0}”
+больше допуска	above the tolerance
+бригада и зарплата не заданы	the crew and wages are not set
+в наличии у исполнителя	in the contractor's stock
+в норме	within the limit
+в пределах допуска	within the tolerance
+в проекте {0} {1}	{0} {1!} in the project
+в проекте {0} камер	{0} cameras in the project
+в проекте не заданы IP-адреса.	no IP addresses are set in the project.
+в проекте нет кабельных линий.	the project has no cable lines.
+в проекте нет оборудования с портами.	the project has no equipment with ports.
+в проекте нет оборудования.	the project has no equipment.
+в проекте нет шкафа.	the project has no cabinet.
+в смете 0	0 in the estimate
+в смете нет работ.	the estimate has no work.
+в файле не указаны, приняты миллиметры — проверьте	not specified in the file, millimetres assumed: please check
+в цене работ	in work price
+в шкафу нет коммутатора	there is no switch in the cabinet
+валюта за ₸	currency per ₸
+вверх	up
+ведомость материалов	bill of materials
+вернуть модель проекта	restore the project model
+весь договор	whole contract
+взаимоисключающие условия «{0}»: {1}, выберите одно	mutually exclusive conditions “{0}”: {1}, choose one
+видеопамяти {0} ГБ	video memory {0} GB
+витая пара	twisted pair
+включён	included
+включён в цену	included in the price
+влево	to the left
+вложения PDF: {0}	PDF attachments: {0}
+вместе с регистратором	including the recorder
+вниз	down
+внутренний документ	internal document
+внутренний комплект, не для заказчика	internal set, not for the customer
+внутренний текст «{0}» в строке «{1}»	internal text “{0}” in the line “{1}”
+внутри	internal
+вправо	to the right
+вручную	manual
+вручную {0} {1}	{0} {1!} manually
+все варианты	all options
+всего: {0} → {1} м	total: {0} → {1} m
+выберите…	choose…
+выбрать замену	choose a replacement
+выгружена, загрузится при обращении	unloaded, will load on request
+выезд без монтажника	visit without an installer
+выезд без объекта	visit without a site
+выезд без плана	visit without a plan
+высота	height
+высота «{0}»	height of “{0}”
+геометрия плана	plan geometry
+глубина «{0}»	depth of “{0}”
+график платежей	payment schedule
+дБ	dB
+дБи	dBi
+дБм	dBm
+да	yes
+дальность подсветки	illumination range
+дальность радиомоста	wireless bridge range
+действует	valid
+демонтаж	dismantling
+демонтаж устройства	device dismantling
+дилерская	dealer
+диск {0} ТБ больше предела {1} ТБ	the {0} TB disk is above the limit of {1} TB
+дисков {0}, мест {1}	{0} disks, {1} bays
+длина	length
+длина изделия	piece length
+добавлено вручную	added manually
+договор без объекта	contract without a site
+договор без проекта	contract without a project
+допустимая нагрузка шкафа	permitted cabinet load
+допустимое число дисков для «{0}»	allowed number of disks for “{0!}”
+достаёт	reaches
+доступная энергия ИБП	available UPS energy
+другая модель: {0}	different model: {0}
+другое	other
+дюймы	inches
+ждёт	pending
+журнал	schedule
+жёлтый	yellow
+за всё время	for all time
+загружается…	loading…
+загружен	loaded
+загружена, память занята	loaded, using memory
+загрузится	will load
+загрузится при первой записи	will load on first recording
+задание	requirement
+задано инженером	set by the engineer
+заказчик	customer
+закупка	purchase
+закупка {0}	purchase {0}
+закупочная цена: {0}	purchase price: {0}
+запас	slack
+запрещено	forbidden
+затрата без договора	cost without a contract
+затраты {0}, прибыль {1}	costs {0}, profit {1}
+затраты и прибыль не считаются, пока в договоре не заданы плановые затраты	costs and profit are not calculated until planned costs are set in the contract
+затраты: {0}	costs: {0}
+затухание в стене	wall attenuation
+зелёный	green
+значение	value
+зона освещена	the zone is lit
+зона освещена, подсветка не требуется	the zone is lit, no illumination is needed
+и ещё {0}	and {0} more
+и резерв {0} Вт	and a reserve of {0} W
+и соединения с имеющимся коммутатором, которое займёт ещё по порту с каждой стороны	and for the link to the existing switch, which takes one more port on each side
+идентификатор	identifier
+из {0}	of {0}
+из проекта {0} {1}	{0} {1!} from the project
+из файла: дециметры	from file: decimetres
+из файла: дюймы	from file: inches
+из файла: километры	from file: kilometres
+из файла: метры	from file: metres
+из файла: миллиметры	from file: millimetres
+из файла: сантиметры	from file: centimetres
+из файла: футы	from file: feet
+изменилось	changed
+измерение	measurement
+измерено	measured
+исполнитель	contractor
+истекла	expired
+источник	source
+к/с	fps
+кабель	cable
+кабель «{0}» не подходит к порту	the cable “{0}” does not fit the port
+кабель, лоток, монтаж	cable, tray, installation
+как в проекте	as in the project
+камеры	cameras
+картинка {0} — не логотип	the picture {0} is not the logo
+кг	kg
+коаксиал	coaxial
+количество	quantity
+количество {0}	quantity {0}
+комментарий XML в {0}	XML comment in {0}
+компоновка шкафа	cabinet layout
+конец витой пары	twisted pair end
+контакт без клиента	contact without a client
+контрольная сумма базы не совпала	the database checksum did not match
+копия перед обновлением формата не совпала с исходным файлом.	the copy made before the format update did not match the original file.
+красный	red
+крепление	support
+круглосуточно	around the clock
+линия	line
+линия {0}	line {0}
+лк	lx
+лоток	tray
+любое	any
+любой	any
+м	m
+м кабеля	m of cable
+м лотка	m of tray
+м нового лотка	m of new tray
+м скрытой прокладки	m of concealed routing
+масса {0} кг	weight {0} kg
+мест «{0}» несколько	there are several places “{0}”
+место	location
+метры	metres
+миллиметры	millimetres
+мм	mm
+модель	model
+модель диска	disk model
+модель камеры	camera model
+модель не выбрана	no model selected
+модель не выбрана, показано {0}U	no model selected, {0}U shown
+модель регистратора	recorder model
+модель: {0}	model: {0}
+монтаж	installation
+монтаж устройства	device installation
+мощность PoE	PoE power
+на диске свободно {0} ГБ	{0} GB free on the disk
+на плане	on the plan
+на этаже {0}	on floor {0}
+название	name
+наибольшая нагрузка ИБП	maximum UPS load
+найдено	found
+напоминание без объекта	reminder without a site
+например, 192.168.1.10	for example, 192.168.1.10
+настройка	setup
+настройка устройства	device setup
+наценка {0} %	markup {0}%
+не выбран	not selected
+не выбран регистратор	no recorder selected
+не выбрана	not selected
+не достаёт	does not reach
+не задан	not set
+не задан битрейт	no bitrate set
+не задано	not set
+не меньше нуля	not less than zero
+не назначен	not assigned
+не найден: {0}	not found: {0}
+не началась	not started
+не определено	not detected
+не определён	not determined
+не подтверждено	not confirmed
+не подходит	not suitable
+не подходит: {0}	not suitable: {0}
+не проверено: {0}	not checked: {0}
+не проверялось	not checked
+не работает	inactive
+не рассчитано	not calculated
+не согласован	not approved
+не указан	not specified
+не указано	not specified
+не указано условие «{0}»	the condition “{0}” is not specified
+не установлено	not installed
+не хватает	not enough
+неизвестен	unknown
+неизвестна	unknown
+неизвестно	unknown
+неизвестный формат	unknown format
+неоднозначно	ambiguous
+неотрицательное	non-negative
+непредвиденные {0}	contingency {0}
+нет	no
+нет артикула и наименования	no part number or name
+нет базы проекта	there is no project database
+нет в прайсах	not in price lists
+нет данных	no data
+нет закупочной цены	no purchase price
+нет калибровки	no calibration
+нет курса {0}	no {0} rate
+нет линии	no line
+нет модели	no model
+нет описания файла	the file has no description
+нет плана	no plan
+нет пути до регистратора: проверьте порты	no path to the recorder: check the ports
+нет расценки	no rate
+нет решения по предупреждению: {0} — {1}	no decision on the warning: {0} — {1!}
+нет сетевой линии	no network line
+нет цены	no price
+нет цены, итог неполный	no price, the total is incomplete
+ничего	nothing
+новая бухта	new coil
+новое	new
+норма	norm
+нужен выбор	choice needed
+нужна глубина {0} мм	a depth of {0} mm is needed
+нужно	required
+нужно {0}	{0} required
+нужно {0} Вт, порт даёт {1} Вт	{0} W required, the port supplies {1} W
+нужно {0}U	{0}U required
+обзор камер	camera coverage
+обновить запись	update the record
+оборудование без объекта	equipment without a site
+обращение без клиента	conversation without a client
+обращение без объекта	conversation without a site
+общий бюджет PoE	total PoE budget
+общий бюджет коммутатора	total switch budget
+объект без клиента	site without a client
+один адрес на сеть	one address per network
+один платёж	single payment
+один раз на коммутатор	once per switch
+одна строка	one row
+одно правило	one rule
+окончательный	final
+оперативной памяти {0} ГБ	memory {0} GB
+оптика	fiber
+оптовая	wholesale
+основание исчезло	the basis has disappeared
+остановлен	stopped
+остаток {0} Вт	{0} W left
+остаток не определён	remainder not determined
+от {0}, кабель с запасом {1} м	from {0}, cable with slack {1} m
+от мощности на порту коммутатора	of the power at the switch port
+от скорости канала	of the link speed
+отвечает…	answering…
+отвод тепла	heat dissipation
+отдельно	separate
+отклонено	rejected
+отрезано {0} м: {1}	{0} m cut: {1!}
+отрезок заказчика	customer offcut
+оформить замену	record as replacement
+оценка от «{0}»	estimate from “{0}”
+оценка по активности	estimate by activity
+панель	panel
+патч-корд	patch cord
+перенос	relocation
+перенос устройства	device relocation
+пересекает	crosses
+пикс.	px
+пикс./м	px/m
+план обслуживания без объекта	service plan without a site
+платёж без договора	payment without a contract
+плотность на высоте наблюдения	density at the viewing height
+по	to
+по движению	on motion
+по движению, {0} %	on motion, {0}%
+по физическим участкам	by physical segments
+по часовой стрелке	clockwise
+по часовой стрелке (сторона не названа)	clockwise (no direction given)
+подведённая мощность	supplied power
+подсветка {0} м {1} до {2} м	illumination {0} m {1!} {2} m
+подходит	suitable
+подходит {0}	{0} suitable
+подходит записей: {0}	matching records: {0}
+подходят несколько расценок: {0}, оставьте одну	several rates match: {0}, keep one
+показатель затухания	path loss exponent
+покрытие {0} %	coverage {0}%
+полное аппаратное ускорение графики недоступно	full hardware graphics acceleration is not available
+положительное	positive
+помещение не указано	no room specified
+помещения «{0}» нет {1}	there is no room “{0}” {1!}
+порог «{0}» в профиле	the “{0!}” threshold in the profile
+порог сигнала в профиле	signal threshold in the profile
+порт {0}	port {0}
+порт {0} (единственный)	port {0} (the only one)
+порт {0} «{1}» не соединён с активным оборудованием	port {0} of “{1}” is not connected to active equipment
+порт {0} — недоступен	port {0}: not available
+порт {0} → порт {1}	port {0} → port {1}
+порт без PoE	port without PoE
+порт не назначен	no port assigned
+порты	ports
+посторонние части PNG: {0}	unexpected PNG parts: {0}
+посторонний блок «{0}»	unexpected block “{0}”
+посторонний или выключенный слой «{0}»	unexpected or switched-off layer “{0}”
+посторонний объект {0}	unexpected object {0}
+постоянно	continuous
+потребление «{0}»	consumption of “{0}”
+правила	rules
+прайс	price list
+превышение	exceeded
+предварительно	preliminary
+предел	limit
+предел PoE на порт	PoE limit per port
+предел длины	length limit
+предел не задан	no limit set
+при {0} мм	at {0} mm
+при требуемых {0}	with {0} required
+при требуемых {0} — НЕ ХВАТАЕТ {1} ч	with {0} required — SHORT BY {1} h
+примечание архива	archive comment
+примечание к части {0}	comment on the part {0}
+примечания PDF на странице {0}	PDF comments on page {0}
+принято	accepted
+проверены все части файла, внутренних сведений нет	all parts of the file were checked, no internal information
+проверка устарела: проект изменился после неё	the check is out of date: the project has changed since
+проверьте поправку материала	check the material correction
+проверьте: {0}	check: {0!}
+проект без объекта	project without a site
+проект не проверен	the project has not been checked
+пропустить	skip
+против часовой стрелки	counterclockwise
+противоречий нет	no conflicts
+профиль «{0}» в. {1}: {2}{3}	profile “{0}” v. {1}: {2}{3!}
+проход перекрытия	slab penetration
+проход стены	wall penetration
+проход стены {0} ₸, перекрытия {1} ₸. {2}	wall penetration {0} ₸, slab penetration {1} ₸. {2!}
+прочие затраты	other costs
+работа	work
+работа без монтажника	job without an installer
+работа без объекта	job without a site
+работает	active
+рабочая	working
+радиоинтерфейс	radio interface
+радиоканал	radio link
+разрешение	resolution
+раскрой	cutting
+расстояние: корпуса на разных планах	distance: the buildings are on different plans
+расценки варианта	option rates
+расчётная оценка	calculated estimate
+расширенные данные объекта	extended object data
+регистратор не поддерживает {0}	the recorder does not support {0!}
+ручная правка	manual edit
+с {0} по {1}	from {0} to {1}
+с откреплением	with unpinning
+сантиметры	centimetres
+сбой, работают правила	failed, rules are used
+сверен	checked
+сверка сметы с проектом	comparison of the estimate with the project
+сверх расстояния между портами	above the distance between the ports
+сверх расчётной нагрузки	above the calculated load
+сверх суммы потоков	above the sum of the streams
+сверх суммы с накладными	above the sum with overhead
+сверх цены	on top of the price
+сверху	on top
+свободен	free
+свободно {0}U	{0}U free
+свободные юниты от высоты шкафа	free units of the cabinet height
+свободных портов для этого кабеля нет	there are no free ports for this cable
+своих ресурсов на {0}	own resources for {0}
+свой отрезок	own offcut
+свойство PDF {0} = «{1}»	PDF property {0} = “{1}”
+свойство чертежа «{0}»	drawing property “{0}”
+своя	own
+сдача без договора	handover without a contract
+сейчас недоступен	not available now
+серый	gray
+сеть	network
+сечение	cross-section
+сзади	rear
+синий	blue
+скидка {0} %	discount {0}%
+скорость SFP-модуля	SFP module speed
+скорость канала «{0}»	link speed of “{0}”
+скорость неизвестна	speed unknown
+скорость порта «{0}»	port speed of “{0}”
+скрытое свойство {0}={1} в {2}	hidden property {0}={1} in {2}
+скрытый объект	hidden object
+см	cm
+сначала создайте вариант сметы.	create an estimate option first.
+совместимый порт	compatible port
+совпадает	matches
+согласован	approved
+соединений портов: {0}	port connections: {0}
+соединения образуют кольцо	the connections form a loop
+создать новую запись	create a new record
+состояние	condition
+спереди	front
+справочник кабелей	cable reference list
+справочник лотков	tray reference list
+справочник проекта	project reference list
+срок	retention
+срок прошёл	overdue
+срок хранения и диски	retention and disks
+ссылка на файл «{0}»	link to the file “{0}”
+ставка не задана	no rate set
+страница {0} без текста	page {0} has no text
+страница {0}: текст «{1}», которого нет в документе	page {0}: the text “{1}” is not in the document
+строка {0}: «{1}» в столбце «{2}» не распознано	row {0}: “{1}” in the column “{2}” was not recognized
+строка {0}: «{1}» в столбце «{2}» — не число	row {0}: “{1}” in the column “{2}” is not a number
+строка {0}: не указана модель	row {0}: no model specified
+стык лотка	tray joint
+сценарии PDF: {0}	PDF scripts: {0}
+таблицы всегда и в Excel	tables always in Excel too
+текст «{0}» в {1}, которого нет в документе	the text “{0}” in {1} is not in the document
+текст «{0}» в свойстве {1}, {2}	text “{0}” in the property {1}, {2}
+текст «{0}», которого нет на листе	text “{0}” that is not on the sheet
+текст вне ячеек и абзацев в {0}	text outside cells and paragraphs in {0}
+только аналоги	equivalents only
+только для чтения	read-only
+точка доступа на этаже	access point on the floor
+требуемое время работы	required runtime
+тройник	tee
+у коммутатора не задано число портов	the number of switch ports is not set
+угол	bend
+угол обзора	field of view
+угол обзора по вертикали	vertical field of view
+угол обзора по горизонтали	horizontal field of view
+удаление	deletion
+удалено	deleted
+уже есть	already there
+уровень в контрольной точке	level at the check point
+установлено	installed
+устройства {0} Вт{1}{2}	devices {0} W{1!}{2!}
+устройство	device
+участок	segment
+файл без объекта	file without a site
+файл: {0}	file: {0!}
+фактическая длина	actual length
+фактические данные монтажа не введены.	the as-built data is not entered.
+футы	feet
+хватает	enough
+цена	price
+цена {0}	price {0}
+цена клиента вручную	client price entered manually
+цена клиента: {0}	client price: {0}
+частота кадров	frame rate
+часть {0}	part {0}
+черновик	draft
+чертёж не читается: {0}	the drawing cannot be read: {0!}
+число {0} в {1}, которого нет в документе	the number {0} in {1} is not in the document
+число дисков	number of disks
+число стен на прямой	number of walls on the straight line
+чистая {0} м + запас {1} м	net {0} m + slack {1} m
+чистая длина кабелей, без запаса	net cable length, without slack
+чёрный	black
+шаблон VISIT SERVICE	VISIT SERVICE template
+шаг	spacing
+ширина	width
+шкафы	cabinets
+шт	pcs
+штробление	chasing
+элемент {0} в {1}	element {0} in {1}
+энергия дополнительного аккумулятора	energy of the additional battery
+ёмкости не хватает	not enough capacity
+ёмкость диска	disk capacity
+— НЕ ХВАТАЕТ {0}U	— SHORT BY {0}U
+— НЕ настоящая Windows, а совместимая среда Wine на Linux	— NOT real Windows but the compatible Wine environment on Linux
+— ПЕРЕСЕЧЕНИЕ	— OVERLAP
+— ПРЕВЫШЕНО	— EXCEEDED
+— нет в справочнике	— not in the reference list
+— от {0} пикс./м	— from {0} px/m
+— перегрузка	— overload
+• {0} {1} м	• {0} {1} m
+…и ещё {0}	…and {0} more
+₸ за валюту	₸ per currency unit
+↔ {0}, {1} м	↔ {0}, {1} m
+↕ {0} м	↕ {0} m
+Печать листов проекта	Print project sheets
+Не выбрана ни одна страница.	No page is selected.
+На «{0}» выбрано несколько страниц: {1}. На этаже может быть один план.	Several pages are selected for “{0}”: {1}. A floor can have only one plan.
+Страница {0}: укажите название нового этажа.	Page {0}: enter a name for the new floor.
+Аванс	Advance
+После сдачи работ	After handover
+Стоимость: пока нечего считать	Cost: nothing to calculate yet
+Стоимость: цены не заданы, позиций без цены: {0}	Cost: no prices set, items without a price: {0}
+Стоимость без работ: {0}{1}. Смета не создана	Cost without labour: {0}{1!}. No estimate created
+Стоимость по смете «{0}»: {1}{2}	Cost by estimate “{0}”: {1}{2!}
+— сумма неполная, позиций без цены: {0}	— incomplete total, items without a price: {0}
+Не выполнено: {0}	Not done: {0}
+Печатать нечего. {0}	Nothing to print. {0}
+Не сформированы:\n{0}	Not generated:\n{0}
+{0} (пересчёт…)	{0} (recalculating…)
+Стоимость: считается…	Cost: calculating…
+Стоимость не рассчитана: {0}	Cost not calculated: {0}
+Заменить план: {0}? Устройства и трассы сохранятся, масштаб нужно будет задать заново.	Replace the plan: {0}? Devices and routes are kept; the scale must be set again.
+Планы этажей	Floor plans
+Поставлено страниц: {0}. Задайте масштаб на каждом этаже: щёлкните два конца известного размера.	Pages placed: {0}. Set the scale on each floor: click both ends of a known dimension.
+Компьютер проверен: для плана и 3D ресурсов достаточно.	Computer checked: resources are sufficient for the plan and 3D.
+Компьютер проверен. 3D может работать медленно: {0}. В облегчённом режиме объекты и порты те же, но нет подложки, прозрачности и сглаживания.	Computer checked. 3D may be slow: {0}. Light mode keeps the same objects and ports but has no underlay, transparency or smoothing.
+3D откроется в облегчённом режиме. Режим можно сменить над моделью.	3D will open in light mode. You can change the mode above the model.
+3D откроется в обычном режиме. Режим можно сменить над моделью.	3D will open in normal mode. You can change the mode above the model.
+Включить облегчённый 3D	Use light 3D
+Оставить обычный	Keep normal
+Печать…	Print…
+Решить при открытии 3D	Decide when opening 3D
+Отметка, м	Level, m
+Этаж {0}	Floor {0}
+Показать страницу	Show page
+Стр. {0}	Page {0}
+Не загружать	Do not load
+{0} — заменить план	{0} — replace plan
+Каждую страницу на свой этаж	Each page to its own floor
+{0}: страниц {1}. Выберите страницы и этажи для них.	{0}: {1} pages. Choose pages and their floors.
+Поставить на этажи	Place on floors
+Страницы PDF	PDF pages
+Страница {0}: отметка нового этажа должна быть числом.	Page {0}: the new floor level must be a number.
+В Windows не установлен ни один принтер. Добавьте его: «Параметры» → «Bluetooth и устройства» → «Принтеры и сканеры». Листы можно сохранить в файлы: «Проект» → «Выпустить комплект проекта…».	No printer is installed in Windows. Add one in Settings → Bluetooth & devices → Printers & scanners. Sheets can be saved to files: Project → Issue project set….
+Настройки принтера…	Printer settings…
+Фактический размер: {0} мм на чертеже — {1} мм на бумаге	Actual size: {0} mm on the drawing is {1} mm on paper
+Уменьшить до бумаги, выбранной в настройках принтера. Масштаб в штампе не сохранится	Shrink to the paper chosen in printer settings. The title block scale will not be kept
+{0} — {1} × {2} мм, {3}	{0} — {1} × {2} mm, {3}
+бумага «{0}»	paper “{0}”
+такой бумаги у принтера нет	the printer has no such paper
+Напечатать контрольный лист	Print control sheet
+Контрольный лист отправлен на печать. Измерьте отрезки: должно быть {0} ± {1} мм.	The control sheet was sent to print. Measure the segments: they must be {0} ± {1} mm.
+Все листы	All sheets
+Принтер	Printer
+Копий	Copies
+Печать	Print
+Отметьте хотя бы один лист.	Select at least one sheet.
+Число копий — от 1 до 99.	The number of copies is from 1 to 99.
+, с уменьшением до бумаги	, shrunk to paper
+, фактический размер	, actual size
+На принтер «{0}» отправлено листов: {1}{2}.	Sheets sent to printer “{0}”: {1}{2}.
+Далее…	Next…
+Что напечатать	What to print
+Принтер «{0}» недоступен	Printer “{0}” is unavailable
+Принтер «{0}» не сообщил настройки	Printer “{0}” did not report its settings
+{0} ({1} × {2} мм)	{0} ({1} × {2} mm)
+У принтера «{0}» нет бумаги для листов:\n{1}{2}\n\nВыберите другой принтер, другой формат листа или уменьшение до бумаги.	Printer “{0}” has no paper for these sheets:\n{1}{2}\n\nChoose another printer, another sheet format or shrinking to paper.
+Печать не началась	Printing did not start
+Принтер не принял бумагу для листа «{0}»	The printer did not accept the paper for sheet “{0}”
+Принтер подставил другую бумагу для листа «{0}»: {1} × {2} мм вместо {3} × {4} мм.	The printer substituted other paper for sheet “{0}”: {1} × {2} mm instead of {3} × {4} mm.
+Страница не напечатана	The page was not printed
+Печать не завершена	Printing was not completed
+{0} (код {1}).	{0} (code {1}).
+{0}.{1} Проверьте принтер в параметрах Windows.	{0}.{1} Check the printer in Windows settings.
+Список принтеров не получен	The printer list was not received
+Правила расчёта в этой версии программы изменены, а прежние итоги в файл не записаны. Сверьте метраж и сметы с выпущенными документами.	Calculation rules changed in this version, and the previous totals were not stored in the file. Compare lengths and estimates with the issued documents.
+{0}: было {1} м → стало {2} м	{0}: was {1} m → now {2} m
+Кабель без запаса	Cable without reserve
+Кабель с запасом	Cable with reserve
+Смета «{0}»: было {1} ₸ → стало {2} ₸	Estimate “{0}”: was {1} ₸ → now {2} ₸
+Правила расчёта в этой версии программы изменены, итоги проекта стали другими:\n{0}\n\nУтверждённые редакции остались прежними. Файл не изменён, пока вы его не сохраните.	Calculation rules changed in this version, and the project totals are different:\n{0}\n\nApproved revisions are unchanged. The file is not changed until you save it.
+перед обновлением формата {0}	before upgrade of format {0}
+не читается	unreadable
+История версий	Version history
+Прежних версий пока нет. Копия создаётся каждый раз, когда вы сохраняете уже существующий файл. Хранятся десять последних.	There are no earlier versions yet. A copy is made each time you save an existing file. The last ten are kept.
+Сохранена	Saved
+Кабель с запасом, м	Cable with reserve, m
+Кабель без запаса, м	Cable without reserve, m
+Устройства	Devices
+Камеры	Cameras
+Этажи	Floors
+Лотки, м	Trays, m
+Размер, МБ	Size, MB
+Показатель	Figure
+Сохранить копию как…	Save copy as…
+Выберите версию, чтобы сравнить её с проектом на экране. Копия открывается на новой вкладке без имени файла: текущий проект и сама копия не меняются.	Select a version to compare it with the project on screen. The copy opens in a new tab without a file name: the current project and the copy itself do not change.
+История версий — {0}	Version history — {0}
+{0}: {1} и ещё {2}	{0}: {1} and {2} more
+Сравнение…	Comparing…
+Добавлены после копии	Added after the copy
+Удалены после копии	Deleted after the copy
+Изменены	Changed
+Устройства не отличаются.	Devices are the same.
+(копия {0})	(copy {0})
+Копия сохранена: {0}	Copy saved: {0}
+Копия не сохранена: {0}	Copy not saved: {0}
+История версий…	Version history…
+Файл «{0}» прочитан не до конца: {1}\n\nЧасть планов недоступна. Верните диск с файлом и откройте проект заново. Правки можно сохранить под другим именем.	File “{0}” was not read completely: {1}\n\nSome plans are unavailable. Reconnect the drive with the file and open the project again. Changes can be saved under another name.
+При открытии файл прочитан не до конца, поэтому он не перезаписан: в нём остались недочитанные планы. Сохраните правки под другим именем.	The file was not read completely when opened, so it was not overwritten: it still holds unread plans. Save the changes under another name.
+{0} Не записаны недочитанные планы: {1}. Они остались в прежнем файле {2}.	{0!} Unread plans were not written: {1}. They remain in the previous file {2}.
+Смета «{0}», ₸	Estimate “{0}”, ₸

@@ -1,0 +1,212 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using Visit.Application;
+
+namespace Visit.Desktop;
+
+/// <summary>Панели, тема и горячие клавиши главного окна.</summary>
+public partial class MainWindow
+{
+    // ---------- Панели ----------
+
+    private const double PlanWidth = 300, PlanHeight = 150;
+    private bool _wide;
+
+    /// <summary>Расставляет панели по настройкам. Развёрнутая таблица на время закрывает остальное и настроек не меняет.</summary>
+    private void ApplyPanels()
+    {
+        var p = _settings.Place;
+        bool left = p.Left && !_wide, right = p.Right && !_wide, bottom = p.Bottom || _wide;
+        void Column(ColumnDefinition c, GridSplitter splitter, bool shown, double width, double least)
+        {
+            c.MinWidth = shown ? least : 0;
+            c.Width = new(shown ? Math.Clamp(width, least, 900) : 0);
+            splitter.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+        }
+        Column(ToolColumn, ToolSplitter, left, p.LeftWidth, 150);
+        Column(PropertyColumn, PropertySplitter, right, p.RightWidth, 200);
+        PlanRow.MinHeight = _wide ? 0 : PlanHeight;
+        PlanRow.Height = _wide ? new(0) : new(1, GridUnitType.Star);
+        TableRow.MinHeight = bottom ? 100 : 0;
+        TableRow.Height = _wide ? new(1, GridUnitType.Star) : new(bottom ? Math.Clamp(p.BottomHeight, 100, 2000) : 0);
+        TableSplitter.Visibility = bottom && !_wide ? Visibility.Visible : Visibility.Collapsed;
+        TablePanel.Visibility = bottom ? Visibility.Visible : Visibility.Collapsed;
+        WideButton.Content = _wide ? Tr.T("Показать план") : Tr.T("Развернуть таблицу");
+        LimitPanels();
+    }
+
+    // В узком окне панели уступают место плану; выбранная ширина возвращается вместе с местом.
+    private void LimitPanels()
+    {
+        if (Panels.ActualWidth <= 0) return;
+        double side = Math.Max(200, (Panels.ActualWidth - PlanWidth - 10) / 2);
+        ToolColumn.MaxWidth = PropertyColumn.MaxWidth = side;
+        TableRow.MaxHeight = _wide ? double.PositiveInfinity : Math.Max(100, Panels.ActualHeight - PlanHeight - 5);
+    }
+
+    private void OnPanelsSize(object sender, SizeChangedEventArgs e) => LimitPanels();
+
+    /// <summary>Запоминает размеры, заданные мышью.</summary>
+    private void KeepPanels()
+    {
+        if (_wide) return;
+        var p = _settings.Place;
+        _settings = _settings with
+        {
+            Panels = p with
+            {
+                LeftWidth = p.Left ? ToolColumn.Width.Value : p.LeftWidth, RightWidth = p.Right ? PropertyColumn.Width.Value : p.RightWidth, BottomHeight = p.Bottom ? TableRow.Height.Value : p.BottomHeight,
+            },
+        };
+    }
+
+    private void ChangePanels(Func<Layout, Layout> change)
+    {
+        App.CommitFocusedInput();
+        KeepPanels();
+        _wide = false;
+        _settings = _settings with { Panels = change(_settings.Place) };
+        ApplyPanels();
+        SaveSettings();
+    }
+
+    private void OnLeftPanel(object sender, RoutedEventArgs e) => ChangePanels(p => p with { Left = !p.Left });
+    private void OnRightPanel(object sender, RoutedEventArgs e) => ChangePanels(p => p with { Right = !p.Right });
+    private void OnBottomPanel(object sender, RoutedEventArgs e) => ChangePanels(p => p with { Bottom = !p.Bottom });
+    private void OnResetPanels(object sender, RoutedEventArgs e) { ChangePanels(_ => new()); _vm.Status = Tr.T("Расположение панелей возвращено."); }
+    private void OnWideTable(object sender, RoutedEventArgs e) { KeepPanels(); _wide = !_wide; ApplyPanels(); }
+
+    private void OnLeftTab(object sender, RoutedEventArgs e)
+    {
+        if (CatalogList is null || ToolList is null) return;
+        bool catalog = CatalogTab.IsChecked == true;
+        CatalogList.Visibility = catalog ? Visibility.Visible : Visibility.Collapsed;
+        ToolList.Visibility = catalog ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnViewMenu(object sender, RoutedEventArgs e)
+    {
+        var p = _settings.Place;
+        (LightItem.IsChecked, DarkItem.IsChecked) = (!Theme.IsDark, Theme.IsDark);
+        (LeftItem.IsChecked, RightItem.IsChecked, BottomItem.IsChecked) = (p.Left && !_wide, p.Right && !_wide, p.Bottom || _wide);
+    }
+
+    // ---------- Тема ----------
+
+    private void OnLightTheme(object sender, RoutedEventArgs e) => SetTheme(false);
+    private void OnDarkTheme(object sender, RoutedEventArgs e) => SetTheme(true);
+
+    private void SetTheme(bool dark)
+    {
+        if (dark == Theme.IsDark) return;
+        App.CommitFocusedInput();
+        Theme.Apply(dark);
+        _settings = _settings with { Dark = dark };
+        if (SaveSettings()) _vm.Status = dark ? Tr.T("Тёмная тема. Печать и чертежи остаются светлыми.") : Tr.T("Светлая тема.");
+    }
+
+    // ---------- Буфер и выделение ----------
+
+    private void OnCopy(object sender, RoutedEventArgs e) => _vm.Copy();
+    private void OnCut(object sender, RoutedEventArgs e) { if (!_vm.IsCamera) _vm.Cut(); }
+    private void OnDuplicate(object sender, RoutedEventArgs e) => _vm.Duplicate();
+    private void OnSelectAll(object sender, RoutedEventArgs e) => _vm.SelectAll();
+    private void OnPaste(object sender, RoutedEventArgs e)
+    {
+        PlanArea.Reset();
+        // Группа из другого проекта может оказаться за краем листа: тогда она встаёт в середину видимого места.
+        _vm.Paste(_vm.Clip is { } c && c.ProjectId != _vm.State.Id && !PlanArea.Shows(c.Center) ? PlanArea.Middle : null);
+    }
+
+    // ---------- Горячие клавиши ----------
+
+    private readonly List<(Key Key, ModifierKeys Modifiers, bool InField, Action Run)> _keys = [];
+
+    private void BindKeys()
+    {
+        var none = new RoutedEventArgs();
+        var actions = new Dictionary<string, Action>
+        {
+            ["new"] = () => OnNew(this, none), ["open"] = () => OnOpen(this, none), ["save"] = () => Save(false), ["saveAs"] = () => Save(true), ["print"] = () => OnPrint(this, none),
+            ["nextProject"] = () => Step(1), ["prevProject"] = () => Step(-1), ["closeProject"] = () => CloseTab(_tab),
+            ["undo"] = () => OnUndo(this, none), ["redo"] = () => OnRedo(this, none), ["copy"] = () => OnCopy(this, none), ["cut"] = () => OnCut(this, none), ["paste"] = () => OnPaste(this, none),
+            ["duplicate"] = () => OnDuplicate(this, none), ["selectAll"] = () => OnSelectAll(this, none),
+            // В расчётном виде объекты не выделяются, поэтому и не удаляются.
+            ["delete"] = () => { if (!_vm.IsCamera) _vm.DeleteSelected(); },
+            ["cancel"] = () => { if (PlanArea.Reset()) return; if (_vm.Tool != Tool.Select) _vm.Tool = Tool.Select; else _vm.Selection = default; },
+            ["finish"] = PlanArea.Finish, ["backPoint"] = PlanArea.RemoveLastPoint,
+            ["fit"] = FitView, ["model"] = () => OnToggleModel(this, none), ["camera"] = () => OnCameraView(this, none), ["wide"] = () => OnWideTable(this, none),
+            ["leftPanel"] = () => OnLeftPanel(this, none), ["rightPanel"] = () => OnRightPanel(this, none), ["bottomPanel"] = () => OnBottomPanel(this, none),
+            ["import"] = () => OnImport(this, none), ["catalog"] = () => OnCatalog(this, none), ["assistant"] = () => OnAssistant(this, none), ["check"] = () => OnCheckProject(this, none), ["help"] = () => OnHotKeys(this, none),
+        };
+        foreach (var k in HotKeys.All)
+        {
+            var parts = k.Keys.Split('+');
+            var modifiers = (parts.Contains("Ctrl") ? ModifierKeys.Control : 0) | (parts.Contains("Shift") ? ModifierKeys.Shift : 0);
+            var key = parts[^1] switch { "Esc" => Key.Escape, "Del" => Key.Delete, "Backspace" => Key.Back, [>= '0' and <= '9'] d => Enum.Parse<Key>($"D{d}"), var x => Enum.Parse<Key>(x) };
+            var run = k.Id.StartsWith("tool.") ? Enum.Parse<Tool>(k.Id[5..]) is var tool ? () => _vm.Tool = tool : null! : actions[k.Id];
+            _keys.Add((key, modifiers, k.InField, run));
+        }
+        void Label(ItemsControl menu)
+        {
+            foreach (var i in menu.Items.OfType<MenuItem>()) { if (i.Tag is string id) i.InputGestureText = HotKeys.Of(id); Label(i); }
+        }
+        Label(MainMenu);
+    }
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        base.OnPreviewKeyDown(e);
+        // Раскрытый список и меню сами обрабатывают стрелки, Enter и буквы.
+        if (Keyboard.FocusedElement is ComboBoxItem or ComboBox { IsDropDownOpen: true } or MenuItem) return;
+        var focus = Keyboard.FocusedElement;
+        if (focus is TextBox box && e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            box.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+            PlanArea.Focus();
+            return;
+        }
+        bool typing = focus is TextBoxBase or PasswordBox;
+        var found = _keys.FirstOrDefault(k => k.Key == e.Key && k.Modifiers == Keyboard.Modifiers);
+        if (found.Run is null || typing && !found.InField) return;
+        // Кнопка нажимается клавишей Enter; таблица сама копирует и выделяет строки.
+        if (e.Key == Key.Enter && _vm.Tool == Tool.Select) return;
+        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.C or Key.A && focus is DependencyObject at && InTable(at)) return;
+        e.Handled = true;
+        found.Run();
+    }
+
+    private static bool InTable(DependencyObject at)
+    {
+        for (var x = at; x is System.Windows.Media.Visual; x = System.Windows.Media.VisualTreeHelper.GetParent(x)) if (x is DataGrid) return true;
+        return false;
+    }
+
+    private void OnHotKeys(object sender, RoutedEventArgs e)
+    {
+        var columns = new StackPanel { Orientation = Orientation.Horizontal };
+        var places = new[] { 370, 290, 330 }.Select(w => new StackPanel { Width = w, Margin = new(0, 0, 24, 0) }).ToList();
+        foreach (var p in places) columns.Children.Add(p);
+        void Section(StackPanel to, string title, IEnumerable<(string Keys, string Text)> rows, double width)
+        {
+            to.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new(0, to.Children.Count == 0 ? 0 : 12, 0, 4) });
+            foreach (var (keys, text) in rows)
+            {
+                var row = new DockPanel { Margin = new(0, 1, 0, 1) };
+                row.Children.Add(new TextBlock { Text = Tr.Text(keys), Width = width, TextWrapping = TextWrapping.Wrap, Foreground = Theme.Get("Link"), Margin = new(0, 0, 8, 0) });
+                row.Children.Add(new TextBlock { Text = Tr.Text(text), TextWrapping = TextWrapping.Wrap });
+                to.Children.Add(row);
+            }
+        }
+        // «Вид» — это и столбец таблиц (тип), и раздел меню: для раздела берётся перевод из меню.
+        static string Name(string section) => section is "Вид" ? Tr.T("_Вид").TrimStart('_') : Tr.Text(section);
+        foreach (var g in HotKeys.All.GroupBy(k => k.Section)) Section(places[g.Key is "Окна" or "Инструменты" ? 1 : 0], Name(g.Key), g.GroupBy(k => k.Id).Select(k => (string.Join(", ", k.Select(x => x.Keys)), k.First().Text)), 110);
+        Section(places[2], Tr.T("Мышь на плане"), HotKeys.Mouse, 150);
+        var body = new StackPanel { Children = { columns, new TextBlock { Text = Tr.F($"Пока курсор стоит в поле ввода, клавиши относятся к тексту. Работают только сочетания раздела «Проекты» и {string.Join(", ", HotKeys.All.Where(k => k.InField && k.Section != "Проекты").Select(k => k.Keys))}."), TextWrapping = TextWrapping.Wrap, MaxWidth = 960, Foreground = Theme.Get("Muted"), Margin = new(0, 12, 0, 12) } } };
+        var panel = new StackPanel { Margin = new(18), Children = { new ScrollViewer { Content = body, MaxHeight = 660, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } } };
+        InputDialog.Shell(this, Tr.T("Горячие клавиши"), panel, Tr.T("Закрыть")).ShowDialog();
+    }
+}

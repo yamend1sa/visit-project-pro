@@ -1,0 +1,12 @@
+# Вхождения, которые проверка состава выпуска не считает утечкой. По одному на строку.
+# Адреса авторов в текстах чужих лицензий (docs/THIRD_PARTY_NOTICES.txt).
+dotnet@microsoft.com
+bob_jenkins@burtleburtle.net
+vigna@acm.org
+sindresorhus@gmail.com
+# Обезличенная папка сборочного сервера в протоколах прежних этапов.
+/home/user/
+# Вымышленные значения из теста самой проверки (Stage8ReleaseTests.cs).
+ivan.petrov@example.kz
+author@vendor.com
+C:\Users\petrov

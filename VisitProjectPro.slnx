@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Visit.Application/Visit.Application.csproj" />
+    <Project Path="src/Visit.Core/Visit.Core.csproj" />
+    <Project Path="src/Visit.Desktop/Visit.Desktop.csproj" />
+    <Project Path="src/Visit.Infrastructure/Visit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Visit.Tests/Visit.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Visit.Tool/Visit.Tool.csproj" />
+  </Folder>
+</Solution>

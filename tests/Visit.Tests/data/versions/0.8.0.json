@@ -1,0 +1,447 @@
+{
+  "Version": "0.8.0",
+  "Format": 6,
+  "Id": "44c1c0ba-46f1-4bf2-ab10-d25c61195c21",
+  "Name": "Версия 0.8.0",
+  "Net": 186.6,
+  "Total": 237.185,
+  "Trays": 0,
+  "Devices": [
+    {
+      "Id": "2797c773-7fcc-48fc-a335-3d1633a1ef16",
+      "Text": "Camera|3|Камера 3|e8dc9747-2286-4d40-b0e2-c53ca223ac09|17|25.2|3|135|"
+    },
+    {
+      "Id": "2abd45d5-63a2-425a-87d4-e0a3e6cdef7c",
+      "Text": "Camera|6|Камера 6|e8dc9747-2286-4d40-b0e2-c53ca223ac09|5.2|22|3|0|"
+    },
+    {
+      "Id": "3e4aaf82-8c52-4ab3-91f0-5b9f78771d64",
+      "Text": "Switch|1|Коммутатор 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|a17e1cbf-2136-4ca3-92f5-a64f31596bc2"
+    },
+    {
+      "Id": "4976cf70-0830-4c42-b1a6-8ff0529b86da",
+      "Text": "Organizer|1|Органайзер 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|a17e1cbf-2136-4ca3-92f5-a64f31596bc2"
+    },
+    {
+      "Id": "49d70522-1b42-49dc-a5d1-dac21bc67a93",
+      "Text": "AccessPoint|1|Точка доступа 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|18.2|21|3|90|"
+    },
+    {
+      "Id": "5c612be4-f2bb-4ffb-9a61-2e4b912b126f",
+      "Text": "PatchPanel|1|Патч-панель 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|a17e1cbf-2136-4ca3-92f5-a64f31596bc2"
+    },
+    {
+      "Id": "79ebf977-a74c-4626-a560-13aab963cf8a",
+      "Text": "Camera|4|Камера 4|e8dc9747-2286-4d40-b0e2-c53ca223ac09|5.4|38.8|3|315|"
+    },
+    {
+      "Id": "7b6e1527-29ff-4f6e-8ad8-67434d03c1ce",
+      "Text": "Ups|1|ИБП 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|a17e1cbf-2136-4ca3-92f5-a64f31596bc2"
+    },
+    {
+      "Id": "7eb8a627-f5d3-444b-9755-91d80378f75e",
+      "Text": "Camera|1|Камера у входа|e8dc9747-2286-4d40-b0e2-c53ca223ac09|17|3.2|3|35|"
+    },
+    {
+      "Id": "a17e1cbf-2136-4ca3-92f5-a64f31596bc2",
+      "Text": "Cabinet|1|Шкаф 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|"
+    },
+    {
+      "Id": "b02b0fd5-4561-47fb-8562-6c38d3cff73a",
+      "Text": "Recorder|1|Регистратор 1|e8dc9747-2286-4d40-b0e2-c53ca223ac09|23.2|4|1.5|90|a17e1cbf-2136-4ca3-92f5-a64f31596bc2"
+    },
+    {
+      "Id": "b7661c43-2510-4a27-829f-e3048965dbe7",
+      "Text": "Camera|5|Камера 5|e8dc9747-2286-4d40-b0e2-c53ca223ac09|3.7|22|3|0|"
+    },
+    {
+      "Id": "bd87b63e-1e67-469c-a414-18fb17322f08",
+      "Text": "Camera|2|Камера 2|e8dc9747-2286-4d40-b0e2-c53ca223ac09|5.4|18.8|3|315|"
+    }
+  ],
+  "Lines": [
+    {
+      "Id": "52cf4aed-cc25-4df1-8c96-eeece7ba6c22",
+      "Text": "Л3|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|||||28.9|36.79|639846992e9f4ee28eeab4b385db4984True,11894da4019647f080d0e344d10ed122True,85c62e10243f47d29a1f68cb5c4464b5True,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    },
+    {
+      "Id": "9ce073ba-7b13-466c-999a-8584cbdfe4ca",
+      "Text": "Л5|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|||||37.5|46.25|1a90bb07d48a427db834e12af86d35a1True,c08242df775c40bc9b54b9cef48a74bbTrue,4f0dae8de5d84c6d9f3e4140a69a2369True,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    },
+    {
+      "Id": "a493e5f7-98ea-49f3-a73c-abcfbe0ff994",
+      "Text": "Л4|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|||||54.1|64.51|e904b23b3ad843cb87c20b662aa0560eTrue,f886d35181db4dc5bee745f54dc9e0f1True,14aa9cce35b34f5787826ccbfcec90e3True,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    },
+    {
+      "Id": "c17eae0c-5e13-4ee5-b8a2-75519a897e40",
+      "Text": "Л1|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|Combined|15|2.5||8.5|16.275|3fa04c59d56548caad81b8332db33bd0True,592cf15162b34047969deb827d2fbe64True,4034705aab7d4ee884e07c7e901549d1True,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    },
+    {
+      "Id": "c1d8c2ea-9867-4c06-b17b-2a8d54bb9f9c",
+      "Text": "Л2|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|||||34.1|42.51|5e0b34a62a20462299dddfac1c081825True,872b07e8cfa84c6bb0dc4ae321246993True,8eda589c942f45758cd2c710b8e48040True,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    },
+    {
+      "Id": "eb883658-c907-442a-9f9b-02faae852e22",
+      "Text": "Л6|a29d33eb-0ce9-4ad0-897a-82a0ec65589c|||||23.5|30.85|aa859ea785e14f4f8886035573dc901fTrue,c3f1019fe2734029a0b7999b596f461aTrue,e6330a9a83334d398dd70dce7f412cacTrue,ee099bb6bc5e4061a52d26f7f58a699eTrue"
+    }
+  ],
+  "Segments": [
+    {
+      "Id": "11894da4-0196-47f0-80d0-e344d10ed122",
+      "Text": "Cable|54c8845f-29ac-4cb9-8c12-c1461846f5e1|8556cc51-f1fb-4b0e-a98a-06c0dab373b3|True"
+    },
+    {
+      "Id": "14aa9cce-35b3-4f57-8782-6ccbfcec90e3",
+      "Text": "Cable|cb54fc92-6633-47ef-a238-de916572a51c|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "1a90bb07-d48a-427d-b834-e12af86d35a1",
+      "Text": "Cable|5a0e6cc8-7d88-4301-a2fd-1813afbef49a|6dc52bfa-e8f7-4578-9aeb-65148cb7086a|False"
+    },
+    {
+      "Id": "3fa04c59-d565-48ca-ad81-b8332db33bd0",
+      "Text": "Cable|1ce86cb6-2f2f-40e1-b71f-5397d212e49b|68f8d70e-ebeb-49a6-8b82-ff5551bc1680|False"
+    },
+    {
+      "Id": "4034705a-ab7d-4ee8-84e0-7c7e901549d1",
+      "Text": "Cable|61ee476b-39d2-4e2b-b2bc-4ac6e6cae74d|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "4f0dae8d-e5d8-4c6d-9f3e-4140a69a2369",
+      "Text": "Cable|fc4999c1-01dd-4e7d-a757-d487c907c308|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "592cf151-62b3-4047-969d-eb827d2fbe64",
+      "Text": "Cable|68f8d70e-ebeb-49a6-8b82-ff5551bc1680|61ee476b-39d2-4e2b-b2bc-4ac6e6cae74d|False"
+    },
+    {
+      "Id": "5e0b34a6-2a20-4622-99dd-dfac1c081825",
+      "Text": "Cable|e5b6bd57-dcf5-491a-b42a-41c776871316|130afe1b-5a45-4a5e-9f82-63a9265cfdf8|False"
+    },
+    {
+      "Id": "63984699-2e9f-4ee2-8eea-b4b385db4984",
+      "Text": "Cable|107b50dd-f54f-4ae0-b5d7-d08cd72665a9|54c8845f-29ac-4cb9-8c12-c1461846f5e1|False"
+    },
+    {
+      "Id": "85c62e10-243f-47d2-9a1f-68cb5c4464b5",
+      "Text": "Cable|8556cc51-f1fb-4b0e-a98a-06c0dab373b3|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "872b07e8-cfa8-4c6b-b0dc-4ae321246993",
+      "Text": "Cable|130afe1b-5a45-4a5e-9f82-63a9265cfdf8|832c88ea-3b14-4399-afaa-3d549ef90011|False"
+    },
+    {
+      "Id": "8eda589c-942f-4575-8cd2-c710b8e48040",
+      "Text": "Cable|832c88ea-3b14-4399-afaa-3d549ef90011|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "aa859ea7-85e1-4f4f-8886-035573dc901f",
+      "Text": "Cable|70ae8055-6ee9-480d-b9b9-547bbd60d319|70c9c120-dba1-46cb-b071-3c9b4d1b0106|False"
+    },
+    {
+      "Id": "c08242df-775c-40bc-9b54-b9cef48a74bb",
+      "Text": "Cable|6dc52bfa-e8f7-4578-9aeb-65148cb7086a|fc4999c1-01dd-4e7d-a757-d487c907c308|False"
+    },
+    {
+      "Id": "c3f1019f-e273-4029-a0b7-999b596f461a",
+      "Text": "Cable|70c9c120-dba1-46cb-b071-3c9b4d1b0106|edbba932-b86d-4218-9b1c-3e5f039043ae|False"
+    },
+    {
+      "Id": "e6330a9a-8333-4d39-8dd7-0dce7f412cac",
+      "Text": "Cable|edbba932-b86d-4218-9b1c-3e5f039043ae|d74a628d-2903-4b2f-a7c7-381974ec6640|False"
+    },
+    {
+      "Id": "e904b23b-3ad8-43cb-87c2-0b662aa0560e",
+      "Text": "Cable|6baf358f-2ee7-4a6b-8a15-6adb2e6de145|6376c591-0f07-4b43-970b-57c8f71c29df|False"
+    },
+    {
+      "Id": "ee099bb6-bc5e-4061-a52d-26f7f58a699e",
+      "Text": "Cable|d74a628d-2903-4b2f-a7c7-381974ec6640|546c39f3-6f2d-41b4-b0bb-543e90596935|False"
+    },
+    {
+      "Id": "f886d351-81db-4dc5-bee7-45f54dc9e0f1",
+      "Text": "Cable|6376c591-0f07-4b43-970b-57c8f71c29df|cb54fc92-6633-47ef-a238-de916572a51c|False"
+    }
+  ],
+  "Plans": [
+    {
+      "Id": "15950d9b-181e-488c-9d3d-6c1a3cffbd35",
+      "Text": "e8dc9747-2286-4d40-b0e2-c53ca223ac09|Pdf|0|0.03527778|90|29.7|0|40|33b861f51832be510b38319b1efcd52d9606b5d8422034ca881856d9222951a7"
+    }
+  ],
+  "Materials": [
+    {
+      "Id": "cable|Видеонаблюдение|a29d33eb-0ce9-4ad0-897a-82a0ec65589c",
+      "Text": "Кабель UTP Cat.5e|206.335|5|211.335"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|83a69a1e-36ec-4f30-babc-8f70beb4e15e",
+      "Text": "Разъём RJ-45|10|0|10"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|067cd29b-d49c-49ad-831f-83ad771ad3fa",
+      "Text": "Стяжка кабельная|164|0|164"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|db9c9afc-3e8d-4047-a7c9-b1095335b5d7",
+      "Text": "Коробка монтажная камеры|6|0|6"
+    },
+    {
+      "Id": "cable|Wi-Fi|a29d33eb-0ce9-4ad0-897a-82a0ec65589c",
+      "Text": "Кабель UTP Cat.5e|30.85|0|30.85"
+    },
+    {
+      "Id": "norm|Wi-Fi|83a69a1e-36ec-4f30-babc-8f70beb4e15e",
+      "Text": "Разъём RJ-45|2|0|2"
+    },
+    {
+      "Id": "norm|Wi-Fi|067cd29b-d49c-49ad-831f-83ad771ad3fa",
+      "Text": "Стяжка кабельная|24|0|24"
+    },
+    {
+      "Id": "norm|Wi-Fi|186776e9-d75c-4fcb-9383-5c4a8b887eab",
+      "Text": "Кронштейн точки доступа|1|0|1"
+    },
+    {
+      "Id": "cord|0,5",
+      "Text": "Патч-корд 0,5 м|7|0|7"
+    }
+  ],
+  "Cuts": [
+    {
+      "Id": "a29d33eb-0ce9-4ad0-897a-82a0ec65589c",
+      "Text": "200|237.19|22.81|0"
+    }
+  ],
+  "PlanObjects": [
+    {
+      "Id": "03dc8f90-3667-4ffe-8c7e-399584d1197a",
+      "Text": "Zone|Холл|192|1.5"
+    },
+    {
+      "Id": "145bee10-64c1-467b-8dff-a1b27efe29ca",
+      "Text": "Room|Серверная|48|3"
+    },
+    {
+      "Id": "478db343-09b8-4f27-9554-10eecec4af0e",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "7c887d47-d662-47f5-a2df-682079dd6bf0",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "7e08b23d-12b3-4590-b573-198027b66c46",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "81c58f6e-d117-4846-a290-975b2981fc26",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "a5849a5d-2823-4cfb-a0d2-98323fb1fbfe",
+      "Text": "Obstacle|Стеллаж|6|2"
+    },
+    {
+      "Id": "af7cd2e9-7d25-43a8-aeac-13e08904937f",
+      "Text": "WifiPoint|Точка в холле|0|1.2"
+    },
+    {
+      "Id": "f69db6c3-f795-4582-aefa-58d99aa82568",
+      "Text": "Zone|Склад|168|1.5"
+    },
+    {
+      "Id": "f79e359f-2160-466f-9ed2-a039005e60e9",
+      "Text": "Wall|Стена|0|3"
+    }
+  ],
+  "Equipment": [
+    {
+      "Id": "2797c773-7fcc-48fc-a335-3d1633a1ef16",
+      "Text": "Тест Камера 4 Мп, 2,8–12 мм|Purchase|New|Install||192.168.1.6|"
+    },
+    {
+      "Id": "2abd45d5-63a2-425a-87d4-e0a3e6cdef7c",
+      "Text": "Тест Камера 4 Мп, 4 мм|Purchase|New|Install||192.168.1.8|"
+    },
+    {
+      "Id": "3e4aaf82-8c52-4ab3-91f0-5b9f78771d64",
+      "Text": "Тест Коммутатор 16 портов, PoE 230 Вт|Purchase|New|Install||192.168.1.2|10"
+    },
+    {
+      "Id": "4976cf70-0830-4c42-b1a6-8ff0529b86da",
+      "Text": "Тест Органайзер 1U|Purchase|New|Install|||11"
+    },
+    {
+      "Id": "49d70522-1b42-49dc-a5d1-dac21bc67a93",
+      "Text": "Тест Точка доступа 5 ГГц|Purchase|New|Install||192.168.1.9|"
+    },
+    {
+      "Id": "5c612be4-f2bb-4ffb-9a61-2e4b912b126f",
+      "Text": "Тест Патч-панель 24 порта|Purchase|New|Install|||12"
+    },
+    {
+      "Id": "79ebf977-a74c-4626-a560-13aab963cf8a",
+      "Text": "Тест Камера 4 Мп, 2,8–12 мм|Purchase|New|Install||192.168.1.7|"
+    },
+    {
+      "Id": "7b6e1527-29ff-4f6e-8ad8-67434d03c1ce",
+      "Text": "Тест ИБП 1 кВА, 200 Вт·ч|Purchase|New|Install|||1"
+    },
+    {
+      "Id": "7eb8a627-f5d3-444b-9755-91d80378f75e",
+      "Text": "Тест Камера 4 Мп, 4 мм|Existing|Working|None||192.168.1.4|"
+    },
+    {
+      "Id": "a17e1cbf-2136-4ca3-92f5-a64f31596bc2",
+      "Text": "Тест Шкаф настенный 12U|Purchase|New|Install|||"
+    },
+    {
+      "Id": "b02b0fd5-4561-47fb-8562-6c38d3cff73a",
+      "Text": "Тест Регистратор 16 каналов|Purchase|New|Install||192.168.1.3|9"
+    },
+    {
+      "Id": "b7661c43-2510-4a27-829f-e3048965dbe7",
+      "Text": "Тест Камера 2 Мп, 2,8 мм|Existing|Faulty|Replace|||"
+    },
+    {
+      "Id": "bd87b63e-1e67-469c-a414-18fb17322f08",
+      "Text": "Тест Камера 4 Мп, 4 мм|Existing|Working|Move||192.168.1.5|"
+    }
+  ],
+  "Ports": [
+    {
+      "Id": "52cf4aed-cc25-4df1-8c96-eeece7ba6c22",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|3"
+    },
+    {
+      "Id": "9ce073ba-7b13-466c-999a-8584cbdfe4ca",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|5"
+    },
+    {
+      "Id": "a493e5f7-98ea-49f3-a73c-abcfbe0ff994",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|4"
+    },
+    {
+      "Id": "c17eae0c-5e13-4ee5-b8a2-75519a897e40",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|1"
+    },
+    {
+      "Id": "c1d8c2ea-9867-4c06-b17b-2a8d54bb9f9c",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|2"
+    },
+    {
+      "Id": "eb883658-c907-442a-9f9b-02faae852e22",
+      "Text": "||5c612be4-f2bb-4ffb-9a61-2e4b912b126f|6"
+    }
+  ],
+  "Archives": [
+    {
+      "Id": "b02b0fd5-4561-47fb-8562-6c38d3cff73a",
+      "Text": "9720000000000"
+    }
+  ],
+  "Rules": [
+    {
+      "Id": "02838197-6ad7-41db-8c80-1526c74319f4",
+      "Text": "PoeCableLoss|16|IEEE 802.3: 15,4 Вт на порту дают 12,95 Вт на входе при 100 м"
+    },
+    {
+      "Id": "11822df3-b92f-48ff-9ad3-b33d476dce61",
+      "Text": "WifiThreshold||порог не задан, решение Р06 от 22.12.2026"
+    },
+    {
+      "Id": "38016317-968c-49f1-8603-780eb4b3f071",
+      "Text": "WifiExponent|3|типовая модель для помещений, уточните"
+    },
+    {
+      "Id": "38d26eea-d35e-4d4f-b37e-34cfc7734090",
+      "Text": "DoriDetection|25|IEC 62676-4, решение Р06"
+    },
+    {
+      "Id": "64e18f4b-1e79-4e00-b49d-a71d083637f3",
+      "Text": "TrunkLimit|100|скорость канала"
+    },
+    {
+      "Id": "64ef558d-b1dc-44d7-9803-08a03c3baf7c",
+      "Text": "PoeReservePercent|12|решение инженера"
+    },
+    {
+      "Id": "6e6ce5e9-2cbd-4e5b-af37-cdf9ce45f118",
+      "Text": "PoeReserveW|0|решение Р07 от 22.12.2026"
+    },
+    {
+      "Id": "876e137a-8aff-44ba-978b-5c03ce5030d6",
+      "Text": "DoriIdentification|250|IEC 62676-4, решение Р06"
+    },
+    {
+      "Id": "987ad63a-383b-4b75-a531-495004fe3f48",
+      "Text": "DoriObservation|62.5|IEC 62676-4, решение Р06"
+    },
+    {
+      "Id": "ade4f70e-c117-43d7-a578-084a254c6400",
+      "Text": "WifiWallLoss|5|типовая модель для помещений, уточните"
+    },
+    {
+      "Id": "b2655fdd-2c51-4f51-94b6-88b874228f4c",
+      "Text": "UpsReserve|0|решение Р07 от 22.12.2026"
+    },
+    {
+      "Id": "bd5b376a-705b-4824-b7e1-6e54d4de3134",
+      "Text": "DoriRecognition|125|IEC 62676-4, решение Р06"
+    },
+    {
+      "Id": "d0537c1c-1970-40cd-9bc2-c6cb9e6eaee9",
+      "Text": "PatchSlack|0.3|типовое значение, уточните"
+    },
+    {
+      "Id": "e287f7de-6968-4207-bd4b-8490f6a57811",
+      "Text": "ArchiveReserve|0|решение Р07 от 22.12.2026"
+    },
+    {
+      "Id": "ed16a7b2-52c9-4a36-9e0c-77fc14e64fd1",
+      "Text": "RackReserve|0|решение Р07 от 22.12.2026"
+    },
+    {
+      "Id": "f6c13fde-f027-47bb-8c5b-3cd631760416",
+      "Text": "ArchiveOverhead|0|решение Р07 от 22.12.2026"
+    }
+  ],
+  "Estimates": [
+    {
+      "Id": "3d316d24-24d3-4d0e-923f-e18e747f0549",
+      "Text": "Премиум|1163401.22|897153.48|266247.74|35|757960"
+    },
+    {
+      "Id": "58ce9b18-8de5-4639-aaba-598853eec733",
+      "Text": "Эконом|1038601.22|841533.48|197067.74|34|703960"
+    },
+    {
+      "Id": "71fbe58f-1253-47a5-ba70-35d1aee9a275",
+      "Text": "Стандарт|1810297.22|1490433.48|319863.74|35|1333960"
+    }
+  ],
+  "Revisions": [
+    {
+      "Id": "4a62fbbd-d5d0-4e12-90af-5ac0dede0143",
+      "Text": "1|False|1811255.92|1490719.82|35|70964c3aa449625e02e02b9fab7fe41ade81207d3f8696322ca4d8133dc1f049|2026-12-22T09:30:00.0000000+05:00"
+    }
+  ],
+  "Decisions": [
+    {
+      "Id": "93c92d6b-a99c-474b-89c5-1d7a3b6692dd",
+      "Text": "Warning|Склад|Слепая часть зоны 6,2 м²|покрытие 96,3 %|100 %|принято инженером"
+    }
+  ],
+  "Facts": [
+    {
+      "Id": "0cb8f2c3-8bdb-40a5-b6be-a71603f52cfe",
+      "Text": "c17eae0c-5e13-4ee5-b8a2-75519a897e40|16||2026-12-22"
+    },
+    {
+      "Id": "418a1701-674d-43d1-9803-ff8f512611cf",
+      "Text": "7eb8a627-f5d3-444b-9755-91d80378f75e||SN-0001|2026-12-22"
+    }
+  ]
+}

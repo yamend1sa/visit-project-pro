@@ -1,0 +1,311 @@
+{
+  "Version": "0.4.0",
+  "Format": 3,
+  "Id": "da7b192f-8456-42b6-b319-d92012328918",
+  "Name": "Версия 0.4.0",
+  "Net": 281.69171,
+  "Total": 353.285881,
+  "Trays": 22,
+  "Devices": [
+    {
+      "Id": "0940257c-be62-4ce6-b701-cb1030877939",
+      "Text": "Switch|1|Коммутатор 1|9bd66ebd-70e8-48b8-a5f0-501610914135|6|7.5|1.5|0|"
+    },
+    {
+      "Id": "17b6cc8b-28c1-4ee3-bed3-c7f58c972fe5",
+      "Text": "Camera|1|Камера у входа|409ab965-51b2-4937-8f0e-94b158f887dd|13|22.5|3|35|"
+    },
+    {
+      "Id": "18eeb6c6-bc4e-4579-85e5-3b3d256ede0a",
+      "Text": "Camera|3|Камера 3|9d5a8d28-98b4-4606-8f65-61c3ac352a45|19.2|35|3|90|"
+    },
+    {
+      "Id": "5660cad1-27b6-4f42-b89c-eb2619cefdc9",
+      "Text": "Reader|1|Считыватель 1|409ab965-51b2-4937-8f0e-94b158f887dd|20.5|13.5|1.2|0|"
+    },
+    {
+      "Id": "7794fdb5-7875-4eea-86d6-cb5d46a54c48",
+      "Text": "FireDetector|1|Извещатель пожарный 1|409ab965-51b2-4937-8f0e-94b158f887dd|31|23.5|3|0|"
+    },
+    {
+      "Id": "956d722b-ce1d-48e3-8dc4-6df54275cb28",
+      "Text": "Cabinet|1|Шкаф 1|409ab965-51b2-4937-8f0e-94b158f887dd|5|7.5|1.5|0|"
+    },
+    {
+      "Id": "c87a7f98-2100-4396-b2e9-b3750973e38e",
+      "Text": "AccessPoint|1|Точка доступа 1|409ab965-51b2-4937-8f0e-94b158f887dd|17|7.5|3|0|"
+    },
+    {
+      "Id": "ebb5835c-d0b2-4ac5-86bb-3d553d01fe1d",
+      "Text": "Camera|2|Камера 2|409ab965-51b2-4937-8f0e-94b158f887dd|25|22.5|3|0|"
+    },
+    {
+      "Id": "ffa4a5dd-cb81-40dd-b22a-f3c2c33620be",
+      "Text": "Speaker|1|Оповещатель 1|9d5a8d28-98b4-4606-8f65-61c3ac352a45|19.2|13|3|90|"
+    }
+  ],
+  "Lines": [
+    {
+      "Id": "001172dc-a023-466d-bc22-ee0e7662614c",
+      "Text": "СКУД-1.1-001|ddcf7654-c458-439a-87d6-342a5a0a393b|||||26.8|34.48|748ba8299fac45bcbc7547f489e21c4cTrue,d30ea172c679452c82d4c9942c5ce424True,ef83d6adffff4f749b1f48d92860e58fFalse,35a977de76ad40729053381634b0b01cTrue,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "23e134d8-b05a-4cca-b33e-95c24c64c3b4",
+      "Text": "ВН-1.1-002|ddcf7654-c458-439a-87d6-342a5a0a393b|||||33.8906|42.2797|3ba837089ad64ac88ff9dcb11812260cTrue,ed0bad61fd734304b5da34581979eedbFalse,ef83d6adffff4f749b1f48d92860e58fFalse,35a977de76ad40729053381634b0b01cTrue,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "3815cb60-10d4-49c2-8789-4eefc5d873d3",
+      "Text": "ВОЛС-2.1-001|61ba96f1-79e6-4675-9bdb-39020a9cd7eb|||||57|68.7|c1427c62f8a64a05885458713b2056dcFalse,616c577dc8e44151be73637de6e14adeTrue,2da05ad3d437471382caff52a666108fTrue,e7b438591ebf4464a04724b82235fc90True,07cc926e5ba143bb9da1c3598a9fd494True"
+    },
+    {
+      "Id": "4f133ca2-5cf8-4bcf-8c67-1d4d2d14e5e2",
+      "Text": "ПС-1.1-001|c432ee9b-aa6e-4ddb-b1ab-ae1974c8c3f5|||||40.4966|49.5462|e30c45b6391343338e2f87b809c5689fTrue,a27ee715f32e448782c0726cc3a086edTrue,097bff350cc640468d3f4778d13f3c95False,ed0bad61fd734304b5da34581979eedbFalse,ef83d6adffff4f749b1f48d92860e58fFalse,35a977de76ad40729053381634b0b01cTrue,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "c4ba0d23-b169-4188-aa64-de72388ff1f9",
+      "Text": "WF-1.1-001|ddcf7654-c458-439a-87d6-342a5a0a393b|||||13.5|19.85|d95dcf0a8f79486989ca582a9e65e691True,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "e1c44050-0cc3-4ef5-8c06-014c31ae99f7",
+      "Text": "СО-1.2-001|c432ee9b-aa6e-4ddb-b1ab-ae1974c8c3f5|||||48.5602|58.4162|120e94628228490d9ceb8bc051ed1847True,d149990c57d647829c8d5096a403c3f4False,097bff350cc640468d3f4778d13f3c95False,ed0bad61fd734304b5da34581979eedbFalse,ef83d6adffff4f749b1f48d92860e58fFalse,35a977de76ad40729053381634b0b01cTrue,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "ef84e1be-1e00-481b-9ddc-41f24cb6bb4b",
+      "Text": "ВН-1.2-003|ddcf7654-c458-439a-87d6-342a5a0a393b|||||42.9443|52.2387|5c01880b2f7c436ca15457e6c4b858fdTrue,d149990c57d647829c8d5096a403c3f4False,097bff350cc640468d3f4778d13f3c95False,ed0bad61fd734304b5da34581979eedbFalse,ef83d6adffff4f749b1f48d92860e58fFalse,35a977de76ad40729053381634b0b01cTrue,c1427c62f8a64a05885458713b2056dcTrue"
+    },
+    {
+      "Id": "f33fef4b-4ad8-49e5-b6fe-7a856c78b48e",
+      "Text": "ВН-1.1-001|ddcf7654-c458-439a-87d6-342a5a0a393b|Combined|15|2.5||18.5|27.775|8d45326f88514b0c815fdeb1912b0052True,c1427c62f8a64a05885458713b2056dcTrue"
+    }
+  ],
+  "Segments": [
+    {
+      "Id": "07cc926e-5ba1-43bb-9da1-c3598a9fd494",
+      "Text": "Cable|b10d4f11-fbc7-4725-872d-077220dc5b31|828344f0-8e68-419e-89b6-5db1c01ba991|False"
+    },
+    {
+      "Id": "097bff35-0cc6-4046-8d3f-4778d13f3c95",
+      "Text": "Tray|c4721da1-54c5-4477-98e0-6cb9359ee4f9|3edab929-128a-4799-b73a-210b6b8232b4|True"
+    },
+    {
+      "Id": "120e9462-8228-490d-9ceb-8bc051ed1847",
+      "Text": "Cable|b6db0f83-6fff-4a05-a346-ee7995fc7da1|fccf2a22-66f8-4c16-bc6c-8a878378eb56|False"
+    },
+    {
+      "Id": "2da05ad3-d437-4713-82ca-ff52a666108f",
+      "Text": "Shaft|e780c69a-866d-400c-a0b2-b644dd75dc18|050394c0-c9c7-4f25-8edd-eb589ca8b726|False"
+    },
+    {
+      "Id": "35a977de-76ad-4072-9053-381634b0b01c",
+      "Text": "Cable|610aa470-39f0-477d-ab3e-8c26b7147d42|4134a08d-ba54-4742-b452-987405b2e060|False"
+    },
+    {
+      "Id": "3ba83708-9ad6-4ac8-8ff9-dcb11812260c",
+      "Text": "Cable|063b8d3a-2a75-463b-94aa-d337ba77b5db|c4721da1-54c5-4477-98e0-6cb9359ee4f9|False"
+    },
+    {
+      "Id": "5c01880b-2f7c-436c-a154-57e6c4b858fd",
+      "Text": "Cable|f1a4d473-e555-437b-98ed-d91c78d424b3|fccf2a22-66f8-4c16-bc6c-8a878378eb56|False"
+    },
+    {
+      "Id": "616c577d-c8e4-4151-be73-637de6e14ade",
+      "Text": "Cable|4134a08d-ba54-4742-b452-987405b2e060|e780c69a-866d-400c-a0b2-b644dd75dc18|False"
+    },
+    {
+      "Id": "748ba829-9fac-45bc-bc75-47f489e21c4c",
+      "Text": "Cable|bc911487-b38d-4759-8b39-547a6737edab|36cd25d3-1541-432e-a225-19384da1a7dd|False"
+    },
+    {
+      "Id": "8d45326f-8851-4b0c-815f-deb1912b0052",
+      "Text": "Cable|8f619852-f66e-4d86-8bdf-21930714db40|4134a08d-ba54-4742-b452-987405b2e060|False"
+    },
+    {
+      "Id": "a27ee715-f32e-4487-82c0-726cc3a086ed",
+      "Text": "Cable|69cb871b-b8f5-46f5-ab6d-7976df2a4514|3edab929-128a-4799-b73a-210b6b8232b4|False"
+    },
+    {
+      "Id": "c1427c62-f8a6-4a05-8854-58713b2056dc",
+      "Text": "Cable|4134a08d-ba54-4742-b452-987405b2e060|1690027d-b004-49fb-8dba-d32b028cda41|False"
+    },
+    {
+      "Id": "d149990c-57d6-4782-9c8d-5096a403c3f4",
+      "Text": "Shaft|3edab929-128a-4799-b73a-210b6b8232b4|fccf2a22-66f8-4c16-bc6c-8a878378eb56|False"
+    },
+    {
+      "Id": "d30ea172-c679-452c-82d4-c9942c5ce424",
+      "Text": "Cable|36cd25d3-1541-432e-a225-19384da1a7dd|24571ea2-bebc-43e9-a2f0-884aeb846bd3|False"
+    },
+    {
+      "Id": "d95dcf0a-8f79-4869-89ca-582a9e65e691",
+      "Text": "Cable|faa5f398-d526-48c0-8e94-89d08d074d73|4134a08d-ba54-4742-b452-987405b2e060|False"
+    },
+    {
+      "Id": "e30c45b6-3913-4333-8e2f-87b809c5689f",
+      "Text": "Cable|0872eb99-7c96-4426-b4a0-0351e632a99d|69cb871b-b8f5-46f5-ab6d-7976df2a4514|False"
+    },
+    {
+      "Id": "e7b43859-1ebf-4464-a047-24b82235fc90",
+      "Text": "Cable|050394c0-c9c7-4f25-8edd-eb589ca8b726|b10d4f11-fbc7-4725-872d-077220dc5b31|False"
+    },
+    {
+      "Id": "ed0bad61-fd73-4304-b5da-34581979eedb",
+      "Text": "Tray|24571ea2-bebc-43e9-a2f0-884aeb846bd3|c4721da1-54c5-4477-98e0-6cb9359ee4f9|False"
+    },
+    {
+      "Id": "ef83d6ad-ffff-4f74-9b1f-48d92860e58f",
+      "Text": "Tray|610aa470-39f0-477d-ab3e-8c26b7147d42|24571ea2-bebc-43e9-a2f0-884aeb846bd3|False"
+    }
+  ],
+  "Plans": [
+    {
+      "Id": "1dc7e73a-e910-4eec-8fff-58590a28072d",
+      "Text": "9d5a8d28-98b4-4606-8f65-61c3ac352a45|Pdf|0|0.03527778|90|29.7|0|40|33b861f51832be510b38319b1efcd52d9606b5d8422034ca881856d9222951a7"
+    },
+    {
+      "Id": "3975245d-2228-49ad-963e-1074d3f90b3f",
+      "Text": "409ab965-51b2-4937-8f0e-94b158f887dd|Pdf|0|0.03527778|0|0|0|40|33b861f51832be510b38319b1efcd52d9606b5d8422034ca881856d9222951a7"
+    }
+  ],
+  "Materials": [
+    {
+      "Id": "cable|Видеонаблюдение|ddcf7654-c458-439a-87d6-342a5a0a393b",
+      "Text": "Кабель UTP Cat.5e|122.2934|5|127.2934"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|6f080fad-627c-4597-8662-ffc930adaf2f",
+      "Text": "Разъём RJ-45|6|0|6"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|96|0|96"
+    },
+    {
+      "Id": "norm|Видеонаблюдение|ecf54e5b-b8ea-4523-b74c-900898252ff7",
+      "Text": "Коробка монтажная камеры|3|0|3"
+    },
+    {
+      "Id": "cable|Оповещение|c432ee9b-aa6e-4ddb-b1ab-ae1974c8c3f5",
+      "Text": "Кабель Силовой|58.4162|0|58.4162"
+    },
+    {
+      "Id": "norm|Оповещение|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|49|0|49"
+    },
+    {
+      "Id": "cable|Оптоволоконная сеть|61ba96f1-79e6-4675-9bdb-39020a9cd7eb",
+      "Text": "Кабель Оптический наружный|68.7|0|68.7"
+    },
+    {
+      "Id": "norm|Оптоволоконная сеть|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|57|0|57"
+    },
+    {
+      "Id": "cable|Пожарная сигнализация|c432ee9b-aa6e-4ddb-b1ab-ae1974c8c3f5",
+      "Text": "Кабель Силовой|49.5462|0|49.5462"
+    },
+    {
+      "Id": "norm|Пожарная сигнализация|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|41|0|41"
+    },
+    {
+      "Id": "cable|СКУД|ddcf7654-c458-439a-87d6-342a5a0a393b",
+      "Text": "Кабель UTP Cat.5e|34.48|0|34.48"
+    },
+    {
+      "Id": "norm|СКУД|6f080fad-627c-4597-8662-ffc930adaf2f",
+      "Text": "Разъём RJ-45|2|0|2"
+    },
+    {
+      "Id": "norm|СКУД|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|27|0|27"
+    },
+    {
+      "Id": "cable|Wi-Fi|ddcf7654-c458-439a-87d6-342a5a0a393b",
+      "Text": "Кабель UTP Cat.5e|19.85|0|19.85"
+    },
+    {
+      "Id": "norm|Wi-Fi|6f080fad-627c-4597-8662-ffc930adaf2f",
+      "Text": "Разъём RJ-45|2|0|2"
+    },
+    {
+      "Id": "norm|Wi-Fi|434ed0bf-c53e-4af4-98e1-f094d411a92c",
+      "Text": "Стяжка кабельная|14|0|14"
+    },
+    {
+      "Id": "norm|Wi-Fi|13fa729c-3e4b-4cc1-a943-1b195f9ebaf6",
+      "Text": "Кронштейн точки доступа|1|0|1"
+    },
+    {
+      "Id": "tray|Общие|7607d741-f55a-498c-9044-b56283ebdf3c",
+      "Text": "Лоток 100×50|22|0|22"
+    },
+    {
+      "Id": "norm|Общие|8df0b597-3d7a-4b90-9957-28abe8a7edf2",
+      "Text": "Крепление лотка (профиль)|16|0|16"
+    },
+    {
+      "Id": "norm|Общие|b1325d41-1209-4ca6-a24f-0b3486caf73a",
+      "Text": "Шпилька М8, 1 м|16|0|16"
+    },
+    {
+      "Id": "norm|Общие|94dc1a27-6d58-41dd-8653-78cf205a670f",
+      "Text": "Анкер забивной М8|16|0|16"
+    },
+    {
+      "Id": "norm|Общие|a0e8e17f-4901-4441-8c3b-fa6726352fd5",
+      "Text": "Соединитель лотка|7|0|7"
+    }
+  ],
+  "Cuts": [
+    {
+      "Id": "ddcf7654-c458-439a-87d6-342a5a0a393b",
+      "Text": "200|176.63|23.37|0"
+    },
+    {
+      "Id": "61ba96f1-79e6-4675-9bdb-39020a9cd7eb",
+      "Text": "100|68.7|31.3|0"
+    },
+    {
+      "Id": "c432ee9b-aa6e-4ddb-b1ab-ae1974c8c3f5",
+      "Text": "100|107.97|52.03|0"
+    }
+  ],
+  "PlanObjects": [
+    {
+      "Id": "170ccf50-0ed0-4ec9-a58d-8d907c57df32",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "407036f0-4b5f-4404-af61-7471bfb538c7",
+      "Text": "Column|Колонна|0.36|3"
+    },
+    {
+      "Id": "45e48323-00bf-43ff-82e2-3a02fe3e3a71",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "8aa61490-98da-48ea-838c-910fe2263114",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "a77b1b40-f9c5-4d33-b9f4-87f2ba06716d",
+      "Text": "Room|Серверная|80|3"
+    },
+    {
+      "Id": "a984958c-8c45-4a8b-ac15-72e46b47d46d",
+      "Text": "Forbidden|Электрощитовая|42|3"
+    },
+    {
+      "Id": "e518d1d8-50ff-4bad-8b3d-b461b83a633c",
+      "Text": "Door|Дверь|0|2.1"
+    },
+    {
+      "Id": "eea4792a-a7eb-47a3-bc59-5862a09dd0cd",
+      "Text": "Wall|Стена|0|3"
+    },
+    {
+      "Id": "f39d3d2d-5b73-4a1c-97f8-2fab1b874d34",
+      "Text": "Wall|Стена|0|3"
+    }
+  ]
+}

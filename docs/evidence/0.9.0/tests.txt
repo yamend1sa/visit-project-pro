@@ -1,0 +1,6 @@
+VISIT Project Pro 0.9.0, полный прогон, Linux, .NET SDK 10.0.405
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 4 s - Visit.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 17 s - Visit.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    72, Skipped:     0, Total:    72, Duration: 23 s - Visit.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   140, Skipped:     0, Total:   140, Duration: 21 s - Visit.Tests.dll (net10.0)
+Итого: 235 из 235
