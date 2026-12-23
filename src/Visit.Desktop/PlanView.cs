@@ -61,7 +61,27 @@ public sealed class PlanView : FrameworkElement
     private Point2 ToWorld(Point p) => new((p.X - _offset.X) / _scale, (p.Y - _offset.Y) / _scale);
 
     /// <summary>Масштаб и сдвиг: у каждого открытого проекта свои.</summary>
-    public PlanPlace Place { get => new(_scale, _offset); set { (_scale, _offset) = (value.Scale, value.Offset); InvalidateVisual(); } }
+    public PlanPlace Place { get => new(_scale, _offset); set => Look(value.Scale, value.Offset); }
+    /// <summary>Сменился масштаб или сдвиг: линейки и строка состояния идут следом.</summary>
+    public event Action? PlaceChanged;
+
+    private void Look(double scale, Vector offset)
+    {
+        (_scale, _offset) = (scale, offset);
+        InvalidateVisual();
+        PlaceChanged?.Invoke();
+    }
+
+    private bool _grid = true, _darkSheet = true;
+    public bool Grid { get => _grid; set { _grid = value; InvalidateVisual(); } }
+    /// <summary>В тёмной теме чертёж показан светлыми линиями на тёмном поле; фотография остаётся как есть. Файл и печать не меняются.</summary>
+    public bool DarkSheet { get => _darkSheet; set { _darkSheet = value; InvalidateVisual(); } }
+    /// <summary>Строго по горизонтали и вертикали без клавиши Shift; с нажатой Shift — свободно.</summary>
+    public bool OrthoMode { get; set; }
+    private bool Straight => Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) != OrthoMode;
+    /// <summary>Под объектами лежит белый лист.</summary>
+    public bool OnPaper => _vm is not null && _vm.ShowUnderlay && _vm.Plan is { } p && !(Theme.IsDark && DarkSheet && PlanImages.IsDrawing(S, p));
+    public Point2 WorldAt(Point p) => ToWorld(p);
     public Point2 Middle => ToWorld(new(ActualWidth / 2, ActualHeight / 2));
     public bool Shows(Point2 p) => new Rect(RenderSize).Contains(ToScreen(p));
 
@@ -81,9 +101,23 @@ public sealed class PlanView : FrameworkElement
         var (from, to) = Extent();
         double w = Math.Max(1, to.X - from.X), h = Math.Max(1, to.Y - from.Y);
         if (ActualWidth < 50 || ActualHeight < 50) return;
-        _scale = Math.Min((ActualWidth - 40) / w, (ActualHeight - 40) / h);
-        _offset = new((ActualWidth - w * _scale) / 2 - from.X * _scale, (ActualHeight - h * _scale) / 2 - from.Y * _scale);
-        InvalidateVisual();
+        double k = Math.Min((ActualWidth - 40) / w, (ActualHeight - 40) / h);
+        Look(k, new((ActualWidth - w * k) / 2 - from.X * k, (ActualHeight - h * k) / 2 - from.Y * k));
+    }
+
+    /// <summary>Приближает или отдаляет, оставляя точку экрана на месте.</summary>
+    public void Zoom(double by, Point? around = null)
+    {
+        var p = (around ?? new(ActualWidth / 2, ActualHeight / 2)) - new Point();
+        double next = Math.Clamp(_scale * by, 0.5, 2000);
+        Look(next, p - (p - _offset) * (next / _scale));
+    }
+
+    /// <summary>Сдвигает план, если устройство за краем поля.</summary>
+    public void Reveal(Guid id)
+    {
+        if (!S.Devices.TryGetValue(id, out var d) || _vm.Where(d) is not { } at || at.FloorId != _vm.FloorId || Shows(new(at.X, at.Y))) return;
+        Look(_scale, new(ActualWidth / 2 - at.X * _scale, ActualHeight / 2 - at.Y * _scale));
     }
 
     /// <summary>Прерывает рисование. Возвращает false, если прерывать нечего.</summary>
@@ -214,8 +248,8 @@ public sealed class PlanView : FrameworkElement
         return (a + d * t - p).Length;
     }
 
-    private static Point2 Ortho(Point2 from, Point2 to) =>
-        !Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? to
+    private Point2 Ortho(Point2 from, Point2 to) =>
+        !Straight ? to
         : Math.Abs(to.X - from.X) >= Math.Abs(to.Y - from.Y) ? to with { Y = from.Y } : to with { X = from.X };
 
     private (RouteTarget Target, Point2 At, Guid Floor) TargetAt(Point p)
@@ -291,7 +325,7 @@ public sealed class PlanView : FrameworkElement
     {
         var p = e.GetPosition(this);
         if (_frame is not null) InvalidateVisual();
-        else if (_panFrom is { } from) { _offset += p - from; _panFrom = p; InvalidateVisual(); }
+        else if (_panFrom is { } from) { Look(_scale, _offset + (p - from)); _panFrom = p; }
         else if (_dragFrom is { } start)
         {
             if (!_dragging && (p - start).Length < DragThreshold) return;
@@ -301,7 +335,7 @@ public sealed class PlanView : FrameworkElement
             if (_moving is { Count: > 1 } group)
             {
                 _shift = (p - start) / _scale;
-                if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)) _shift = Math.Abs(_shift.X) > Math.Abs(_shift.Y) ? new(_shift.X, 0) : new(0, _shift.Y);
+                if (Straight) _shift = Math.Abs(_shift.X) > Math.Abs(_shift.Y) ? new(_shift.X, 0) : new(0, _shift.Y);
                 _dragConflict = false;
                 _vm.Editor.Preview(s =>
                 {
@@ -316,7 +350,7 @@ public sealed class PlanView : FrameworkElement
             bool device = _dragged.Kind == SelectionKind.Device;
             var id = _dragged.Id;
             var shift = (p - start) / _scale;
-            bool straight = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+            bool straight = Straight;
             _dragConflict = false;
             if (_dragged.Kind == SelectionKind.PlanObject)
             {
@@ -406,11 +440,7 @@ public sealed class PlanView : FrameworkElement
 
     protected override void OnMouseWheel(MouseWheelEventArgs e)
     {
-        var p = e.GetPosition(this);
-        double k = Math.Pow(1.0015, e.Delta), next = Math.Clamp(_scale * k, 0.5, 2000);
-        _offset = (p - new Point()) - ((p - new Point()) - _offset) * (next / _scale);
-        _scale = next;
-        InvalidateVisual();
+        Zoom(Math.Pow(1.0015, e.Delta), e.GetPosition(this));
     }
 
     private void PlaceDevice()
@@ -618,14 +648,17 @@ public sealed class PlanView : FrameworkElement
     protected override void OnRender(DrawingContext dc)
     {
         if (_vm is null) return;
-        // План лежит на белом листе и рисуется как на печати; без подложки фон следует теме.
-        Glyphs.Paper = _vm.ShowUnderlay && _vm.Plan is not null;
+        // На белом листе план рисуется как на печати; тёмный чертёж и поле без подложки следуют теме.
+        Glyphs.Paper = OnPaper;
         try { Render(dc); }
         finally { Glyphs.Paper = false; }
     }
 
+    private PlanLabels _labels = null!;
+
     private void Render(DrawingContext dc)
     {
+        var labels = _labels = new(dc, RenderSize, VisualTreeHelper.GetDpi(this).PixelsPerDip);
         dc.DrawRectangle(Theme.Get(Glyphs.Paper && Theme.IsDark ? "Desk" : "Canvas"), null, new Rect(RenderSize));
         if (Glyphs.Paper && Theme.IsDark)
         {
@@ -635,15 +668,18 @@ public sealed class PlanView : FrameworkElement
             dc.DrawRectangle(Glyphs.Canvas, null, sheet);
         }
 
+        else if (Grid) DrawGrid(dc);
+
         if (_vm.ShowUnderlay && _vm.Plan is { } plan)
         {
-            if (PlanImages.Get(S, plan) is { } image)
+            if ((Theme.IsDark && !Glyphs.Paper ? PlanImages.Dark(S, plan) : PlanImages.Get(S, plan)) is { } image)
             {
                 double k = plan.MetersPerUnit * _scale;
                 var (sin, cos) = Math.SinCos(plan.RotationDeg * Math.PI / 180);
                 var o = ToScreen(new(plan.OffsetX, plan.OffsetY));
                 dc.PushTransform(new MatrixTransform(cos * k, sin * k, -sin * k, cos * k, o.X, o.Y));
                 dc.DrawImage(image, new Rect(0, 0, plan.Width, plan.Height));
+                if (!Theme.IsDark || !Glyphs.Paper) dc.DrawRectangle(null, new Pen(Glyphs.Tone(Theme.IsDark ? "GridBold" : "Border"), 1 / k), new Rect(0, 0, plan.Width, plan.Height));
                 dc.Pop();
             }
             else Text(dc, Tr.T("Подложка недоступна. Загрузите план заново."), new(20, 20), Glyphs.Selected, 13);
@@ -661,8 +697,9 @@ public sealed class PlanView : FrameworkElement
                 bool wrong = scaled.IsOutOfTolerance(c);
                 var brush = sel == new Selection(SelectionKind.Check, c.Id) ? Glyphs.Selected : wrong ? Glyphs.Error : Glyphs.Accent;
                 dc.DrawLine(new Pen(brush, 1.5) { DashStyle = DashStyles.Dash }, p, q);
-                foreach (var e in new[] { p, q }) dc.DrawEllipse(brush, null, e, 3, 3);
-                Text(dc, Tr.F($"{c.LengthMeters:0.###} м") + (wrong ? Tr.F($", по плану {scaled.Measured(c):0.##}") : Tr.T(" сверен")), new((p.X + q.X) / 2 + 6, (p.Y + q.Y) / 2 - 20), brush, 11);
+                Tick(dc, p, q, brush);
+                string known = Tr.F($"{c.LengthMeters:0.###} м");
+                labels.Later(4, p + (q - p) / 2, () => labels.Along(known + (wrong ? Tr.F($", по плану {scaled.Measured(c):0.##}") : Tr.T(" сверен")), known, p, q, 3, brush, 11));
             }
         var highlighted = sel.Kind == SelectionKind.Line && S.Lines.TryGetValue(sel.Id, out var line) ? line.Path.Select(p => p.SegmentId).ToHashSet() : [];
         var lines = LinesBySegment();
@@ -676,16 +713,18 @@ public sealed class PlanView : FrameworkElement
             if (Calculator.IsVertical(S, x)) { risers[a] = Math.Max(risers.GetValueOrDefault(a), Math.Abs(za - zb)); continue; }
             Point p = ToScreen(a), q = ToScreen(b);
             bool on = highlighted.Contains(x.Id) || sel == new Selection(SelectionKind.Segment, x.Id);
-            if (x.Kind == SegmentKind.Tray) dc.DrawLine(RoundPen(Glyphs.Tray, 9, 0.45), p, q);
+            if (x.Kind == SegmentKind.Tray) DrawTray(dc, p, q);
             var types = lines[x.Id].Where(l => _vm.IsVisible(Systems.Of(S, l))).GroupBy(l => l.CableTypeId).Select(g => (Type: S.CableTypes[g.Key], Count: g.Count())).OrderBy(g => g.Type.Order).ToList();
             bool full = fills.TryGetValue(x.Id, out var tray) && tray.Overfilled;
-            dc.DrawLine(RoundPen(on ? Glyphs.Selected : full ? Glyphs.Error : types.Count == 1 ? Glyphs.Of(types[0].Type) : types.Count == 0 ? Glyphs.Tray : Glyphs.Ink, on ? 3.5 : 2), p, q);
-            if (x.Pinned) foreach (var end in new[] { p + (q - p) * 0.25, p + (q - p) * 0.75 }) dc.DrawRectangle(Glyphs.Ink, null, new Rect(end.X - 3.5, end.Y - 3.5, 7, 7));
+            dc.DrawLine(RoundPen(on ? Glyphs.Selected : full ? Glyphs.Error : types.Count == 1 ? Glyphs.Of(types[0].Type) : types.Count == 0 ? Glyphs.Tray : Glyphs.Ink, on ? 3 : 1.5), p, q);
+            if (x.Pinned) foreach (var end in new[] { p + (q - p) * 0.25, p + (q - p) * 0.75 }) dc.DrawRectangle(Glyphs.Ink, null, new Rect(end.X - 3, end.Y - 3, 6, 6));
             if ((p - q).Length > 60)
             {
                 string cables = (p - q).Length > 110 + 100 * types.Count && types.Count is 1 or 2 ? string.Concat(types.Select(g => $" · {g.Type.Name}{(g.Count > 1 ? $" ×{g.Count}" : "")}"))
                     : types.Sum(g => g.Count) > 1 ? Tr.F($" · {types.Sum(g => g.Count)} каб.") : "";
-                Text(dc, Tr.F($"{Calculator.SegmentLength(S, x):0.##} м") + cables + (tray?.Fill is { } fill ? $" · {fill:0.#} %" : "") + (x.Pinned ? Tr.T(" · закреплён") : ""), new((p.X + q.X) / 2 + 6, (p.Y + q.Y) / 2 + 5), full ? Glyphs.Error : Glyphs.Ink, 11);
+                string length = Tr.F($"{Calculator.SegmentLength(S, x):0.##} м");
+                string all = length + cables + (tray?.Fill is { } fill ? $" · {fill:0.#} %" : "") + (x.Pinned ? Tr.T(" · закреплён") : "");
+                labels.Later(3, p + (q - p) / 2, () => labels.Along(all, length, p, q, x.Kind == SegmentKind.Tray ? 7 : 3, full ? Glyphs.Error : Glyphs.Ink, 11));
             }
         }
 
@@ -699,12 +738,14 @@ public sealed class PlanView : FrameworkElement
             {
                 var to = shafts[n.Id].First();
                 bool lit = on || highlighted.Contains(to.Seg.Id) || sel == new Selection(SelectionKind.Segment, to.Seg.Id);
-                dc.DrawRoundedRectangle(Glyphs.Canvas, new Pen(lit ? Glyphs.Selected : Glyphs.Ink, 2), new Rect(p.X - 8, p.Y - 8, 16, 16), 3, 3);
-                dc.DrawLine(new Pen(lit ? Glyphs.Selected : Glyphs.Ink, 2), new(p.X, p.Y - 5), new(p.X, p.Y + 5));
-                Text(dc, Tr.F($"↔ {S.FloorTitle(S.Nodes[to.Other].FloorId)}, {Calculator.SegmentLength(S, to.Seg):0.##} м"), new(p.X + 12, p.Y - 23), lit ? Glyphs.Selected : Glyphs.Ink, 11);
+                dc.DrawRectangle(Glyphs.Canvas, new Pen(lit ? Glyphs.Selected : Glyphs.Ink, 1.5), new Rect(p.X - 9, p.Y - 9, 18, 18));
+                Icon.Draw(dc, "shaft", p, 14, lit ? Glyphs.Selected : Glyphs.Ink, lit ? Glyphs.Selected : Glyphs.Ink, 1.3);
+                labels.Take(new(p.X - 10, p.Y - 10, 20, 20));
+                string shaft = Tr.F($"↔ {S.FloorTitle(S.Nodes[to.Other].FloorId)}, {Calculator.SegmentLength(S, to.Seg):0.##} м");
+                labels.Later(1, p, () => labels.Put(shaft, lit ? Glyphs.Selected : Glyphs.Ink, 11, true, PlanLabels.Around(p, 13)));
                 continue;
             }
-            dc.DrawEllipse(Glyphs.Canvas, new Pen(on ? Glyphs.Selected : Glyphs.Cable, on ? 2.5 : 1.5), p, 4, 4);
+            if (on) Grip(dc, p); else dc.DrawRectangle(Glyphs.Canvas, new Pen(Glyphs.Cable, 1.25), new Rect(p.X - 2.5, p.Y - 2.5, 5, 5));
         }
 
         var replaced = Replaced();
@@ -725,20 +766,28 @@ public sealed class PlanView : FrameworkElement
             }
             if (gone) dc.PushOpacity(0.45);
             Glyphs.Draw(dc, d.Type, p, d.RotationDeg, on, d.System);
+            if (on) DrawPick(dc, p);
             if (gone)
             {
                 dc.Pop();
                 foreach (int k in new[] { -1, 1 }) dc.DrawLine(new Pen(Glyphs.Error, 2.5), new(p.X - 9, p.Y - 9 * k), new(p.X + 9, p.Y + 9 * k));
             }
             int count = inside[d.Id].Count();
-            Text(dc, d.Name + (count > 0 ? Tr.F($" · внутри {count}") : ""), gone ? new(p.X - 20, p.Y + 13) : new(p.X + 14, p.Y - 24), on ? Glyphs.Selected : Glyphs.Ink, 12);
-            if (!marks || _vm.Phase != Phase.Works) continue;
-            double x = gone ? p.X - 20 : p.X + 14, y = gone ? p.Y + 30 : p.Y - 7;
-            foreach (var m in Statuses.Marks(d.Info)) x += Mark(dc, m, new(x, y)) + 5;
+            string name = d.Name + (count > 0 ? Tr.F($" · внутри {count}") : "");
+            double half = on ? 20 : 13;
+            labels.Take(new(p.X - half + 1, p.Y - half + 1, 2 * half - 2, 2 * half - 2));
+            if (marks && _vm.Phase == Phase.Works && Statuses.Marks(d.Info) is var list && list.Any())
+            {
+                double x = gone ? p.X - 20 : p.X + half + 1, y = gone ? p.Y + half + 17 : p.Y - 6, from0 = x;
+                foreach (var m in list) x += Mark(dc, m, new(x, y)) + 4;
+                labels.Take(new(from0, y, x - from0, 14));
+            }
+            labels.Later(0, p, () => labels.Put(name, on ? Glyphs.Selected : Glyphs.Ink, 12, true, gone ? (_, _) => [new(p.X - 20, p.Y + half + 1)] : PlanLabels.Around(p, half + 1)));
         }
-        foreach (var (at, h) in risers.Where(r => r.Value >= 0.005)) { var p = ToScreen(at); Text(dc, Tr.F($"↕ {h:0.##} м"), new(p.X - 13, p.Y + 14), Glyphs.Cable, 11); }
+        foreach (var (at, h) in risers.Where(r => r.Value >= 0.005)) { var p = ToScreen(at); labels.Later(2, p, () => labels.Put(Tr.F($"↕ {h:0.##} м"), Glyphs.Cable, 11, false, (w, t) => [new(p.X - w / 2, p.Y + 14), .. PlanLabels.Around(p, 14)(w, t)])); }
 
         if (coverage) DrawLegend(dc);
+        labels.Place();
         if (_frame is { } corner)
         {
             dc.PushOpacity(0.15);
@@ -779,17 +828,76 @@ public sealed class PlanView : FrameworkElement
         }
     }
 
+    /// <summary>Сетка под чертежом. Жирные линии совпадают с подписями линеек.</summary>
+    private void DrawGrid(DrawingContext dc)
+    {
+        var (bold, fine) = Ticks.Step(_scale);
+        int every = (int)Math.Round(bold / fine);
+        Pen thin = new(Glyphs.Tone("GridFine"), 1), thick = new(Glyphs.Tone("GridBold"), 1);
+        thin.Freeze();
+        thick.Freeze();
+        foreach (bool main in new[] { false, true })
+        {
+            var pen = main ? thick : thin;
+            for (long i = (long)Math.Ceiling(-_offset.X / _scale / fine); i * fine * _scale + _offset.X < ActualWidth; i++)
+                if (i % every == 0 == main) { double x = Math.Round(i * fine * _scale + _offset.X) + .5; dc.DrawLine(pen, new(x, 0), new(x, ActualHeight)); }
+            for (long i = (long)Math.Ceiling(-_offset.Y / _scale / fine); i * fine * _scale + _offset.Y < ActualHeight; i++)
+                if (i % every == 0 == main) { double y = Math.Round(i * fine * _scale + _offset.Y) + .5; dc.DrawLine(pen, new(0, y), new(ActualWidth, y)); }
+        }
+    }
+
+    /// <summary>Рамка выделения с ручками по углам.</summary>
+    private static void DrawPick(DrawingContext dc, Point p)
+    {
+        const double r = 17;
+        dc.DrawRectangle(null, new Pen(Glyphs.Selected, 1), new Rect(p.X - r, p.Y - r, 2 * r, 2 * r));
+        foreach (int x in new[] { -1, 1 }) foreach (int y in new[] { -1, 1 }) Grip(dc, new(p.X + x * r, p.Y + y * r));
+    }
+
+    /// <summary>Ручка: залитый квадрат, как в САПР.</summary>
+    private static void Grip(DrawingContext dc, Point p) => dc.DrawRectangle(Glyphs.Selected, new Pen(Glyphs.Canvas, 1), new Rect(p.X - 3.5, p.Y - 3.5, 7, 7));
+
+    /// <summary>Лоток: два борта и поперечины через равные промежутки.</summary>
+    private static void DrawTray(DrawingContext dc, Point p, Point q)
+    {
+        const double half = 4.5, step = 12;
+        var along = q - p;
+        double length = along.Length;
+        if (length < 1) return;
+        along /= length;
+        var side = new Vector(-along.Y, along.X) * half;
+        var fill = Glyphs.Tray.Clone();
+        fill.Opacity = 0.16;
+        var body = new StreamGeometry();
+        using (var g = body.Open()) { g.BeginFigure(p + side, true, true); g.PolyLineTo([q + side, q - side, p - side], true, false); }
+        dc.DrawGeometry(fill, new Pen(Glyphs.Tray, 1), body);
+        var rung = new Pen(fill, 1);
+        for (double t = step / 2; t < length; t += step) dc.DrawLine(rung, p + along * t + side, p + along * t - side);
+    }
+
+    /// <summary>Засечки на концах размера.</summary>
+    private static void Tick(DrawingContext dc, Point p, Point q, Brush brush)
+    {
+        var line = q - p;
+        if (line.Length < 1) return;
+        line.Normalize();
+        var slope = new Vector(line.X - line.Y, line.X + line.Y) * 5;
+        foreach (var e in new[] { p, q }) dc.DrawLine(new Pen(brush, 1.75), e - slope, e + slope);
+    }
+
     private static double Mark(DrawingContext dc, StatusMark m, Point at)
     {
-        var t = Drawing.Text(Tr.Text(m.Text), 10, Brushes.White);
-        dc.DrawRoundedRectangle(Glyphs.Fill(m.Color), null, new Rect(at.X, at.Y, t.Width + 8, t.Height + 2), 3, 3);
-        dc.DrawText(t, new(at.X + 4, at.Y + 1));
-        return t.Width + 8;
+        var ink = Glyphs.Tint(m.Color);
+        var t = Drawing.Text(Tr.Text(m.Text), 10, ink);
+        double x = Math.Round(at.X), y = Math.Round(at.Y), w = Math.Ceiling(t.Width) + 9;
+        dc.DrawRectangle(Glyphs.Canvas, new Pen(ink, 1), new Rect(x + 0.5, y + 0.5, w - 1, Math.Ceiling(t.Height) + 1));
+        dc.DrawText(t, new(x + 4.5, y + 1));
+        return w;
     }
 
     // ---------- Обзор камер ----------
 
-    private static readonly uint[] LevelColors = [0x40708090, 0x502B7FB8, 0x5A18A0A0, 0x602E9E4F, 0x70D9A400];
+    private static readonly uint[] LevelColors = [0x30708090, 0x382F78C4, 0x3C1E9AA8, 0x4238A169, 0x4CD69E2E];
     private (ProjectState State, Guid Floor, Guid? Only, bool Rough, CoverageMap? Map, ImageSource? Image)? _floorView;
     private readonly Dictionary<CoverageMap, ImageSource> _zoneImages = [];
 
@@ -833,21 +941,24 @@ public sealed class PlanView : FrameworkElement
         if (_floorView is not { Map: not null } v && !zones) return;
         var rows = new List<(Brush Fill, string Text)>();
         for (var l = ViewLevel.Identification; l >= ViewLevel.Detection; l--) if (S.Threshold(l) is { } t) rows.Add((Glyphs.Named($"#{LevelColors[(int)l] | 0xA0000000:X8}"), Tr.F($"{Tr.Text(Coverage.LevelName(l))}, от {t:0.##} пикс./м")));
-        rows.Add((Brushes.Transparent, Tr.T("Точки — обзор двух и более камер")));
+        rows.Add((Brushes.Transparent, Tr.T("Штриховка — обзор двух и более камер")));
         if (zones) rows.Add((Glyphs.Named("#B0D32F2F"), Tr.T("Слепая часть зоны")));
         string head = _floorView is { Only: { } id } && S.Devices.TryGetValue(id, out var d) ? Tr.F($"Обзор: {d.Name}, высота 1,5 м") : zones ? Tr.T("Обзор на высоте зоны, вне зон — 1,5 м") : Tr.T("Обзор камер на высоте 1,5 м");
         var title = Drawing.Text(head, 11, Glyphs.Ink, 252, true);
         var source = Drawing.Text(Tr.Text(S.SourceOf(RuleKey.DoriDetection)), 9.5, Glyphs.Muted, 252);
         source.MaxLineCount = 3;
         double h = 28 + source.Height + rows.Count * 16;
+        // На маленьком поле легенда закрыла бы сам план.
+        if (RenderSize.Height < 2 * h || RenderSize.Width < 480) return;
         var box = new Rect(8, RenderSize.Height - h - 8, 268, h);
-        dc.DrawRoundedRectangle(Glyphs.Halo, new Pen(Glyphs.Tone("Border"), 1), box, 4, 4);
+        _labels.Cover(box);
+        dc.DrawRectangle(Glyphs.Halo, new Pen(Glyphs.Tone("Border"), 1), box);
         dc.DrawText(title, new(box.X + 8, box.Y + 5));
         for (int i = 0; i < rows.Count; i++)
         {
             double y = box.Y + 23 + i * 16;
             dc.DrawRectangle(rows[i].Fill, null, new Rect(box.X + 8, y + 2, 16, 10));
-            if (rows[i].Fill == Brushes.Transparent) for (int k = 0; k < 8; k++) dc.DrawEllipse(Glyphs.Ink, null, new(box.X + 10 + k % 4 * 4, y + 5 + k / 4 * 5), 0.9, 0.9);
+            if (rows[i].Fill == Brushes.Transparent) for (int k = 0; k < 3; k++) dc.DrawLine(new Pen(Glyphs.Muted, 1), new(box.X + 8 + k * 5, y + 2), new(box.X + 14 + k * 5, y + 12));
             dc.DrawText(Drawing.Text(rows[i].Text, 11, Glyphs.Ink, 230), new(box.X + 30, y - 1));
         }
         dc.DrawText(source, new(box.X + 8, box.Bottom - source.Height - 4));
@@ -861,10 +972,10 @@ public sealed class PlanView : FrameworkElement
         return shape;
     }
 
-    /// <summary>Растр уровней: перекрытие отмечено точками, слепая часть зоны — красной штриховкой.</summary>
+    /// <summary>Растр уровней: перекрытие отмечено тонкой штриховкой, слепая часть зоны — красной с обратным наклоном.</summary>
     private static BitmapSource Image(CoverageMap m, bool blind)
     {
-        // На крупной сетке в клетке больше точек растра: точки и штриховка сохраняют размер.
+        // На крупной сетке в клетке больше точек растра: штриховка сохраняет размер.
         int k = Math.Clamp((int)Math.Round(1600.0 / Math.Max(m.Columns, m.Rows)), 4, 12);
         int w = m.Columns * k, h = m.Rows * k;
         var pixels = new uint[w * h];
@@ -874,8 +985,8 @@ public sealed class PlanView : FrameworkElement
                 int i = y / k * m.Columns + x / k;
                 byte level = m.Levels[i];
                 if (level == CoverageMap.Outside) continue;
-                bool hatch = ((x + y) & 7) < 2, dot = (x & 7) < 2 && (y & 7) < 2;
-                pixels[y * w + x] = Premultiply(m.Counts[i] == 0 ? blind ? hatch ? 0xC0D32F2F : 0x38D32F2F : 0 : m.Counts[i] > 1 && dot ? 0xB01D2830 : LevelColors[level == CoverageMap.Unknown ? 0 : level]);
+                bool hatch = ((x + y) & 7) < 2, twice = ((x - y) & 15) < 1;
+                pixels[y * w + x] = Premultiply(m.Counts[i] == 0 ? blind ? hatch ? 0xA0D32F2F : 0x28D32F2F : 0 : m.Counts[i] > 1 && twice ? 0x70808A94 : LevelColors[level == CoverageMap.Unknown ? 0 : level]);
             }
         var b = BitmapSource.Create(w, h, 96, 96, PixelFormats.Pbgra32, null, pixels, w * 4);
         b.Freeze();
@@ -900,7 +1011,7 @@ public sealed class PlanView : FrameworkElement
                 case PlanObjectKind.Passage:
                     dc.DrawLine(new Pen(Glyphs.Named("#551F9D55"), Math.Max(6, wide)), p, q);
                     dc.DrawLine(Line("#1F9D55", 1.5), p, q);
-                    Text(dc, o.Name, p + (q - p) / 2 + new Vector(6, -20), Glyphs.Tint("#14713B"), 11);
+                    Sign(o.Name, Glyphs.Tint("#14713B"), new Rect(p, q), PlanLabels.Around(p + (q - p) / 2, Math.Max(6, wide / 2 + 3)));
                     break;
                 default:
                     dc.DrawLine(new Pen(Glyphs.Canvas, Math.Max(4, 0.24 * _scale)), p, q);
@@ -916,7 +1027,8 @@ public sealed class PlanView : FrameworkElement
             string color = selected ? Palette.Get("Selected", false) : w.Ok switch { true => "#1F7A4D", false => "#B42318", _ => "#5A6873" };
             dc.DrawEllipse(Glyphs.Canvas, new Pen(Glyphs.Tint(color), 2), p, 7, 7);
             dc.DrawEllipse(Glyphs.Tint(color), null, p, 2.5, 2.5);
-            Text(dc, $"{o.Name}: {(w.Dbm is { } v ? Tr.F($"{v:0.#} дБм{(w.Measured ? "" : Tr.T(", расчёт"))}") : Tr.T("нет данных"))}{(w.Ok switch { true => "", false => Tr.T(", ниже порога"), _ => Tr.T(", не проверено") })}", new(p.X + 11, p.Y - 8), Glyphs.Tint(color), 11);
+            Sign($"{o.Name}: {(w.Dbm is { } v ? Tr.F($"{v:0.#} дБм{(w.Measured ? "" : Tr.T(", расчёт"))}") : Tr.T("нет данных"))}{(w.Ok switch { true => "", false => Tr.T(", ниже порога"), _ => Tr.T(", не проверено") })}", Glyphs.Tint(color), new Rect(p, p), PlanLabels.Around(p, 9));
+            _labels.Take(new(p.X - 8, p.Y - 8, 16, 16));
             return;
         }
         var shape = Shape(o);
@@ -932,12 +1044,22 @@ public sealed class PlanView : FrameworkElement
         if (o.Kind == PlanObjectKind.Column || box.Width < 50) return;
         if (o.Kind == PlanObjectKind.Zone)
         {
-            if (_vm.Phase == Phase.Before) { Text(dc, o.Name, new(box.Left + 6, box.Bottom - 20), Glyphs.Tint(edge), 11); return; }
+            // Зона обычно лежит поверх помещения, чьё название — сверху: её подпись внизу.
+            Func<double, double, Point[]> low = (w, h) => [new(box.Left + 6, box.Bottom - h - 4), new(box.Right - w - 6, box.Bottom - h - 4), .. PlanLabels.Inside(box)(w, h)];
+            if (_vm.Phase == Phase.Before) { Sign(o.Name, Glyphs.Tint(edge), box, low); return; }
             var z = _vm.Zone(o);
-            Text(dc, Tr.F($"{o.Name}: видно {z.Map.Percent:0.#} %, слепая {z.Map.Blind:0.#} м²{(z.Missing.Count > 0 ? Tr.T(", неполно") : "")}"), new(box.Left + 6, box.Bottom - 20), Glyphs.Tint(edge), 11);
+            Sign(Tr.F($"{o.Name}: видно {z.Map.Percent:0.#} %, слепая {z.Map.Blind:0.#} м²{(z.Missing.Count > 0 ? Tr.T(", неполно") : "")}"), Glyphs.Tint(edge), box, low);
             return;
         }
-        Text(dc, o.Kind == PlanObjectKind.Obstacle ? Tr.F($"{o.Name}, {o.Height:0.##} м") : o.Kind == PlanObjectKind.Room ? Tr.F($"{o.Name}, {o.Area:0.##} м²") : o.Name, new(box.Left + 6, box.Top + 5), Glyphs.Tint(o.Kind == PlanObjectKind.Room ? "#39566A" : edge), 11);
+        Sign(o.Kind == PlanObjectKind.Obstacle ? Tr.F($"{o.Name}, {o.Height:0.##} м") : o.Kind == PlanObjectKind.Room ? Tr.F($"{o.Name}, {o.Area:0.##} м²") : o.Name, Glyphs.Tint(o.Kind == PlanObjectKind.Room ? "#39566A" : edge), box, PlanLabels.Inside(box));
+    }
+
+    // Предмет может занимать весь экран: его подпись ставится, если видна хотя бы его часть.
+    private void Sign(string text, Brush brush, Rect box, Func<double, double, Point[]> places)
+    {
+        if (!box.IntersectsWith(new(RenderSize))) return;
+        var labels = _labels;
+        labels.Later(5, new(0, 0), () => labels.Put(text, brush, 11, true, places));
     }
 
     private static Pen RoundPen(Brush b, double width, double opacity = 1)
@@ -948,8 +1070,8 @@ public sealed class PlanView : FrameworkElement
 
     private void Text(DrawingContext dc, string text, Point at, Brush brush, double size)
     {
-        var t = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), size, brush, VisualTreeHelper.GetDpi(this).PixelsPerDip);
-        dc.DrawRoundedRectangle(Glyphs.Halo, null, new Rect(at.X - 3, at.Y - 1, t.Width + 6, t.Height + 2), 3, 3);
+        var t = _labels.Text(text, brush, size);
+        dc.DrawRectangle(Glyphs.Halo, null, new Rect(at.X - 2, at.Y, t.Width + 4, t.Height));
         dc.DrawText(t, at);
     }
 }

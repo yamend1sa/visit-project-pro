@@ -55,17 +55,17 @@ public static partial class HistoryDialog
         var table = new DataGrid { Height = 210, SelectionMode = DataGridSelectionMode.Single };
         foreach (var c in new[] { Col(Tr.T("Показатель"), "Name", 260), Col(Tr.T("В копии"), "Then", 150), Col(Tr.T("Сейчас"), "Now", 150), Col(Tr.T("Разница"), "Change", 150) }) table.Columns.Add(c);
         var names = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(0, 8, 0, 8), MinHeight = 52, Foreground = Theme.Get("Muted") };
-        var save = new Button { Content = Tr.T("Сохранить копию как…"), HorizontalAlignment = HorizontalAlignment.Left, IsEnabled = false };
+        var save = new Button { Content = Tr.T("Сохранить копию как…"), IsEnabled = false };
         var panel = new StackPanel
         {
             Margin = new(18), Width = 800,
             Children =
             {
                 new TextBlock { Text = Tr.T("Выберите версию, чтобы сравнить её с проектом на экране. Копия открывается на новой вкладке без имени файла: текущий проект и сама копия не меняются."), TextWrapping = TextWrapping.Wrap },
-                list, table, names, save,
+                list, table, names,
             },
         };
-        var window = InputDialog.Shell(owner, Tr.F($"История версий — {now.Name}"), panel, Tr.T("Открыть копию"));
+        var window = InputDialog.Shell(owner, Tr.F($"История версий — {now.Name}"), panel, Tr.T("Открыть копию"), save);
         ProjectVersion? chosen = null;
 
         static string Some(string title, IReadOnlyList<string> all) => all.Count == 0 ? ""

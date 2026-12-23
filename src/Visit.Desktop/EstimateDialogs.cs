@@ -85,13 +85,14 @@ public static class EstimateDialogs
         }
         foreach (var (field, name, _) in Pricing.Fields)
         {
-            var box = new ComboBox { Width = 165 };
+            var box = new ComboBox { Width = 165, HorizontalAlignment = HorizontalAlignment.Left };
             boxes[field] = box;
             columns.Children.Add(new StackPanel { Width = 175, Margin = new(0, 0, 4, 6), Children = { new TextBlock { Text = name, Margin = new(0, 0, 0, 2) }, box } });
         }
         Titles();
-        var grid = new DataGrid { Height = 250, Margin = new(0, 0, 0, 8), Columns = { Col(Tr.T("Строка"), "Number", 55), Col(Tr.T("Результат"), "State", 290), Col(Tr.T("Производитель"), "Item.Brand", 105), Col(Tr.T("Артикул"), "Item.Article", 150), Col(Tr.T("Наименование"), "Item.Name", 130), Col(Tr.T("Опт"), "Item.Wholesale", 60, "0.##"), Col(Tr.T("Дилер"), "Item.Dealer", 60, "0.##"),
-            Col(Tr.T("Валюта"), "Item.Currency", 60), Col(Tr.T("Наличие"), "Item.Availability", 75), Col(Tr.T("Дата"), "Item.PriceDate", 82, "dd.MM.yyyy") } };
+        var grid = new DataGrid { Height = 250, Margin = new(0, 0, 0, 8), Columns = { Col(Tr.T("Строка"), "Number", 60), Col(Tr.T("Результат"), "State", 330), Col(Tr.T("Производитель"), "Item.Brand", 112), Col(Tr.T("Артикул"), "Item.Article", 160), Col(Tr.T("Наименование"), "Item.Name", 172), Col(Tr.T("Опт"), "Item.Wholesale", 62, "0.##"), Col(Tr.T("Дилер"), "Item.Dealer", 62, "0.##"),
+            Col(Tr.T("Валюта"), "Item.Currency", 64), Col(Tr.T("Наличие"), "Item.Availability", 84), Col(Tr.T("Дата"), "Item.PriceDate", 86, "dd.MM.yyyy") } };
+        Desktop.Titles.Stretch(grid.Columns[1]);
         var text = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(0, 0, 0, 10), MinHeight = 18 };
         IReadOnlyList<PriceLine>? lines = null;
         void Show()
@@ -109,7 +110,7 @@ public static class EstimateDialogs
         }
         foreach (var b in boxes.Values.Append(currency)) b.SelectionChanged += (_, _) => { if (b.IsLoaded) Show(); };
         foreach (var b in new[] { supplier, date, start }) b.TextChanged += (_, _) => Show();
-        var panel = new StackPanel { Margin = new(18), Width = 1080, Children = { Line(Label(Tr.T("Поставщик")), supplier, Label(Tr.T("Валюта по умолчанию")), currency, Label(Tr.T("Дата прайса")), date, Label(Tr.T("Строка заголовков")), start), columns, grid, text } };
+        var panel = new StackPanel { Margin = new(18), Width = 1200, Children = { Line(Label(Tr.T("Поставщик")), supplier, Label(Tr.T("Валюта по умолчанию")), currency, Label(Tr.T("Дата прайса")), date, Label(Tr.T("Строка заголовков")), start), columns, grid, text } };
         var window = InputDialog.Shell(owner, Tr.F($"Прайс: {file}"), panel, Tr.T("Загрузить"));
         window.Loaded += (_, _) => { Show(); supplier.Focus(); };
         window.Closing += (_, e) => { if (window.DialogResult == true && (lines is null || lines.All(l => l.Item is null))) e.Cancel = true; };

@@ -768,4 +768,32 @@ public sealed class Stage3Tests : IDisposable
     [Fact]
     public void Excel_reader_rejects_other_files() =>
         Assert.All(new byte[][] { [1, 2, 3], [0xD0, 0xCF, 0x11, 0xE0, 1], Encoding.UTF8.GetBytes("a;b") }, b => Assert.Throws<VisitFileException>(() => Xlsx.Read(b)));
+
+    /// <summary>Подбор коммутатора и регистратора: порты, мощность и каналы; добавление — одна правка проекта.</summary>
+    [Fact]
+    public void Cabinet_equipment_is_chosen_by_ports_power_and_channels()
+    {
+        var s = Empty();
+        Assert.Empty(CabinetAdvice.For(s, CatalogSeed.TestModels).Items);
+        var model = CatalogSeed.TestModels.Single(m => m.Name == "Камера 4 Мп, 4 мм");
+        for (int i = 0; i < 8; i++) (s, _) = Dev(s, DeviceType.Camera, 3 + i, 5, model);
+        // Без шкафа ставить некуда.
+        var none = CabinetAdvice.For(s, CatalogSeed.TestModels);
+        Assert.Empty(none.Items);
+        Assert.Contains("шкаф", Assert.Single(none.Notes));
+        (s, var cabinet) = Dev(s, DeviceType.Cabinet, 1, 1);
+        var advice = CabinetAdvice.For(s, CatalogSeed.TestModels);
+        // 8 камер и регистратор — 9 портов: восьмипортового коммутатора мало.
+        Assert.Equal(["Коммутатор 16 портов, PoE 230 Вт", "Регистратор 16 каналов"], advice.Items.Select(i => i.Model.Name));
+        var editor = new ProjectEditor(s);
+        editor.Execute("Оборудование шкафа", x => advice.Apply(x, advice.Items));
+        var added = editor.State.Devices.Values.Where(d => d.Type is DeviceType.Switch or DeviceType.Recorder).ToList();
+        Assert.Equal(2, added.Count);
+        Assert.All(added, d => Assert.Equal(cabinet, d.CabinetId));
+        Assert.Empty(CabinetAdvice.For(editor.State, CatalogSeed.TestModels).Items);
+        // Можно взять только часть предложенного.
+        Assert.Equal(DeviceType.Recorder, advice.Apply(s, advice.Items.Skip(1)).Devices.Values.Single(d => d.CabinetId == cabinet).Type);
+        editor.Undo();
+        Assert.Equal(VisitFile.Fingerprint(s), VisitFile.Fingerprint(editor.State));
+    }
 }

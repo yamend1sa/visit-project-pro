@@ -4,8 +4,8 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Markup;
-using Visit.Application.Assist;
 using Visit.Core;
 
 namespace Visit.Desktop;
@@ -36,8 +36,6 @@ public static class Shown
     public static string Floor(string name) => name == Shafts ? Tr.Text(name) : name;
 
     public static string Name(SceneItem i, ProjectState s) => i.Kind is SceneKind.Device or SceneKind.RackItem or SceneKind.PlanObject || i.Kind == SceneKind.Segment && s.TrayTypes.Values.Any(t => i.Name.StartsWith(t.Name, StringComparison.Ordinal)) ? i.Name : Tr.Text(i.Name);
-
-    public static string Title(Suggestion i) => i is ObjectSuggestion { Name.Length: > 0 } o ? $"{Tr.Text(PlanObject.KindName(o.Kind))}: {o.Name}" : Tr.Text(i.Title);
 }
 
 public sealed class IssueObject : IValueConverter
@@ -53,10 +51,36 @@ public static class Titles
 {
     public static readonly DependencyProperty FitProperty = DependencyProperty.RegisterAttached("Fit", typeof(bool), typeof(Titles), new(false, (d, _) =>
     {
-        if (!Tr.IsRussian) ((DataGrid)d).Loaded += (s, _) => Widen((DataGrid)s);
+        var grid = (DataGrid)d;
+        if (!Tr.IsRussian) grid.Loaded += (s, _) => Widen((DataGrid)s);
+        foreach (var c in grid.Columns) Dots(c);
+        grid.Columns.CollectionChanged += (_, e) => { foreach (DataGridColumn c in e.NewItems ?? Array.Empty<DataGridColumn>()) Dots(c); };
     }));
     public static bool GetFit(DependencyObject d) => (bool)d.GetValue(FitProperty);
     public static void SetFit(DependencyObject d, bool value) => d.SetValue(FitProperty, value);
+
+    // Текст, которому не хватило ширины столбца, кончается многоточием и читается целиком в подсказке.
+    private static readonly Style Cut = new(typeof(TextBlock)) { Setters = { new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis) } };
+
+    /// <summary>Столбец занимает всё свободное место таблицы, но не уже своей ширины.</summary>
+    public static void Stretch(DataGridColumn column)
+    {
+        column.MinWidth = column.Width.Value;
+        column.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
+    }
+
+    private static void Dots(DataGridColumn column)
+    {
+        if (column is DataGridTextColumn c && c.ReadLocalValue(DataGridBoundColumn.ElementStyleProperty) == DependencyProperty.UnsetValue) c.ElementStyle = Cut;
+    }
+
+    static Titles() => EventManager.RegisterClassHandler(typeof(DataGridCell), UIElement.MouseEnterEvent, new MouseEventHandler((s, _) =>
+    {
+        if (s is not DataGridCell { Content: TextBlock { ToolTip: null, TextWrapping: TextWrapping.NoWrap } t } cell) return;
+        var whole = new TextBlock { Text = t.Text, FontFamily = t.FontFamily, FontSize = t.FontSize, FontWeight = t.FontWeight };
+        whole.Measure(new(double.PositiveInfinity, double.PositiveInfinity));
+        cell.ToolTip = whole.DesiredSize.Width > t.ActualWidth + 0.5 ? t.Text : null;
+    }));
 
     private static void Widen(DataGrid grid)
     {

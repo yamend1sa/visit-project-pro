@@ -16,7 +16,7 @@ public static class Drawing
 {
     public static FormattedText Text(string text, double size, Brush brush, double max = 0, bool bold = false)
     {
-        var t = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, bold ? FontWeights.SemiBold : FontWeights.Normal, FontStretches.Normal), size, brush, 1.25);
+        var t = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Ui.Font, FontStyles.Normal, bold ? FontWeights.SemiBold : FontWeights.Normal, FontStretches.Normal), size, brush, 1.25);
         if (max > 0) { t.MaxTextWidth = max; t.MaxLineCount = 1; t.Trimming = TextTrimming.CharacterEllipsis; }
         return t;
     }
@@ -128,7 +128,7 @@ public sealed class RackView(MainViewModel vm, Guid cabinet) : FrameworkElement
         var edge = new Pen(on ? Glyphs.Selected : bad ? Glyphs.Named("#FF5A4F") : Glyphs.Named("#11171B"), on || bad ? 2.5 : 1);
         var body = front ? x.Device.Type switch { DeviceType.PatchPanel or DeviceType.Organizer or DeviceType.OpticalCross => "#2B3238", DeviceType.Shelf => "#9AA5AD", DeviceType.Ups => "#3A3F45", _ => "#DDE3E7" } : "#8E99A1";
         if (!front) dc.PushOpacity(0.55);
-        dc.DrawRoundedRectangle(Glyphs.Named(body), edge, box, 2, 2);
+        dc.DrawRectangle(Glyphs.Named(body), edge, box);
         if (!front) dc.Pop();
         bool dark = !front || body is "#2B3238" or "#3A3F45";
         var ink = Glyphs.Named(dark ? "#FFFFFF" : "#1D2830");
@@ -155,7 +155,7 @@ public sealed class RackView(MainViewModel vm, Guid cabinet) : FrameworkElement
                     for (int i = 0; i < 4; i++) dc.DrawRectangle(null, new Pen(Glyphs.Named("#7A8691"), 1), new Rect(box.Right - 88 + i * 20, box.Bottom - U + 6, 17, 10));
                     break;
                 case DeviceType.Ups:
-                    dc.DrawRoundedRectangle(Glyphs.Named("#7FD1A0"), null, new Rect(box.Right - 60, box.Bottom - U + 5, 40, 12), 2, 2);
+                    dc.DrawRectangle(Glyphs.Named("#7FD1A0"), null, new Rect(box.Right - 60, box.Bottom - U + 5, 40, 12));
                     break;
                 case DeviceType.Pdu:
                     for (int i = 0; i < Math.Min(8, x.Model?[Param.Outlets] ?? 0); i++) dc.DrawEllipse(Glyphs.Named("#2B3238"), null, new(box.Right - 14 - i * 13, box.Bottom - U / 2 + 1), 4.5, 4.5);
@@ -164,7 +164,7 @@ public sealed class RackView(MainViewModel vm, Guid cabinet) : FrameworkElement
                     for (int i = 0; i < 3; i++) dc.DrawEllipse(null, new Pen(Glyphs.Named("#2B3238"), 1.5), new(box.Right - 16 - i * 22, box.Bottom - U / 2 + 1), 8, 8);
                     break;
                 case DeviceType.Organizer:
-                    for (int i = 0; i < 5; i++) dc.DrawRoundedRectangle(null, new Pen(Glyphs.Named("#8E99A1"), 1.5), new Rect(box.Right - 30 - i * 32, box.Bottom - U + 5, 20, 11), 3, 3);
+                    for (int i = 0; i < 5; i++) dc.DrawRectangle(null, new Pen(Glyphs.Named("#8E99A1"), 1.5), new Rect(box.Right - 30 - i * 32, box.Bottom - U + 5, 20, 11));
                     break;
             }
     }
@@ -230,11 +230,12 @@ public sealed class RackWindow : Window
     public RackWindow(Window owner, MainViewModel vm, Guid cabinet)
     {
         (Owner, Title, Width, Height, MinWidth, MinHeight) = (owner, vm.State.Devices[cabinet].Name, Math.Min(1500, SystemParameters.WorkArea.Width - 20), 780, 900, 480);
-        (WindowStartupLocation, ShowInTaskbar, FontFamily, FontSize, Background) = (WindowStartupLocation.CenterScreen, false, new("Segoe UI"), 13, (Brush)System.Windows.Application.Current.Resources["Panel"]);
+        this.Dress();
+        (WindowStartupLocation, ShowInTaskbar, Background) = (WindowStartupLocation.CenterScreen, false, (Brush)System.Windows.Application.Current.Resources["Panel"]);
         var view = new RackView(vm, cabinet) { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         var grid = new DataGrid { Height = 230, BorderThickness = new(1), BorderBrush = (Brush)System.Windows.Application.Current.Resources["Border"] };
         void Col(string header, string path, double width) => grid.Columns.Add(new DataGridTextColumn { Header = header, Width = width, Binding = new System.Windows.Data.Binding(path) { Mode = System.Windows.Data.BindingMode.OneWay } });
-        Col(Tr.T("Юниты"), "Units", 55); Col(Tr.T("Сторона"), "Side", 65); Col(Tr.T("Оборудование"), "X.Device.Name", 190); Col(Tr.T("Высота"), "Size", 55);
+        Col(Tr.T("Юниты"), "Units", 55); Col(Tr.T("Сторона"), "Side", 76); Col(Tr.T("Оборудование"), "X.Device.Name", 165); Col(Tr.T("Высота"), "Size", 60);
         var summary = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(0, 10, 0, 0) };
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(0, 8, 0, 0), Foreground = (Brush)System.Windows.Application.Current.Resources["Muted"] };
         var side = new StackPanel { Width = 370, Margin = new(12) };
@@ -372,8 +373,8 @@ public sealed class DiagramView : FrameworkElement
 
     private void Card(DrawingContext dc, double x, double y, string title, string note, string? ip, Brush color, IReadOnlyList<(string Port, Device D, bool Bad)> leaves)
     {
-        dc.DrawRoundedRectangle(Glyphs.Canvas, new Pen(color, 1.5), new Rect(x, y, Box, Head + leaves.Count * RowHeight), 4, 4);
-        dc.DrawRoundedRectangle(color is SolidColorBrush b ? Glyphs.Fill(b.Color.ToString()) : color, null, new Rect(x, y, Box, 22), 4, 4);
+        dc.DrawRectangle(Glyphs.Canvas, new Pen(color, 1.5), new Rect(x, y, Box, Head + leaves.Count * RowHeight));
+        dc.DrawRectangle(color is SolidColorBrush b ? Glyphs.Fill(b.Color.ToString()) : color, null, new Rect(x, y, Box, 22));
         dc.DrawText(Drawing.Text(title + (string.IsNullOrEmpty(ip) ? "" : $" · {ip}"), 12, Brushes.White, Box - 14, true), new(x + 7, y + 3));
         dc.DrawText(Drawing.Text(note, 10.5, Glyphs.Ink, Box - 14), new(x + 7, y + 28));
         for (int i = 0; i < leaves.Count; i++)
@@ -392,7 +393,7 @@ public sealed class DiagramView : FrameworkElement
         zoom.ValueChanged += (_, _) => view.LayoutTransform = new ScaleTransform(zoom.Value, zoom.Value);
         var status = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new(12, 0, 0, 0) };
         var save = new Button { Content = Tr.T("Сохранить PNG…") };
-        var window = new Window { Owner = owner, Title = Tr.T("Схема сети"), Width = 1200, Height = 740, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontFamily = new("Segoe UI"), FontSize = 13 };
+        var window = new Window { Owner = owner, Title = Tr.T("Схема сети"), Width = 1200, Height = 740, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false }.Dress();
         save.Click += (_, _) => Drawing.SavePng(window, view, Tr.F($"{vm.State.Name} — схема сети"), t => status.Text = t);
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new(12, 8, 12, 8), Children = { new TextBlock { Text = Tr.T("Масштаб"), VerticalAlignment = VerticalAlignment.Center }, zoom, save, status } };
         DockPanel.SetDock(bar, Dock.Top);

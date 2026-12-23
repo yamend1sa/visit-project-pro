@@ -435,9 +435,10 @@ internal sealed class Overlay(SceneArea area) : FrameworkElement
         var vm = area.Vm;
         if (area.Message is { Length: > 0 } message)
         {
-            var t = Drawing.Text(message, 15, Glyphs.Ink, Math.Max(100, ActualWidth - 80), true);
+            var t = Drawing.Text(message, 13, Glyphs.Muted, Math.Max(100, Math.Min(480, ActualWidth - 80)));
             t.MaxLineCount = 4;
-            dc.DrawText(t, new(40, ActualHeight / 2 - t.Height / 2));
+            t.TextAlignment = TextAlignment.Center;
+            dc.DrawText(t, new((ActualWidth - t.MaxTextWidth) / 2, ActualHeight / 2 - t.Height / 2));
             return;
         }
         if (area.Scene is not { } scene || area.Pose is not { } pose) return;
@@ -456,7 +457,7 @@ internal sealed class Overlay(SceneArea area) : FrameworkElement
             var box = new Rect(p.X, p.Y, t.Width + 4, t.Height);
             if (!must && taken.Any(box.IntersectsWith)) return;
             taken.Add(box);
-            dc.DrawRoundedRectangle(Glyphs.Halo, null, box, 2, 2);
+            dc.DrawRectangle(Glyphs.Halo, null, box);
             dc.DrawText(t, new(p.X + 2, p.Y));
         }
         var chosen = vm.Selection.Kind == SelectionKind.Device ? vm.Selection.Id : default;
@@ -492,14 +493,14 @@ internal sealed class Overlay(SceneArea area) : FrameworkElement
             foreach (var i in parts.Areas)
                 if (At(new((i.Min.X + i.Max.X) / 2, (i.Min.Y + i.Max.Y) / 2, i.Min.Z)) is { } c) Label(i.Name, new(c.X - 20, c.Y), 11, Glyphs.Muted);
         var hint = Drawing.Text(Tr.F($"{(light ? Tr.T("Облегчённый режим. ") : "")}Левая кнопка — поворот, правая — сдвиг, колесо — масштаб, двойной щелчок — приблизить объект"), 11, Glyphs.Muted, Math.Max(50, w - 20));
-        dc.DrawRoundedRectangle(Glyphs.Halo, null, new Rect(6, h - hint.Height - 8, hint.Width + 8, hint.Height + 4), 2, 2);
+        dc.DrawRectangle(Glyphs.Halo, null, new Rect(6, h - hint.Height - 8, hint.Width + 8, hint.Height + 4));
         dc.DrawText(hint, new(10, h - hint.Height - 6));
         double y = 8;
         foreach (var note in scene.Notes.Take(3))
         {
             var t = Drawing.Text(Tr.Text(note), 11, Glyphs.Tone("Warning"), Math.Max(50, w - 20));
             t.MaxLineCount = 2;
-            dc.DrawRoundedRectangle(Glyphs.Halo, null, new Rect(6, y - 1, t.Width + 8, t.Height + 2), 2, 2);
+            dc.DrawRectangle(Glyphs.Halo, null, new Rect(6, y - 1, t.Width + 8, t.Height + 2));
             dc.DrawText(t, new(10, y));
             y += t.Height + 4;
         }

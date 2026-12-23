@@ -17,15 +17,14 @@ public static partial class ReleaseCheck
         ("runtimepack.Microsoft.NETCore.App", ".NET 10 Runtime"), ("runtimepack.Microsoft.WindowsDesktop.App", ".NET 10 Runtime"),
         ("Microsoft.Data.Sqlite", "Microsoft.Data.Sqlite"), ("CommunityToolkit.Mvvm", "CommunityToolkit.Mvvm"),
         ("SQLitePCLRaw", "SQLitePCLRaw"), ("SQLite/", "SQLite "), ("SourceGear.sqlite3", "SQLite "),
-        ("bblanchon.PDFium", "bblanchon.PDFium"), ("ACadSharp", "ACadSharp"), ("PDFsharp", "PDFsharp"), ("Whisper.net", "Whisper.net"), ("Microsoft.Extensions.", "Microsoft.Extensions."),
+        ("bblanchon.PDFium", "bblanchon.PDFium"), ("ACadSharp", "ACadSharp"), ("PDFsharp", "PDFsharp"), ("Microsoft.Extensions.", "Microsoft.Extensions."),
     ];
 
     /// <summary>Файлы публикации и список лицензий: у каждого файла есть пакет, у каждого пакета — строка лицензии, лишних строк нет.</summary>
     public static IReadOnlyList<string> Licensed(string publish, string noticesFile)
     {
         var problems = new List<string>();
-        string notices = File.ReadAllText(noticesFile);
-        string list = notices[..notices.IndexOf("Модель и движок помощника", StringComparison.Ordinal)];
+        string list = File.ReadAllText(noticesFile);
         var deps = JsonNode.Parse(File.ReadAllText(Path.Combine(publish, "VisitProjectPro.deps.json")))!;
         var types = deps["libraries"]!.AsObject().ToDictionary(l => l.Key, l => (string)l.Value!["type"]!);
         var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -46,10 +45,7 @@ public static partial class ReleaseCheck
             bool own = name.StartsWith("Visit", StringComparison.Ordinal) || name == "createdump.exe" && known.Contains("coreclr.dll");
             // Переводы библиотек среды .NET лежат в папке языка рядом с самими библиотеками.
             bool translation = name.EndsWith(".resources.dll", StringComparison.Ordinal) && known.Contains(name.Replace(".resources.dll", ".dll"));
-            // Пакет Whisper.net.Runtime копирует свои файлы мимо deps.json.
-            bool speech = relative.StartsWith("runtimes/win-x64/", StringComparison.Ordinal) && (name.Contains("whisper", StringComparison.Ordinal) || name.StartsWith("ggml", StringComparison.Ordinal));
-            if (speech && !list.Contains("whisper.cpp и ggml", StringComparison.Ordinal)) problems.Add("в списке лицензий нет «whisper.cpp и ggml»");
-            if (!own && !known.Contains(name) && !translation && !speech) problems.Add($"файл {relative} не относится ни к одному пакету");
+            if (!own && !known.Contains(name) && !translation) problems.Add($"файл {relative} не относится ни к одному пакету");
         }
         return problems;
     }

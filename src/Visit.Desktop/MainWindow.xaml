@@ -1,149 +1,107 @@
 <Window x:Class="Visit.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Visit.Desktop"
-        Title="{Binding Title}" Width="1360" Height="840" MinWidth="980" MinHeight="600" Icon="app.ico"
-        FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen" Background="{DynamicResource Panel}">
+        Title="{Binding Title}" Width="1360" Height="840" MinWidth="980" MinHeight="600" Icon="app.ico" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        FontFamily="{x:Static l:Ui.Font}" FontSize="12" WindowStartupLocation="CenterScreen" Background="{DynamicResource Panel}">
+  <!-- Заголовок окна нарисован программой: в нём кнопка со всеми командами, частые команды и кнопки окна. -->
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="32" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" /></WindowChrome.WindowChrome>
   <Window.Resources>
     <Style x:Key="Num" TargetType="TextBlock"><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <Style x:Key="InCell" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}"><Setter Property="Margin" Value="7,0" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
     <DataTemplate DataType="{x:Type l:GroupProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{Binding Title, Mode=OneWay}" />
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap" Text="{Binding Content, Mode=OneWay}" />
+        <TextBlock Margin="0,0,0,4" TextWrapping="Wrap" Text="{Binding Content, Mode=OneWay}" />
         <TextBlock Style="{StaticResource Caption}" Text="{Binding Inner, Mode=OneWay}" Visibility="{Binding HasDevices, Mode=OneWay, Converter={StaticResource Vis}}" />
-        <WrapPanel Margin="0,12,0,0">
-          <Button Content="{l:T 'Копировать'}" Click="OnCopy" Margin="0,0,4,4" /><Button Content="{l:T 'Вырезать'}" Click="OnCut" Margin="0,0,4,4" />
-          <Button Content="{l:T 'Повторить рядом'}" Click="OnDuplicate" Margin="0,0,4,4" /><Button Content="{l:T 'Удалить'}" Click="OnDelete" Margin="0,0,4,4" />
-        </WrapPanel>
+        <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Копировать'}" Click="OnCopy" Margin="0,0,4,4" /><Button Content="{l:T 'Вырезать'}" Click="OnCut" Margin="0,0,4,4" /><Button Content="{l:T 'Повторить рядом'}" Click="OnDuplicate" Margin="0,0,4,4" /><Button Content="{l:T 'Удалить'}" Click="OnDelete" Margin="0,0,4,4" /></WrapPanel>
         <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Группу можно перетащить на плане. Перемещение и удаление отменяются одним нажатием Ctrl+Z.'}" />
-      </StackPanel>
+      </l:Pairs>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:DeviceProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{Binding TypeName, Mode=OneWay}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Название'}" />
-        <TextBox Text="{Binding Name}" />
-<TextBlock Style="{StaticResource Caption}" Text="{l:T 'Система'}" />
-        <ComboBox ItemsSource="{Binding SystemsList, Mode=OneWay}" SelectedValue="{Binding OwnSystem}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'X, м'}" />
-        <TextBox Text="{Binding X, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Y, м'}" />
-        <TextBox Text="{Binding Y, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Высота установки, м'}" />
-        <TextBox Text="{Binding Z, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Поворот, °'}" />
-        <TextBox Text="{Binding Rotation, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{Binding Slack, Mode=OneWay}" />
-        <Expander Header="{l:T 'Модель'}" IsExpanded="True" Margin="0,10,0,0"><StackPanel>
-          <TextBlock Margin="0,6,0,6" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding ModelTitle, Mode=OneWay}" />
-          <Image Height="80" HorizontalAlignment="Left" Margin="0,0,0,6" Source="{Binding Photo, Mode=OneWay}" Visibility="{Binding HasPhoto, Mode=OneWay, Converter={StaticResource Vis}}" />
-          <WrapPanel><Button Content="{l:T 'Выбрать…'}" Click="OnPickModel" Margin="0,0,3,3" /><Button Content="{l:T 'Характеристики…'}" Click="OnEditModel" IsEnabled="{Binding HasModel, Mode=OneWay}" Margin="0,0,3,3" /><Button Content="{l:T 'Подобрать камеру…'}" Click="OnPickCamera" Margin="0,0,3,3" Visibility="{Binding IsCamera, Mode=OneWay, Converter={StaticResource Vis}}" /><Button Content="{l:T 'Открыть шкаф…'}" Click="OnRack" Margin="0,0,3,3" Visibility="{Binding IsCabinet, Mode=OneWay, Converter={StaticResource Vis}}" /></WrapPanel>
-          <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource Warning}" Text="{Binding Missing, Mode=OneWay}" Visibility="{Binding HasMissing, Mode=OneWay, Converter={StaticResource Vis}}" />
-          <StackPanel Visibility="{Binding IsCabinet, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{Binding Contents, Mode=OneWay}" /></StackPanel>
-          <StackPanel Visibility="{Binding IsCamera, Mode=OneWay, Converter={StaticResource Vis}}">
-            <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Наклон вниз, °'}" /><TextBox Text="{Binding Tilt, Converter={StaticResource Number}}" />
-            <StackPanel Visibility="{Binding HasZoom, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{Binding FocalCaption, Mode=OneWay}" /><TextBox Text="{Binding Focal, Converter={StaticResource Number}}" /></StackPanel>
-            <TextBlock Style="{StaticResource Caption}" Text="{Binding ViewText, Mode=OneWay}" />
-          </StackPanel>
-        </StackPanel></Expander>
-        <Expander Header="{l:T 'Шкаф'}" IsExpanded="True" Margin="0,8,0,0" Visibility="{Binding FitsRack, Mode=OneWay, Converter={StaticResource Vis}}"><StackPanel>
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Шкаф'}" /><ComboBox ItemsSource="{Binding Cabinets, Mode=OneWay}" SelectedValue="{Binding CabinetId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <StackPanel Visibility="{Binding InCabinet, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{l:T 'Нижний юнит (пусто — не размещено)'}" /><TextBox Text="{Binding RackU, Converter={StaticResource Number}}" /><CheckBox Margin="0,8,0,0" Content="{l:T 'Крепится сзади'}" IsChecked="{Binding RackRear}" /></StackPanel>
-          <StackPanel Visibility="{Binding HasRule, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{l:T 'Запас на конце линии'}" /><ComboBox ItemsSource="{Binding Rules, Mode=OneTime}" SelectedValue="{Binding Rule}" SelectedValuePath="Value" DisplayMemberPath="Text" /></StackPanel>
-        </StackPanel></Expander>
-        <Expander Header="{l:T 'Сеть и питание'}" IsExpanded="True" Margin="0,8,0,0" Visibility="{Binding HasNetwork, Mode=OneWay, Converter={StaticResource Vis}}"><StackPanel>
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'IP-адрес'}" /><TextBox Text="{Binding Ip}" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Сеть'}" /><ComboBox ItemsSource="{Binding Networks, Mode=OneWay}" SelectedValue="{Binding NetworkId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Название'}" /><TextBox Text="{Binding Name}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Система'}" /><ComboBox ItemsSource="{Binding SystemsList, Mode=OneWay}" SelectedValue="{Binding OwnSystem}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'X, м'}" /><TextBox Text="{Binding X, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Y, м'}" /><TextBox Text="{Binding Y, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Высота, м'}" ToolTip="{l:T 'Высота установки, м'}" /><TextBox Text="{Binding Z, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Поворот, °'}" /><TextBox Text="{Binding Rotation, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас на конце линии'}" /><TextBlock Style="{StaticResource Value}" Text="{Binding Slack, Mode=OneWay}" />
+        <Expander Header="{l:T 'Модель'}" IsExpanded="True"><l:Pairs>
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Модель'}" /><TextBlock Style="{StaticResource Value}" Text="{Binding ModelTitle, Mode=OneWay}" />
+          <Image Height="80" HorizontalAlignment="Left" Margin="0,8,0,2" Source="{Binding Photo, Mode=OneWay}" Visibility="{Binding HasPhoto, Mode=OneWay, Converter={StaticResource Vis}}" />
+          <l:Pairs Visibility="{Binding IsCamera, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Наклон вниз, °'}" /><TextBox Text="{Binding Tilt, Converter={StaticResource Number}}" /><l:Pairs Visibility="{Binding HasZoom, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{Binding FocalCaption, Mode=OneWay}" /><TextBox Text="{Binding Focal, Converter={StaticResource Number}}" /></l:Pairs><TextBlock Style="{StaticResource Caption}" Text="{Binding ViewText, Mode=OneWay}" /></l:Pairs>
+          <TextBlock Style="{StaticResource Caption}" Text="{Binding Contents, Mode=OneWay}" Visibility="{Binding IsCabinet, Mode=OneWay, Converter={StaticResource Vis}}" />
+          <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{DynamicResource Warning}" Text="{Binding Missing, Mode=OneWay}" Visibility="{Binding HasMissing, Mode=OneWay, Converter={StaticResource Vis}}" />
+          <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Выбрать…'}" Click="OnPickModel" Margin="0,0,4,4" /><Button Content="{l:T 'Характеристики…'}" Click="OnEditModel" Margin="0,0,4,4" IsEnabled="{Binding HasModel, Mode=OneWay}" /><Button Content="{l:T 'Подобрать камеру…'}" Click="OnPickCamera" Margin="0,0,4,4" Visibility="{Binding IsCamera, Mode=OneWay, Converter={StaticResource Vis}}" /><Button Content="{l:T 'Открыть шкаф…'}" Click="OnRack" Margin="0,0,4,4" Visibility="{Binding IsCabinet, Mode=OneWay, Converter={StaticResource Vis}}" /></WrapPanel>
+        </l:Pairs></Expander>
+        <Expander Header="{l:T 'Шкаф'}" IsExpanded="True" Visibility="{Binding FitsRack, Mode=OneWay, Converter={StaticResource Vis}}"><l:Pairs>
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Шкаф'}" /><ComboBox ItemsSource="{Binding Cabinets, Mode=OneWay}" SelectedValue="{Binding CabinetId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+          <l:Pairs Visibility="{Binding InCabinet, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Нижний юнит'}" /><TextBox Text="{Binding RackU, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'не размещено'}" /><TextBlock Style="{StaticResource Name}" Text="{l:T 'Крепится сзади'}" /><CheckBox Style="{StaticResource InCell}" IsChecked="{Binding RackRear}" /></l:Pairs>
+          <l:Pairs Visibility="{Binding HasRule, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас на конце линии'}" /><ComboBox ItemsSource="{Binding Rules, Mode=OneTime}" SelectedValue="{Binding Rule}" SelectedValuePath="Value" DisplayMemberPath="Text" /></l:Pairs>
+        </l:Pairs></Expander>
+        <Expander Header="{l:T 'Сеть и питание'}" IsExpanded="True" Visibility="{Binding HasNetwork, Mode=OneWay, Converter={StaticResource Vis}}"><l:Pairs>
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'IP-адрес'}" /><TextBox Text="{Binding Ip}" />
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Сеть'}" /><ComboBox ItemsSource="{Binding Networks, Mode=OneWay}" SelectedValue="{Binding NetworkId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+          <l:Pairs Visibility="{Binding IsFeeder, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Порты, занятые вне проекта'}" /><TextBox Text="{Binding Busy}" ToolTip="{l:T 'Например: 1, 2, 10-16'}" /></l:Pairs>
+          <l:Pairs Visibility="{Binding HasOtherLoad, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{Binding OtherCaption, Mode=OneWay}" /><TextBox Text="{Binding OtherLoad, Converter={StaticResource Number}}" /></l:Pairs>
+          <l:Pairs Visibility="{Binding CanUseUps, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Питание'}" /><ComboBox ItemsSource="{Binding UpsList, Mode=OneWay}" SelectedValue="{Binding UpsId}" SelectedValuePath="Value" DisplayMemberPath="Text" /></l:Pairs>
+          <l:Pairs Visibility="{Binding IsUps, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Нужное время работы, ч'}" /><TextBox Text="{Binding TargetHours, Converter={StaticResource Number}}" /><TextBlock Style="{StaticResource Name}" Text="{l:T 'Аккумулятор'}" /><DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="…" ToolTip="{l:T 'Выбрать модель'}" AutomationProperties.Name="{l:T 'Выбрать модель'}" Click="OnPickBattery" /><TextBlock Style="{StaticResource Value}" Text="{Binding Battery, Mode=OneWay}" /></DockPanel><TextBlock Style="{StaticResource Name}" Text="{l:T 'Число аккумуляторов'}" /><TextBox Text="{Binding BatteryCount, Converter={StaticResource Number}}" /><TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding UpsText, Mode=OneWay}" /></l:Pairs>
           <TextBlock Style="{StaticResource Caption}" Text="{Binding Trace, Mode=OneWay}" />
-          <StackPanel Visibility="{Binding IsFeeder, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{l:T 'Порты, занятые вне проекта'}" /><TextBox Text="{Binding Busy}" ToolTip="{l:T 'Например: 1, 2, 10-16'}" /></StackPanel>
-          <StackPanel Visibility="{Binding HasOtherLoad, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{Binding OtherCaption, Mode=OneWay}" /><TextBox Text="{Binding OtherLoad, Converter={StaticResource Number}}" /></StackPanel>
           <TextBlock Style="{StaticResource Caption}" Text="{Binding PoeText, Mode=OneWay}" />
-          <StackPanel Visibility="{Binding CanUseUps, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{l:T 'Питание'}" /><ComboBox ItemsSource="{Binding UpsList, Mode=OneWay}" SelectedValue="{Binding UpsId}" SelectedValuePath="Value" DisplayMemberPath="Text" /></StackPanel>
-          <StackPanel Visibility="{Binding IsUps, Mode=OneWay, Converter={StaticResource Vis}}">
-            <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Нужное время работы, ч'}" /><TextBox Text="{Binding TargetHours, Converter={StaticResource Number}}" />
-            <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Аккумулятор'}" /><DockPanel><Button DockPanel.Dock="Right" Content="…" ToolTip="{l:T 'Выбрать модель'}" Click="OnPickBattery" Margin="4,0,0,0" /><TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Battery, Mode=OneWay}" /></DockPanel>
-            <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Число аккумуляторов'}" /><TextBox Text="{Binding BatteryCount, Converter={StaticResource Number}}" />
-            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding UpsText, Mode=OneWay}" />
-          </StackPanel>
-        </StackPanel></Expander>
-        <Expander Header="{l:T 'Учёт и работы'}" IsExpanded="True" Margin="0,8,0,0"><StackPanel>
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Источник поставки'}" /><ComboBox ItemsSource="{Binding Supplies, Mode=OneTime}" SelectedValue="{Binding Supply}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Состояние'}" /><ComboBox ItemsSource="{Binding Conditions, Mode=OneTime}" SelectedValue="{Binding Condition}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Работа'}" /><ComboBox ItemsSource="{Binding Works, Mode=OneTime}" SelectedValue="{Binding Work}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Место'}" /><TextBox Text="{Binding Place}" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Идентификатор заказчика'}" /><TextBox Text="{Binding ExternalId}" />
+        </l:Pairs></Expander>
+        <Expander Header="{l:T 'Учёт и работы'}" IsExpanded="True"><l:Pairs>
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Источник поставки'}" /><ComboBox ItemsSource="{Binding Supplies, Mode=OneTime}" SelectedValue="{Binding Supply}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Состояние'}" /><ComboBox ItemsSource="{Binding Conditions, Mode=OneTime}" SelectedValue="{Binding Condition}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Работа'}" /><ComboBox ItemsSource="{Binding Works, Mode=OneTime}" SelectedValue="{Binding Work}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Место'}" /><TextBox Text="{Binding Place}" />
+          <TextBlock Style="{StaticResource Name}" Text="{l:T 'Идентификатор заказчика'}" /><TextBox Text="{Binding ExternalId}" />
           <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding ReplaceText, Mode=OneWay}" Visibility="{Binding HasReplace, Mode=OneWay, Converter={StaticResource Vis}}" />
-          <Button Content="{l:T 'Оформить замену…'}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnReplaceDevice" Visibility="{Binding CanReplace, Mode=OneWay, Converter={StaticResource Vis}}" />
-          <Button Content="{l:T 'Условия работ…'}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnConditions" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" />
-        </StackPanel></Expander>
-      </StackPanel>
+          <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Оформить замену…'}" Click="OnReplaceDevice" Margin="0,0,4,4" Visibility="{Binding CanReplace, Mode=OneWay, Converter={StaticResource Vis}}" /><Button Content="{l:T 'Условия работ…'}" Click="OnConditions" Margin="0,0,4,4" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" /></WrapPanel>
+        </l:Pairs></Expander>
+      </l:Pairs>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:NodeProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{l:T 'Узел трассы'}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'X, м'}" />
-        <TextBox Text="{Binding X, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Y, м'}" />
-        <TextBox Text="{Binding Y, Converter={StaticResource Number}}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Высота, м'}" />
-        <TextBox Text="{Binding Z, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'X, м'}" /><TextBox Text="{Binding X, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Y, м'}" /><TextBox Text="{Binding Y, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Высота, м'}" /><TextBox Text="{Binding Z, Converter={StaticResource Number}}" />
+        <l:Pairs x:Name="shaft"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Длина перехода, м'}" /><TextBox Text="{Binding ShaftLength, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'по отметкам этажей'}" /><TextBlock Style="{StaticResource Caption}" Text="{Binding ShaftText, Mode=OneWay}" /></l:Pairs>
         <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Соседние участки станут наклонными, если их концы окажутся на разной высоте.'}" />
-        <StackPanel x:Name="shaft">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Длина перехода, м (пусто — по отметкам этажей)'}" />
-          <TextBox Text="{Binding ShaftLength, Converter={StaticResource Number}}" />
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding ShaftText, Mode=OneWay}" />
-        </StackPanel>
-      </StackPanel>
-      <DataTemplate.Triggers><DataTrigger Binding="{Binding IsShaft, Mode=OneWay}" Value="False"><Setter TargetName="shaft" Property="Visibility" Value="Collapsed" /></DataTrigger></DataTemplate.Triggers>
+      </l:Pairs>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsShaft, Mode=OneWay}" Value="False"><Setter TargetName="shaft" Property="Visibility" Value="Collapsed" /></DataTrigger>
+      </DataTemplate.Triggers>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:SegmentProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{Binding Kind, Mode=OneWay}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Длина по плану, м'}" />
-        <TextBox Text="{Binding PlanLength, Converter={StaticResource Number}}" IsEnabled="{Binding IsHorizontal, Mode=OneWay}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Высота прокладки, м'}" />
-        <TextBox Text="{Binding Height, Converter={StaticResource Number}}" IsEnabled="{Binding IsHorizontal, Mode=OneWay}" />
-        <CheckBox Margin="0,12,0,4" Content="{l:T 'Общий лоток'}" IsChecked="{Binding IsTray}" />
-        <StackPanel x:Name="tray">
-          <ComboBox ItemsSource="{Binding TrayTypes, Mode=OneWay}" SelectedValue="{Binding TrayTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding Fill, Mode=OneWay}" />
-          <CheckBox Margin="0,8,0,4" Content="{l:T 'Уже есть на объекте'}" ToolTip="{l:T 'Не закупается и не монтируется'}" IsChecked="{Binding IsExisting}" />
-        </StackPanel>
-        <CheckBox Margin="0,4" Content="{l:T 'Закрепить положение'}" IsChecked="{Binding IsPinned}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Длина по плану, м'}" /><TextBox Text="{Binding PlanLength, Converter={StaticResource Number}}" IsEnabled="{Binding IsHorizontal, Mode=OneWay}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Высота прокладки, м'}" /><TextBox Text="{Binding Height, Converter={StaticResource Number}}" IsEnabled="{Binding IsHorizontal, Mode=OneWay}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Закрепить положение'}" /><CheckBox Style="{StaticResource InCell}" IsChecked="{Binding IsPinned}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Общий лоток'}" /><CheckBox Style="{StaticResource InCell}" IsChecked="{Binding IsTray}" />
+        <l:Pairs x:Name="tray"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Тип лотка'}" /><ComboBox ItemsSource="{Binding TrayTypes, Mode=OneWay}" SelectedValue="{Binding TrayTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" /><TextBlock Style="{StaticResource Name}" Text="{l:T 'Уже есть на объекте'}" /><CheckBox Style="{StaticResource InCell}" IsChecked="{Binding IsExisting}" ToolTip="{l:T 'Не закупается и не монтируется'}" /><TextBlock Style="{StaticResource Caption}" Text="{Binding Fill, Mode=OneWay}" /></l:Pairs>
         <TextBlock Style="{StaticResource Caption}" Text="{Binding Length, Mode=OneWay}" />
         <TextBlock Style="{StaticResource Caption}" Text="{Binding Lines, Mode=OneWay}" />
-        <Button Content="{l:T 'Условия работ…'}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnConditions" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" />
-      </StackPanel>
-      <DataTemplate.Triggers><DataTrigger Binding="{Binding IsTray, Mode=OneWay}" Value="False"><Setter TargetName="tray" Property="Visibility" Value="Collapsed" /></DataTrigger></DataTemplate.Triggers>
+        <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Условия работ…'}" Click="OnConditions" Margin="0,0,4,4" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" /></WrapPanel>
+      </l:Pairs>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsTray, Mode=OneWay}" Value="False"><Setter TargetName="tray" Property="Visibility" Value="Collapsed" /></DataTrigger>
+      </DataTemplate.Triggers>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:PlanObjectProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{Binding Kind, Mode=OneWay}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Название'}" />
-        <TextBox Text="{Binding Name}" />
-        <StackPanel x:Name="width"><TextBlock Style="{StaticResource Caption}" Text="{Binding WidthName, Mode=OneWay}" />
-        <TextBox Text="{Binding Width, Converter={StaticResource Number}}" IsEnabled="{Binding Resizable, Mode=OneWay}" /></StackPanel>
-        <StackPanel x:Name="depth">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Глубина, м'}" />
-          <TextBox Text="{Binding Depth, Converter={StaticResource Number}}" />
-        </StackPanel>
-        <TextBlock Style="{StaticResource Caption}" Text="{Binding HeightName, Mode=OneWay}" />
-        <TextBox Text="{Binding Height, Converter={StaticResource Number}}" />
-        <StackPanel x:Name="size">
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding SizeName, Mode=OneWay}" />
-          <TextBox Text="{Binding Size, Converter={StaticResource Number}}" />
-        </StackPanel>
-        <TextBlock Margin="0,12,0,0" FontWeight="SemiBold" Text="{Binding Area, Mode=OneWay}" />
-        <StackPanel Visibility="{Binding IsZone, Mode=OneWay, Converter={StaticResource Vis}}">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Назначение'}" /><ComboBox ItemsSource="{Binding Purposes, Mode=OneTime}" SelectedValue="{Binding Purpose}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <CheckBox Margin="0,10,0,0" Content="{l:T 'Без освещения'}" IsChecked="{Binding Dark}" />
-          <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="{Binding ZoneText, Mode=OneWay}" />
-          <Button Content="{l:T 'Расставить камеры…'}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnLayout" />
-        </StackPanel>
-        <StackPanel Visibility="{Binding IsPoint, Mode=OneWay, Converter={StaticResource Vis}}">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Измеренный уровень, дБм (пусто — оценка)'}" /><TextBox Text="{Binding Measured, Converter={StaticResource Number}}" />
-          <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="{Binding WifiText, Mode=OneWay}" />
-        </StackPanel>
-        <Button Content="{l:T 'Условия работ…'}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnConditions" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" />
-      </StackPanel>
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Название'}" /><TextBox Text="{Binding Name}" />
+        <l:Pairs x:Name="width"><TextBlock Style="{StaticResource Name}" Text="{Binding WidthName, Mode=OneWay}" /><TextBox Text="{Binding Width, Converter={StaticResource Number}}" IsEnabled="{Binding Resizable, Mode=OneWay}" /></l:Pairs>
+        <l:Pairs x:Name="depth"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Глубина, м'}" /><TextBox Text="{Binding Depth, Converter={StaticResource Number}}" /></l:Pairs>
+        <TextBlock Style="{StaticResource Name}" Text="{Binding HeightName, Mode=OneWay}" /><TextBox Text="{Binding Height, Converter={StaticResource Number}}" />
+        <l:Pairs x:Name="size"><TextBlock Style="{StaticResource Name}" Text="{Binding SizeName, Mode=OneWay}" /><TextBox Text="{Binding Size, Converter={StaticResource Number}}" /></l:Pairs>
+        <l:Pairs Visibility="{Binding IsZone, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Назначение'}" /><ComboBox ItemsSource="{Binding Purposes, Mode=OneTime}" SelectedValue="{Binding Purpose}" SelectedValuePath="Value" DisplayMemberPath="Text" /><TextBlock Style="{StaticResource Name}" Text="{l:T 'Без освещения'}" /><CheckBox Style="{StaticResource InCell}" IsChecked="{Binding Dark}" /><TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding ZoneText, Mode=OneWay}" /><WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Расставить камеры…'}" Click="OnLayout" Margin="0,0,4,4" /></WrapPanel></l:Pairs>
+        <l:Pairs Visibility="{Binding IsPoint, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Измеренный уровень, дБм'}" /><TextBox Text="{Binding Measured, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'расчёт'}" /><TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding WifiText, Mode=OneWay}" /></l:Pairs>
+        <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Area, Mode=OneWay}" />
+        <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Условия работ…'}" Click="OnConditions" Margin="0,0,4,4" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" /></WrapPanel>
+      </l:Pairs>
       <DataTemplate.Triggers>
         <DataTrigger Binding="{Binding IsPoint, Mode=OneWay}" Value="True"><Setter TargetName="width" Property="Visibility" Value="Collapsed" /></DataTrigger>
         <DataTrigger Binding="{Binding HasDepth, Mode=OneWay}" Value="False"><Setter TargetName="depth" Property="Visibility" Value="Collapsed" /></DataTrigger>
@@ -151,49 +109,30 @@
       </DataTemplate.Triggers>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:CheckProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{l:T 'Контрольный размер'}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Известный размер, м'}" />
-        <TextBox Text="{Binding Known, Converter={StaticResource Number}}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Известный размер, м'}" /><TextBox Text="{Binding Known, Converter={StaticResource Number}}" />
         <TextBlock Style="{StaticResource Caption}" Text="{Binding Result, Mode=OneWay}" />
         <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Размер служит для сверки и масштаб не меняет. Удалить — клавиша Delete.'}" />
-      </StackPanel>
+      </l:Pairs>
     </DataTemplate>
     <DataTemplate DataType="{x:Type l:LineProperties}">
-      <StackPanel>
+      <l:Pairs>
         <TextBlock Style="{StaticResource Header}" Text="{Binding Route, Mode=OneWay}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Маркировка'}" />
-        <TextBox Text="{Binding Name}" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Кабель'}" />
-        <ComboBox ItemsSource="{Binding CableTypes, Mode=OneWay}" SelectedValue="{Binding CableTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-<StackPanel Visibility="{Binding IsNetwork, Mode=OneWay, Converter={StaticResource Vis}}">
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding FromCaption, Mode=OneWay}" /><ComboBox ItemsSource="{Binding FromPorts, Mode=OneWay}" SelectedValue="{Binding FromPort}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding ToCaption, Mode=OneWay}" /><ComboBox ItemsSource="{Binding ToPorts, Mode=OneWay}" SelectedValue="{Binding ToPort}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-          <TextBlock Style="{StaticResource Caption}" Text="{Binding Trace, Mode=OneWay}" />
-        </StackPanel>
-        <StackPanel Visibility="{Binding IsFiber, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{Binding Sfp, Mode=OneWay}" /><Button Content="{l:T 'Выбрать SFP…'}" HorizontalAlignment="Left" Click="OnPickSfp" /></StackPanel>
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Система'}" />
-        <ComboBox ItemsSource="{Binding SystemsList, Mode=OneWay}" SelectedValue="{Binding OwnSystem}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Режим запаса'}" />
-        <ComboBox ItemsSource="{Binding Modes, Mode=OneTime}" SelectedValue="{Binding Mode}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <StackPanel x:Name="percent">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Процент (пусто — как в проекте)'}" />
-          <TextBox Text="{Binding Percent, Converter={StaticResource Number}}" />
-        </StackPanel>
-        <StackPanel x:Name="ends">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Запас в начале, м (пусто — по устройству)'}" />
-          <TextBox Text="{Binding EndA, Converter={StaticResource Number}}" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Запас в конце, м (пусто — по устройству)'}" />
-          <TextBox Text="{Binding EndB, Converter={StaticResource Number}}" />
-        </StackPanel>
-        <StackPanel x:Name="own">
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Запас линии, м'}" />
-          <TextBox Text="{Binding Own, Converter={StaticResource Number}}" />
-        </StackPanel>
-        <TextBlock Margin="0,12,0,0" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Formula, Mode=OneWay}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Маркировка'}" /><TextBox Text="{Binding Name}" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Кабель'}" /><ComboBox ItemsSource="{Binding CableTypes, Mode=OneWay}" SelectedValue="{Binding CableTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Система'}" /><ComboBox ItemsSource="{Binding SystemsList, Mode=OneWay}" SelectedValue="{Binding OwnSystem}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+        <l:Pairs Visibility="{Binding IsNetwork, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Name}" Text="{Binding FromCaption, Mode=OneWay}" /><ComboBox ItemsSource="{Binding FromPorts, Mode=OneWay}" SelectedValue="{Binding FromPort}" SelectedValuePath="Value" DisplayMemberPath="Text" /><TextBlock Style="{StaticResource Name}" Text="{Binding ToCaption, Mode=OneWay}" /><ComboBox ItemsSource="{Binding ToPorts, Mode=OneWay}" SelectedValue="{Binding ToPort}" SelectedValuePath="Value" DisplayMemberPath="Text" /></l:Pairs>
+        <TextBlock Style="{StaticResource Name}" Text="{l:T 'Режим запаса'}" /><ComboBox ItemsSource="{Binding Modes, Mode=OneTime}" SelectedValue="{Binding Mode}" SelectedValuePath="Value" DisplayMemberPath="Text" />
+        <l:Pairs x:Name="percent"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас, %'}" /><TextBox Text="{Binding Percent, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'как в проекте'}" /></l:Pairs>
+        <l:Pairs x:Name="ends"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас в начале, м'}" /><TextBox Text="{Binding EndA, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'по устройству'}" /><TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас в конце, м'}" /><TextBox Text="{Binding EndB, Converter={StaticResource Number}}" l:Paint.Hint="{l:T 'по устройству'}" /></l:Pairs>
+        <l:Pairs x:Name="own"><TextBlock Style="{StaticResource Name}" Text="{l:T 'Запас линии, м'}" /><TextBox Text="{Binding Own, Converter={StaticResource Number}}" /></l:Pairs>
+        <TextBlock Margin="0,8,0,0" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Formula, Mode=OneWay}" />
         <TextBlock Style="{StaticResource Caption}" Text="{Binding LimitText, Mode=OneWay}" />
-        <Button Content="{l:T 'Условия работ…'}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnConditions" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" />
-      </StackPanel>
+        <TextBlock Style="{StaticResource Caption}" Text="{Binding Trace, Mode=OneWay}" Visibility="{Binding IsNetwork, Mode=OneWay, Converter={StaticResource Vis}}" />
+        <l:Pairs Visibility="{Binding IsFiber, Mode=OneWay, Converter={StaticResource Vis}}"><TextBlock Style="{StaticResource Caption}" Text="{Binding Sfp, Mode=OneWay}" /><WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Выбрать SFP…'}" Click="OnPickSfp" Margin="0,0,4,4" /></WrapPanel></l:Pairs>
+        <WrapPanel Margin="0,8,0,4"><Button Content="{l:T 'Условия работ…'}" Click="OnConditions" Margin="0,0,4,4" ToolTip="{l:T 'Высота, материал стен, смена и другие надбавки сметы'}" /></WrapPanel>
+      </l:Pairs>
       <DataTemplate.Triggers>
         <DataTrigger Binding="{Binding UsesPercent, Mode=OneWay}" Value="False"><Setter TargetName="percent" Property="Visibility" Value="Collapsed" /></DataTrigger>
         <DataTrigger Binding="{Binding UsesEnds, Mode=OneWay}" Value="False"><Setter TargetName="ends" Property="Visibility" Value="Collapsed" /></DataTrigger>
@@ -202,8 +141,35 @@
     </DataTemplate>
   </Window.Resources>
 
-  <DockPanel>
-    <Menu x:Name="MainMenu" DockPanel.Dock="Top" Background="{DynamicResource Surface}" Padding="4,2">
+  <Border x:Name="Frame" BorderBrush="{DynamicResource Border}" BorderThickness="1"><DockPanel>
+    <Grid DockPanel.Dock="Top">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Height="32" Background="{DynamicResource Panel}"><Grid>
+          <TextBlock x:Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" Text="{Binding Title}" IsHitTestVisible="False" />
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+              <Button Style="{StaticResource CaptionButton}" Click="OnMinimize" AutomationProperties.Name="{l:T 'Свернуть'}" ToolTip="{l:T 'Свернуть'}"><l:Icon Kind="wmin" Size="10" /></Button>
+              <Button Style="{StaticResource CaptionButton}" Click="OnMaximize" AutomationProperties.Name="{l:T 'Развернуть или вернуть размер'}" ToolTip="{l:T 'Развернуть или вернуть размер'}"><l:Icon x:Name="SizeIcon" Kind="wmax" Size="10" /></Button>
+              <Button Style="{StaticResource CloseButton}" Click="OnExit" AutomationProperties.Name="{l:T 'Закрыть программу'}" ToolTip="{l:T 'Закрыть программу'}"><l:Icon Kind="wclose" Size="10" /></Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="54,0,0,0" WindowChrome.IsHitTestVisibleInChrome="True">
+              <Button Style="{StaticResource IconButton}" Click="OnNew" ToolTip="{l:T 'Новый проект (Ctrl+N)'}" AutomationProperties.Name="{l:T 'Новый проект'}"><l:Icon Kind="new" /></Button>
+              <Button Style="{StaticResource IconButton}" Click="OnOpen" ToolTip="{l:T 'Открыть (Ctrl+O)'}" AutomationProperties.Name="{l:T 'Открыть'}"><l:Icon Kind="open" /></Button>
+              <Button Style="{StaticResource IconButton}" Click="OnSave" ToolTip="{l:T 'Сохранить (Ctrl+S)'}" AutomationProperties.Name="{l:T 'Сохранить'}"><l:Icon Kind="save" /></Button>
+              <Button Style="{StaticResource IconButton}" Click="OnPrint" ToolTip="{l:T 'Печать (Ctrl+P)'}" AutomationProperties.Name="{l:T 'Печать'}"><l:Icon Kind="print" /></Button>
+              <Rectangle Width="1" Height="16" Margin="5,0,6,0" Fill="{DynamicResource Border}" />
+              <Button x:Name="UndoButton" Style="{StaticResource IconButton}" Click="OnUndo" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{l:T 'Отменить'}"><l:Icon Kind="undo" /></Button>
+              <Button x:Name="RedoButton" Style="{StaticResource IconButton}" Click="OnRedo" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{l:T 'Повторить'}"><l:Icon Kind="redo" /></Button>
+            </StackPanel>
+          </DockPanel>
+        </Grid></Border>
+        <l:Ribbon x:Name="MainRibbon" />
+      </DockPanel>
+      <!-- Кнопка программы занимает строки заголовка и вкладок. -->
+      <Menu x:Name="MainMenu" Width="46" Height="58" HorizontalAlignment="Left" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+        <Menu.ItemsPanel><ItemsPanelTemplate><Grid /></ItemsPanelTemplate></Menu.ItemsPanel>
+      <MenuItem Background="{DynamicResource Accent}" ToolTip="{l:T 'Все команды'}" AutomationProperties.Name="{l:T 'Все команды'}">
+      <MenuItem.Header><StackPanel Width="30"><Path HorizontalAlignment="Center" Data="M0,0 L5,0 L11,15 L17,0 L22,0 L13.5,21 L8.5,21 Z" Fill="{DynamicResource OnAccent}" /><Path HorizontalAlignment="Center" Margin="0,7,0,0" Data="M0,0 L3.5,4 L7,0 Z" Fill="{DynamicResource OnAccent}" /></StackPanel></MenuItem.Header>
       <MenuItem Header="{l:T '_Файл'}">
         <MenuItem Header="{l:T 'Новый проект'}" Tag="new" Click="OnNew" />
         <MenuItem Header="{l:T 'Открыть…'}" Tag="open" Click="OnOpen" />
@@ -234,11 +200,17 @@
         <MenuItem Header="{l:T 'Модель 3D или план'}" Tag="model" Click="OnToggleModel" />
         <MenuItem Header="{l:T 'Вид с камеры'}" Tag="camera" Click="OnCameraView" />
         <Separator />
+        <MenuItem x:Name="GridItem" Header="{l:T 'Сетка'}" Tag="grid" Click="OnGrid" />
+        <MenuItem x:Name="RulersItem" Header="{l:T 'Линейки'}" Tag="rulers" Click="OnRulers" />
+        <MenuItem x:Name="CrossItem" Header="{l:T 'Перекрестие'}" Click="OnCross" />
+        <MenuItem x:Name="OrthoItem" Header="{l:T 'Орто: только по горизонтали и вертикали'}" Tag="ortho" Click="OnOrtho" />
+        <MenuItem x:Name="SheetItem" Header="{l:T 'Тёмный чертёж в тёмной теме'}" ToolTip="{l:T 'План показан светлыми линиями на тёмном поле, фотография — как есть. Файл и печать не меняются.'}" Click="OnDarkSheet" />
+        <Separator />
         <MenuItem x:Name="LightItem" Header="{l:T 'Светлая тема'}" Click="OnLightTheme" />
         <MenuItem x:Name="DarkItem" Header="{l:T 'Тёмная тема'}" Click="OnDarkTheme" />
         <MenuItem x:Name="LanguageMenu" Header="{l:T 'Язык (Language)'}" />
         <Separator />
-        <MenuItem x:Name="LeftItem" Header="{l:T 'Левая панель: инструменты и каталог'}" Tag="leftPanel" Click="OnLeftPanel" />
+        <MenuItem x:Name="LeftItem" Header="{l:T 'Левая панель: слои и каталог'}" Tag="leftPanel" Click="OnLeftPanel" />
         <MenuItem x:Name="RightItem" Header="{l:T 'Правая панель: свойства'}" Tag="rightPanel" Click="OnRightPanel" />
         <MenuItem x:Name="BottomItem" Header="{l:T 'Нижняя панель: таблицы и итоги'}" Tag="bottomPanel" Click="OnBottomPanel" />
         <MenuItem Header="{l:T 'Развернуть таблицу или вернуть план'}" Tag="wide" Click="OnWideTable" />
@@ -259,6 +231,7 @@
         <MenuItem Header="{l:T 'Каталог…'}" Tag="catalog" Click="OnCatalog" />
         <MenuItem Header="{l:T 'Подобрать камеру…'}" Click="OnPickCamera" />
         <MenuItem Header="{l:T 'Расставить камеры в зоне…'}" Click="OnLayout" />
+        <MenuItem Header="{l:T 'Подобрать оборудование шкафа…'}" Click="OnAdvice" />
         <Separator />
         <MenuItem Header="{l:T 'Импорт из Excel…'}" Click="OnImportEquipment" />
         <MenuItem Header="{l:T 'Сохранить шаблон Excel…'}" Click="OnImportTemplate" />
@@ -328,42 +301,28 @@
         <Separator />
         <MenuItem Header="{l:T 'Интервал автосохранения…'}" Click="OnAutosaveInterval" />
       </MenuItem>
-      <MenuItem Header="{l:T 'По_мощник'}">
-        <MenuItem Header="{l:T 'Открыть помощника'}" Tag="assistant" Click="OnAssistant" />
-        <Separator />
-        <MenuItem Header="{l:T 'Распознать план этажа'}" Click="OnRecognizePlan" />
-        <MenuItem Header="{l:T 'Разобрать задание…'}" Click="OnBrief" />
-        <MenuItem Header="{l:T 'Подобрать оборудование'}" Click="OnAdvice" />
-        <Separator />
-        <MenuItem Header="{l:T 'Модели и голос…'}" Click="OnAiModels" />
-      </MenuItem>
       <MenuItem Header="{l:T '_Клиенты'}" Click="OnCrm" />
       <MenuItem Header="{l:T '_Справка'}"><MenuItem Header="{l:T 'Горячие клавиши'}" Tag="help" Click="OnHotKeys" /><MenuItem Header="{l:T 'Замер быстродействия…'}" Click="OnBenchmark" /><MenuItem Header="{l:T 'О программе'}" Click="OnAbout" /></MenuItem>
-    </Menu>
+      </MenuItem>
+      </Menu>
+    </Grid>
 
-    <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="8,5">
-      <WrapPanel>
-        <Button Content="{l:T 'Загрузить план'}" Click="OnImport" ToolTip="{l:T 'PDF, DWG, DXF, JPG или PNG'}" />
-        <Button Content="{l:T 'Сохранить'}" Click="OnSave" ToolTip="Ctrl+S" />
-        <Button x:Name="UndoButton" Content="{l:T 'Отменить'}" Click="OnUndo" />
-        <Button x:Name="RedoButton" Content="{l:T 'Повторить'}" Click="OnRedo" />
-        <Button Content="{l:T 'Показать целиком'}" Click="OnFit" />
-        <TextBlock Text="{l:T 'Этаж'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-        <ComboBox MinWidth="110" ItemsSource="{Binding Floors}" SelectedValue="{Binding FloorId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <TextBlock Text="{l:T 'Кабель'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-        <ComboBox MinWidth="120" ItemsSource="{Binding CableTypes}" SelectedValue="{Binding CableTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <TextBlock Text="{l:T 'Лоток'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-        <ComboBox MinWidth="120" ItemsSource="{Binding TrayTypes}" SelectedValue="{Binding TrayTypeId}" SelectedValuePath="Value" DisplayMemberPath="Text" />
-        <TextBlock Text="{l:T 'Показать'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-        <ComboBox MinWidth="96" ItemsSource="{Binding Phases, Mode=OneTime}" SelectedValue="{Binding Phase}" SelectedValuePath="Value" DisplayMemberPath="Text" ToolTip="{l:T 'Объект до и после модернизации'}" />
-        <TextBlock Text="{l:T 'Трасса, м'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-        <TextBox Width="46" VerticalAlignment="Center" Text="{Binding RouteHeight, Converter={StaticResource Number}}" ToolTip="{l:T 'Высота новых участков. Подъёмы и спуски к устройствам добавляются автоматически.'}" />
-      </WrapPanel>
-    </Border>
+    <Border x:Name="ComputerNote" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource InfoBox}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="10,4"><DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Content="{l:T 'Включить облегчённый 3D'}" Click="OnNoteLight" /><Button Content="{l:T 'Оставить обычный'}" Click="OnNoteFull" /><Button Style="{StaticResource IconButton}" Click="OnNoteClose" ToolTip="{l:T 'Решить при открытии 3D'}" AutomationProperties.Name="{l:T 'Решить при открытии 3D'}"><l:Icon Kind="close" /></Button>
+      </StackPanel>
+      <TextBlock x:Name="ComputerText" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" />
+    </DockPanel></Border>
 
-    <Border DockPanel.Dock="Top" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1"><DockPanel>
-      <Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Content="+" ToolTip="{l:T 'Новый проект (Ctrl+N)'}" Margin="2,3,8,0" Click="OnNew" />
-      <ListBox x:Name="ProjectTabs" SelectionChanged="OnProjectTab" BorderThickness="0" Background="Transparent" Padding="8,3,8,0"
+    <!-- Открытые проекты, этаж и состояние объекта -->
+    <Border DockPanel.Dock="Top" Height="28" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1"><DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,4,0">
+        <TextBlock Style="{StaticResource BarName}" Text="{l:T 'Этаж'}" />
+        <ComboBox Width="130" MinHeight="22" VerticalAlignment="Center" Margin="0,0,14,0" ItemsSource="{Binding Floors}" SelectedValue="{Binding FloorId}" SelectedValuePath="Value" DisplayMemberPath="Text" AutomationProperties.Name="{l:T 'Этаж'}" />
+        <TextBlock Style="{StaticResource BarName}" Text="{l:T 'Показать'}" />
+        <ComboBox Width="140" MinHeight="22" VerticalAlignment="Center" ItemsSource="{Binding Phases, Mode=OneTime}" SelectedValue="{Binding Phase}" SelectedValuePath="Value" DisplayMemberPath="Text" ToolTip="{l:T 'Объект до и после модернизации'}" AutomationProperties.Name="{l:T 'Показать'}" />
+      </StackPanel>
+      <ListBox x:Name="ProjectTabs" SelectionChanged="OnProjectTab" BorderThickness="0" Background="Transparent" Padding="0"
                ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled" AutomationProperties.Name="{l:T 'Открытые проекты'}">
         <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListBox.ItemsPanel>
         <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
@@ -371,162 +330,153 @@
           <Setter Property="ToolTip" Value="{Binding Path}" />
           <Setter Property="Foreground" Value="{DynamicResource Muted}" />
           <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-            <Border x:Name="b" Background="Transparent" BorderBrush="{DynamicResource Border}" BorderThickness="1,1,1,0" CornerRadius="4,4,0,0" Padding="10,4,4,4" Margin="0,0,3,0"><ContentPresenter /></Border>
+            <Grid Height="27" SnapsToDevicePixels="True">
+              <Border x:Name="b" Background="Transparent" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,1,0" Padding="12,0,5,0"><ContentPresenter VerticalAlignment="Center" /></Border>
+              <Rectangle x:Name="line" Height="2" VerticalAlignment="Top" Fill="{DynamicResource Link}" Visibility="Collapsed" />
+            </Grid>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}" /></Trigger>
-              <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Surface}" /><Setter Property="Foreground" Value="{DynamicResource Ink}" /><Setter Property="FontWeight" Value="SemiBold" /></Trigger>
-              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Link}" /></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}" /></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Surface}" /><Setter TargetName="line" Property="Visibility" Value="Visible" /><Setter Property="Foreground" Value="{DynamicResource Ink}" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate></Setter.Value></Setter>
         </Style></ListBox.ItemContainerStyle>
         <ListBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal">
           <TextBlock Text="{Binding Title}" MaxWidth="220" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-          <Button Style="{StaticResource Flat}" Content="×" Padding="5,0" Margin="6,0,0,0" ToolTip="{l:T 'Закрыть проект'}" Click="OnCloseTab" />
+          <Button Style="{StaticResource IconButton}" Padding="3" Margin="7,0,0,0" ToolTip="{l:T 'Закрыть проект'}" AutomationProperties.Name="{l:T 'Закрыть проект'}" Click="OnCloseTab"><l:Icon Kind="wclose" Size="8" /></Button>
         </StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>
     </DockPanel></Border>
 
-    <Border x:Name="ComputerNote" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource InfoBox}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="10,4"><DockPanel>
-      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-        <Button Content="{l:T 'Включить облегчённый 3D'}" Click="OnNoteLight" /><Button Content="{l:T 'Оставить обычный'}" Click="OnNoteFull" /><Button Style="{StaticResource Flat}" Content="×" ToolTip="{l:T 'Решить при открытии 3D'}" Click="OnNoteClose" />
+    <!-- Строка состояния: слева виды проекта, справа режимы черчения и масштаб -->
+    <Border DockPanel.Dock="Bottom" Height="26" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0"><DockPanel>
+      <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+        <RadioButton Style="{StaticResource Tab}" Content="{l:T 'План 2D'}" GroupName="view" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Plan}" />
+        <RadioButton Style="{StaticResource Tab}" Content="{l:T 'Модель 3D'}" GroupName="view" ToolTip="F7" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Model}" />
+        <RadioButton Style="{StaticResource Tab}" Content="{l:T 'Вид с камеры'}" GroupName="view" ToolTip="{l:T 'Расчётная симуляция, F8'}" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Camera}" />
+        <Rectangle Width="1" Fill="{DynamicResource Border}" />
       </StackPanel>
-      <TextBlock x:Name="ComputerText" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,4,0" Visibility="{Binding IsPlan, Converter={StaticResource Vis}}">
+        <TextBlock x:Name="Coordinates" MinWidth="128" TextAlignment="Right" Margin="0,0,10,0" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" ToolTip="{l:T 'Положение курсора на плане, м'}" />
+        <Rectangle Width="1" Margin="0,5" Fill="{DynamicResource Border}" />
+        <ToggleButton x:Name="GridToggle" Style="{StaticResource StatusToggle}" Click="OnGrid" ToolTip="{l:T 'Сетка (Ctrl+G)'}" AutomationProperties.Name="{l:T 'Сетка'}"><l:Icon Kind="grid" Mono="True" /></ToggleButton>
+        <ToggleButton x:Name="RulersToggle" Style="{StaticResource StatusToggle}" Click="OnRulers" ToolTip="{l:T 'Линейки (Ctrl+R)'}" AutomationProperties.Name="{l:T 'Линейки'}"><l:Icon Kind="rulers" Mono="True" /></ToggleButton>
+        <ToggleButton x:Name="CrossToggle" Style="{StaticResource StatusToggle}" Click="OnCross" ToolTip="{l:T 'Перекрестие'}" AutomationProperties.Name="{l:T 'Перекрестие'}"><l:Icon Kind="cross" Mono="True" /></ToggleButton>
+        <ToggleButton x:Name="OrthoToggle" Style="{StaticResource StatusToggle}" Click="OnOrtho" ToolTip="{l:T 'Орто: только по горизонтали и вертикали (Ctrl+L)'}" AutomationProperties.Name="{l:T 'Орто'}"><l:Icon Kind="ortho" Mono="True" /></ToggleButton>
+        <Rectangle Width="1" Margin="0,5,3,5" Fill="{DynamicResource Border}" />
+        <Button Focusable="False" Style="{StaticResource IconButton}" Click="OnZoomOut" ToolTip="{l:T 'Отдалить'}" AutomationProperties.Name="{l:T 'Отдалить'}"><l:Icon Kind="minus" Mono="True" /></Button>
+        <TextBlock x:Name="ViewScale" MinWidth="50" VerticalAlignment="Center" TextAlignment="Center" Typography.NumeralAlignment="Tabular" ToolTip="{l:T 'Масштаб на экране'}" />
+        <Button Focusable="False" Style="{StaticResource IconButton}" Click="OnZoomIn" ToolTip="{l:T 'Приблизить'}" AutomationProperties.Name="{l:T 'Приблизить'}"><l:Icon Kind="plus" Mono="True" /></Button>
+        <Button Focusable="False" Style="{StaticResource IconButton}" Click="OnFit" ToolTip="{l:T 'Показать целиком (Home)'}" AutomationProperties.Name="{l:T 'Показать целиком'}"><l:Icon Kind="fit" Mono="True" /></Button>
+      </StackPanel>
+      <TextBlock x:Name="TotalsLine" Foreground="{DynamicResource Muted}" Text="{Binding Totals}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" ToolTip="{Binding Equipment, Mode=OneWay}" />
     </DockPanel></Border>
 
-    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="10,5">
-      <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}" />
-    </Border>
+    <!-- Командная строка -->
+    <Border DockPanel.Dock="Bottom" Height="27" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0"><DockPanel>
+      <l:CommandLine x:Name="Commands" DockPanel.Dock="Right" Width="300" />
+      <Rectangle DockPanel.Dock="Right" Width="1" Fill="{DynamicResource Border}" />
+      <TextBlock x:Name="Prompt" DockPanel.Dock="Left" VerticalAlignment="Center" FontWeight="SemiBold" Margin="10,0,7,0" />
+      <TextBlock VerticalAlignment="Center" Text="{Binding Status}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}" />
+    </DockPanel></Border>
 
     <Grid x:Name="Panels" SizeChanged="OnPanelsSize">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition x:Name="ToolColumn" Width="204" />
+        <ColumnDefinition x:Name="ToolColumn" Width="236" />
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" MinWidth="300" />
         <ColumnDefinition Width="Auto" />
-        <ColumnDefinition x:Name="PropertyColumn" Width="250" MinWidth="200" />
+        <ColumnDefinition x:Name="PropertyColumn" Width="288" MinWidth="200" />
       </Grid.ColumnDefinitions>
 
-      <DockPanel>
-        <WrapPanel DockPanel.Dock="Top" Margin="8,6,4,2">
-          <RadioButton x:Name="ToolsTab" Style="{StaticResource Flat}" Content="{l:T 'Инструменты'}" GroupName="left" IsChecked="True" Checked="OnLeftTab" />
-          <RadioButton x:Name="CatalogTab" Style="{StaticResource Flat}" Content="{l:T 'Каталог'}" GroupName="left" Checked="OnLeftTab" ToolTip="{l:T 'Модели оборудования с фото и поиском'}" />
-        </WrapPanel>
-      <Grid>
-      <l:CatalogPanel x:Name="CatalogList" Visibility="Collapsed" />
-      <ScrollViewer x:Name="ToolList" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="8">
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Выбор (V)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Select}" />
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Оборудование'}" />
-          <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Camera}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Camera" /><TextBlock Text="{l:T '  Камера (1)'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Cabinet}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Cabinet" /><TextBlock Text="{l:T '  Шкаф (2)'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Switch}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Switch" /><TextBlock Text="{l:T '  Коммутатор (3)'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Socket}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Socket" /><TextBlock Text="{l:T '  Розетка (4)'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=AccessPoint}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="AccessPoint" /><TextBlock Text="{l:T '  Wi-Fi точка (5)'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          <Expander Header="{l:T 'Шкаф, запись, питание'}" Margin="0,6,0,0"><StackPanel>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Recorder}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Recorder" /><TextBlock Text="{l:T '  Регистратор'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Server}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Server" /><TextBlock Text="{l:T '  Видеосервер'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Ups}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Ups" /><TextBlock Text="{l:T '  ИБП'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=PatchPanel}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="PatchPanel" /><TextBlock Text="{l:T '  Патч-панель'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=OpticalCross}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="OpticalCross" /><TextBlock Text="{l:T '  Опт. кросс'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Organizer}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Organizer" /><TextBlock Text="{l:T '  Органайзер'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Pdu}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Pdu" /><TextBlock Text="{l:T '  Блок розеток'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Fan}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Fan" /><TextBlock Text="{l:T '  Вентиляторы'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Shelf}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Shelf" /><TextBlock Text="{l:T '  Полка'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=RadioBridge}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="RadioBridge" /><TextBlock Text="{l:T '  Радиомост'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=PoeExtender}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="PoeExtender" /><TextBlock Text="{l:T '  Удлинитель PoE'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          </StackPanel></Expander>
-          <Expander Header="{l:T 'Другие системы'}" Margin="0,6,0,0"><StackPanel>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Reader}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Reader" /><TextBlock Text="{l:T '  Считыватель'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=DoorPhone}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="DoorPhone" /><TextBlock Text="{l:T '  Вызывная панель'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=FireDetector}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="FireDetector" /><TextBlock Text="{l:T '  Изв. пожарный'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=MotionDetector}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="MotionDetector" /><TextBlock Text="{l:T '  Изв. охранный'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Speaker}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Speaker" /><TextBlock Text="{l:T '  Оповещатель'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Phone}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="Phone" /><TextBlock Text="{l:T '  Телефон'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-            <RadioButton Style="{StaticResource Tool}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=PowerPoint}"><StackPanel Orientation="Horizontal"><l:DeviceIcon Type="PowerPoint" /><TextBlock Text="{l:T '  Электроточка'}" VerticalAlignment="Center" /></StackPanel></RadioButton>
-          </StackPanel></Expander>
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Трассы'}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Автотрасса (A)'}" ToolTip="{l:T 'Варианты трассы между двумя устройствами'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Auto}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Лоток (T)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Tray}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Кабельная линия (L)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Line}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Переход этажей (P)'}" ToolTip="{l:T 'Стояк между этажами или линия между корпусами'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Shaft}" />
-          <Expander Header="{l:T 'Помещения и зоны'}" Margin="0,6,0,0"><StackPanel>
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Стена (W)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Wall}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Дверь'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Door}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Окно'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Window}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Колонна'}" ToolTip="{l:T 'Обходится автотрассой'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Column}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Лестница'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Stairs}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Помещение (R)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Room}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Запретная зона (Z)'}" ToolTip="{l:T 'Автотрасса не проходит через неё'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Forbidden}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Проход'}" ToolTip="{l:T 'Разрешает кабелю пересечь зону или колонну'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Passage}" />
-          </StackPanel></Expander>
-          <Expander Header="{l:T 'Обзор и Wi-Fi'}" Margin="0,6,0,0"><StackPanel>
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Зона наблюдения (N)'}" ToolTip="{l:T 'Покрытие, слепые части и подбор камер'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Zone}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Препятствие обзору'}" ToolTip="{l:T 'Закрывает обзор до своей высоты, кабелю не мешает'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Obstacle}" />
-            <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Точка Wi-Fi'}" ToolTip="{l:T 'Измеренный или расчётный уровень сигнала'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=WifiPoint}" />
-          </StackPanel></Expander>
-          <TextBlock Style="{StaticResource Caption}" Text="{l:T 'Измерения'}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Масштаб (K)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Calibrate}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Контр. размер (C)'}" ToolTip="{l:T 'Сверить масштаб с другим известным размером'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Check}" />
-          <RadioButton Style="{StaticResource Tool}" Content="{l:T 'Рулетка (M)'}" IsChecked="{Binding Tool, Converter={StaticResource Equals}, ConverterParameter=Ruler}" />
-          <Expander Header="{l:T 'Слои'}" Margin="0,6,0,0"><StackPanel Margin="4,4,0,0">
-            <CheckBox Content="{l:T 'Подложка'}" IsChecked="{Binding ShowUnderlay}" Margin="0,2" />
-            <CheckBox Content="{l:T 'Стены и помещения'}" IsChecked="{Binding ShowBuilding}" Margin="0,2" />
-            <CheckBox Content="{l:T 'Обзор камер'}" IsChecked="{Binding ShowCoverage}" Margin="0,2" />
-            <CheckBox Content="{l:T 'Источник и работы'}" IsChecked="{Binding ShowStatus}" Margin="0,2,0,8" />
-            <ItemsControl ItemsSource="{Binding Layers}" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
-              <CheckBox IsChecked="{Binding Visible}" Margin="0,2"><StackPanel Orientation="Horizontal"><Rectangle Width="10" Height="10" Fill="{Binding Brush}" Margin="0,0,6,0" /><TextBlock Text="{Binding Name}" /></StackPanel></CheckBox>
-            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
-          </StackPanel></Expander>
-        </StackPanel>
-      </ScrollViewer>
-      </Grid>
+      <DockPanel Background="{DynamicResource Surface}">
+        <Border DockPanel.Dock="Top" Style="{StaticResource PaletteHead}"><StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="LayersTab" Style="{StaticResource Tab}" Content="{l:T 'Слои'}" GroupName="left" IsChecked="True" Checked="OnLeftTab" />
+          <RadioButton x:Name="CatalogTab" Style="{StaticResource Tab}" Content="{l:T 'Каталог'}" GroupName="left" Checked="OnLeftTab" ToolTip="{l:T 'Модели оборудования с фото и поиском'}" />
+        </StackPanel></Border>
+        <Grid>
+          <l:CatalogPanel x:Name="CatalogList" Visibility="Collapsed" />
+          <Grid x:Name="LayerList">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" MinHeight="60" /></Grid.RowDefinitions>
+            <DockPanel MaxHeight="150">
+              <Border DockPanel.Dock="Top" Style="{StaticResource Strip}"><DockPanel>
+                <Button DockPanel.Dock="Right" Padding="2,1" Style="{StaticResource IconButton}" Click="OnAddFloor" ToolTip="{l:T 'Добавить этаж…'}" AutomationProperties.Name="{l:T 'Добавить этаж…'}"><l:Icon Kind="plus" Mono="True" /></Button>
+                <TextBlock Style="{StaticResource Section}" Text="{l:T 'Этажи'}" />
+              </DockPanel></Border>
+              <ListBox Style="{StaticResource PaletteList}" ItemsSource="{Binding Floors}" SelectedValue="{Binding FloorId}" SelectedValuePath="Value" AutomationProperties.Name="{l:T 'Этажи'}">
+                <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" /></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+            <Expander Grid.Row="1" Header="{l:T 'Видимость'}" IsExpanded="True"><ScrollViewer MaxHeight="280" VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,2">
+              <CheckBox Style="{StaticResource LayerRow}" IsChecked="{Binding ShowUnderlay}" Content="{l:T 'Подложка'}" />
+              <CheckBox Style="{StaticResource LayerRow}" IsChecked="{Binding ShowBuilding}" Content="{l:T 'Стены и помещения'}" />
+              <CheckBox Style="{StaticResource LayerRow}" IsChecked="{Binding ShowCoverage}" Content="{l:T 'Обзор камер'}" />
+              <CheckBox Style="{StaticResource LayerRow}" IsChecked="{Binding ShowStatus}" Content="{l:T 'Источник и работы'}" />
+              <ItemsControl ItemsSource="{Binding Layers}" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                <CheckBox Style="{StaticResource LayerRow}" IsChecked="{Binding Visible}" AutomationProperties.Name="{Binding Name}"><DockPanel><Rectangle Width="10" Height="10" Fill="{Binding Brush}" Margin="0,0,8,0" VerticalAlignment="Center" /><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /></DockPanel></CheckBox>
+              </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel></ScrollViewer></Expander>
+            <DockPanel Grid.Row="2">
+              <Border DockPanel.Dock="Top" Style="{StaticResource Strip}"><TextBlock Style="{StaticResource Section}" Text="{Binding OutlineTitle, Mode=OneWay}" /></Border>
+              <ListBox x:Name="OutlineList" Style="{StaticResource PaletteList}" ItemsSource="{Binding Outline, Mode=OneWay}" SelectedItem="{Binding SelectedOutline}" SelectionChanged="OnOutline"
+                       VirtualizingPanel.VirtualizationMode="Recycling" AutomationProperties.Name="{l:T 'Объекты этажа'}">
+                <ListBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal" Margin="{Binding Indent, Mode=OneWay}"><l:DeviceIcon Type="{Binding Type, Mode=OneWay}" Size="16" Margin="0,0,8,0" /><TextBlock Text="{Binding Name, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" /></StackPanel></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Grid>
+        </Grid>
       </DockPanel>
-      <GridSplitter x:Name="ToolSplitter" Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource Border}" AutomationProperties.Name="{l:T 'Ширина левой панели'}" />
+      <GridSplitter x:Name="ToolSplitter" Grid.Column="1" Width="3" HorizontalAlignment="Stretch" Background="{DynamicResource Panel}" AutomationProperties.Name="{l:T 'Ширина левой панели'}" />
 
       <Grid Grid.Column="2">
         <Grid.RowDefinitions>
           <RowDefinition x:Name="PlanRow" Height="*" MinHeight="150" />
           <RowDefinition Height="Auto" />
-          <RowDefinition x:Name="TableRow" Height="235" MinHeight="100" />
+          <RowDefinition x:Name="TableRow" Height="210" MinHeight="100" />
         </Grid.RowDefinitions>
-        <Border BorderBrush="{DynamicResource Border}" BorderThickness="1,0">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="6,3">
-              <WrapPanel>
-                <RadioButton Style="{StaticResource Flat}" Content="{l:T 'План 2D'}" GroupName="view" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Plan}" />
-                <RadioButton Style="{StaticResource Flat}" Content="{l:T 'Модель 3D'}" GroupName="view" ToolTip="F7" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Model}" />
-                <RadioButton Style="{StaticResource Flat}" Content="{l:T 'Вид с камеры'}" GroupName="view" ToolTip="{l:T 'Расчётная симуляция, F8'}" IsChecked="{Binding View, Converter={StaticResource Equals}, ConverterParameter=Camera}" />
-                <StackPanel Orientation="Horizontal" Visibility="{Binding IsModel, Converter={StaticResource Vis}}">
-                  <CheckBox Content="{l:T 'Здание целиком'}" IsChecked="{Binding WholeBuilding}" VerticalAlignment="Center" Margin="10,0,8,0" />
-                  <Button Content="{l:T 'К выделенному'}" Click="OnFocusSelected" />
-                  <Button Content="{l:T 'С другой стороны'}" Click="OnTurnAround" ToolTip="{l:T 'Обойти модель на 180°, например осмотреть шкаф сзади'}" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Visibility="{Binding IsCamera, Converter={StaticResource Vis}}">
-                  <TextBlock Text="{l:T 'Камера'}" VerticalAlignment="Center" Margin="10,0,5,0" />
-                  <ComboBox MinWidth="170" ItemsSource="{Binding Cameras}" SelectedValue="{Binding CameraId}" SelectedValuePath="Value" DisplayMemberPath="Text" Margin="0,0,8,0" />
-                </StackPanel>
-                <CheckBox Content="{l:T 'Облегчённый режим'}" IsChecked="{Binding LightScene}" VerticalAlignment="Center" Click="OnLightScene" ToolTip="{l:T 'Без подложки, прозрачности и сглаживания, с упрощёнными фигурами. Состав объектов тот же'}"
-                          Visibility="{Binding IsPlan, Converter={StaticResource NotVis}}" />
-              </WrapPanel>
-            </Border>
-            <Grid>
-              <l:PlanView x:Name="PlanArea" Visibility="{Binding IsPlan, Converter={StaticResource Vis}}" />
-              <l:SceneArea x:Name="SceneArea" Visibility="{Binding IsPlan, Converter={StaticResource NotVis}}" />
-            </Grid>
-          </DockPanel>
-        </Border>
-        <StackPanel x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center">
-          <TextBlock HorizontalAlignment="Center" FontSize="16" Text="{l:T 'Загрузите план этажа'}" />
-          <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="0,6,0,12" Text="{l:T 'PDF, DWG, DXF, JPG или PNG'}" />
-          <Button Content="{l:T 'Выбрать файл'}" HorizontalAlignment="Center" Click="OnImport" />
-        </StackPanel>
-        <GridSplitter x:Name="TableSplitter" Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Border}" />
+        <DockPanel>
+          <Border DockPanel.Dock="Top" MinHeight="28" Padding="6,1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1"
+                  Visibility="{Binding IsPlan, Converter={StaticResource NotVis}}">
+            <WrapPanel VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Visibility="{Binding IsModel, Converter={StaticResource Vis}}">
+                <Button Style="{StaticResource Flat}" Content="{l:T 'К выделенному'}" Click="OnFocusSelected" />
+                <Button Style="{StaticResource Flat}" Content="{l:T 'С другой стороны'}" Click="OnTurnAround" ToolTip="{l:T 'Обойти модель на 180°, например осмотреть шкаф сзади'}" />
+                <Button Style="{StaticResource Flat}" Content="{l:T 'Показать целиком'}" Click="OnFit" />
+                <Rectangle Width="1" Height="16" Margin="5,0,10,0" Fill="{DynamicResource Border}" />
+                <CheckBox Content="{l:T 'Здание целиком'}" IsChecked="{Binding WholeBuilding}" VerticalAlignment="Center" Margin="0,0,14,0" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Visibility="{Binding IsCamera, Converter={StaticResource Vis}}">
+                <TextBlock Style="{StaticResource BarName}" Text="{l:T 'Камера'}" Margin="4,0,7,0" />
+                <ComboBox MinWidth="190" MinHeight="22" VerticalAlignment="Center" ItemsSource="{Binding Cameras}" SelectedValue="{Binding CameraId}" SelectedValuePath="Value" DisplayMemberPath="Text" Margin="0,0,14,0" AutomationProperties.Name="{l:T 'Камера'}" />
+              </StackPanel>
+              <CheckBox Content="{l:T 'Облегчённый режим'}" IsChecked="{Binding LightScene}" VerticalAlignment="Center" Margin="0,4" Click="OnLightScene" ToolTip="{l:T 'Без подложки, прозрачности и сглаживания, с упрощёнными фигурами. Состав объектов тот же'}" />
+            </WrapPanel>
+          </Border>
+        <Grid ClipToBounds="True">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <Border x:Name="RulerCorner" Width="20" Height="20" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,1,1"><TextBlock Text="{l:T 'м'}" FontSize="9.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+          <l:PlanRuler x:Name="TopRuler" Grid.Column="1" Height="20" />
+          <l:PlanRuler x:Name="SideRuler" Grid.Row="1" Width="20" Orientation="Vertical" />
+          <l:PlanView x:Name="PlanArea" Grid.Row="1" Grid.Column="1" Visibility="{Binding IsPlan, Converter={StaticResource Vis}}" />
+          <l:PlanCross x:Name="Cross" Grid.Row="1" Grid.Column="1" />
+          <l:SceneArea x:Name="SceneArea" Grid.RowSpan="2" Grid.ColumnSpan="2" Visibility="{Binding IsPlan, Converter={StaticResource NotVis}}" />
+        </Grid>
+        </DockPanel>
+        <Border x:Name="EmptyHint" Width="380" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource ButtonEdge}" BorderThickness="1"><StackPanel>
+          <Border Style="{StaticResource Strip}"><TextBlock Style="{StaticResource Section}" Text="{l:T 'Начало работы'}" /></Border>
+          <Button Style="{StaticResource StartRow}" Click="OnImport"><StackPanel Orientation="Horizontal"><l:Icon Kind="import" Size="32" Margin="0,0,14,0" /><StackPanel VerticalAlignment="Center"><TextBlock FontWeight="SemiBold" Text="{l:T 'Загрузить план этажа'}" /><TextBlock Margin="0,2,0,0" Foreground="{DynamicResource Muted}" Text="{l:T 'PDF, DWG, DXF, JPG или PNG'}" /></StackPanel></StackPanel></Button>
+          <Rectangle Height="1" Fill="{DynamicResource GridLine}" />
+          <Button Style="{StaticResource StartRow}" Click="OnOpen"><StackPanel Orientation="Horizontal"><l:Icon Kind="open" Size="32" Margin="0,0,14,0" /><StackPanel VerticalAlignment="Center"><TextBlock FontWeight="SemiBold" Text="{l:T 'Открыть проект'}" /><TextBlock Margin="0,2,0,0" Foreground="{DynamicResource Muted}" Text="{l:T 'Файл .visit с диска или из сети'}" /></StackPanel></StackPanel></Button>
+        </StackPanel></Border>
+        <GridSplitter x:Name="TableSplitter" Grid.Row="1" Height="3" HorizontalAlignment="Stretch" Background="{DynamicResource Panel}" />
         <DockPanel x:Name="TablePanel" Grid.Row="2" Background="{DynamicResource Surface}">
-          <DockPanel DockPanel.Dock="Bottom">
-          <Button x:Name="WideButton" DockPanel.Dock="Right" Content="{l:T 'Развернуть таблицу'}" Click="OnWideTable" Margin="4,3,8,3" ToolTip="{l:T 'Скрыть план и показать таблицу на всё окно (F6)'}" />
-          <TextBlock Padding="10,6" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Totals}" ToolTip="{Binding Equipment, Mode=OneWay}" TextWrapping="Wrap" /></DockPanel>
-          <TabControl x:Name="Tabs" SelectionChanged="OnTable" BorderThickness="0" Padding="0" Background="{DynamicResource Surface}">
-            <TabControl.ItemContainerStyle><Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}"><Setter Property="Padding" Value="8,4" /></Style></TabControl.ItemContainerStyle>
+          <Border DockPanel.Dock="Bottom" Height="23" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0"><TextBlock Margin="9,0" VerticalAlignment="Center" Text="{Binding Totals}" TextTrimming="CharacterEllipsis">
+            <TextBlock.ToolTip><StackPanel><TextBlock Text="{Binding Totals}" /><TextBlock Text="{Binding Equipment, Mode=OneWay}" Margin="0,6,0,0" /></StackPanel></TextBlock.ToolTip>
+          </TextBlock></Border>
+          <TabControl x:Name="Tabs" SelectionChanged="OnTable" BorderThickness="0" Padding="0">
+            <TabControl.Tag><Button x:Name="WideButton" Style="{StaticResource IconButton}" Click="OnWideTable" ToolTip="{l:T 'Скрыть план и показать таблицу на всё окно (F6)'}" AutomationProperties.Name="{l:T 'Развернуть таблицу'}"><l:Icon x:Name="WideIcon" Kind="wide" Mono="True" /></Button></TabControl.Tag>
+            <TabControl.ItemContainerStyle><Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}"><Setter Property="Padding" Value="5,4,5,5" /></Style></TabControl.ItemContainerStyle>
             <TabItem Header="{l:T 'Кабельный журнал'}" Tag="lines">
           <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}">
             <DataGrid.Columns>
@@ -571,7 +521,7 @@
             <TabItem Header="{l:T 'Материалы'}" Tag="materials"><DockPanel>
               <StackPanel DockPanel.Dock="Right" Width="150" Margin="8,5"><Button Content="{l:T 'Поправка…'}" Click="OnAdjust" Margin="0,0,0,5" /><Button Content="{l:T 'Нормы расхода…'}" Click="OnNorms" /></StackPanel>
               <DataGrid x:Name="MaterialGrid" ItemsSource="{Binding Materials, Mode=OneWay}">
-                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding NeedsReview, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Style.Triggers><DataTrigger Binding="{Binding NeedsReview, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Система'}" Binding="{Binding System, Mode=OneWay, Converter={x:Static l:CoreText.Converter}}" />
                   <DataGridTextColumn Header="{l:T 'Наименование'}" Binding="{Binding Name, Mode=OneWay}" />
@@ -587,7 +537,7 @@
             <TabItem Header="{l:T 'Раскрой'}" Tag="cuts"><DockPanel>
               <DockPanel DockPanel.Dock="Right" Width="250" Margin="8,5"><Button DockPanel.Dock="Top" Content="{l:T 'Бухты и отрезки…'}" Click="OnStock" Margin="0,0,0,5" /><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding CutSummary, Mode=OneWay}" /></ScrollViewer></DockPanel>
               <DataGrid ItemsSource="{Binding CutRows, Mode=OneWay}">
-                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Failed, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Style.Triggers><DataTrigger Binding="{Binding Failed, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Кабель'}" Binding="{Binding Cable, Mode=OneWay}" />
                   <DataGridTextColumn Header="{l:T 'Источник'}" Binding="{Binding Source, Mode=OneWay, Converter={x:Static l:CoreText.Converter}}" />
@@ -618,7 +568,7 @@
             <TabItem Header="{l:T 'Порты'}" Tag="ports"><DockPanel>
               <DockPanel DockPanel.Dock="Right" Width="300" Margin="8,5"><WrapPanel DockPanel.Dock="Top" Margin="0,0,0,5"><Button Content="{l:T 'Назначить порты'}" Click="OnAssignPorts" Margin="0,0,4,4" /><Button Content="{l:T 'Соединить…'}" Click="OnConnectPorts" Margin="0,0,4,4" /><Button Content="{l:T 'Снять назначение'}" Click="OnClearPort" Margin="0,0,4,4" /><Button Content="{l:T 'Схема сети…'}" Click="OnDiagram" Margin="0,0,4,4" /></WrapPanel><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding PortSummary, Mode=OneWay}" /></ScrollViewer></DockPanel>
               <DataGrid x:Name="PortGrid" ItemsSource="{Binding PortRows, Mode=OneWay}" SelectedItem="{Binding SelectedPort}">
-                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Conflict"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding Exceeded, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Style.Triggers><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Conflict"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding Exceeded, Mode=OneWay}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Оборудование'}" Binding="{Binding Owner.Name, Mode=OneWay}" />
                   <DataGridTextColumn Header="{l:T 'Порт'}" Binding="{Binding Port.Ref.Number, Mode=OneWay}" ElementStyle="{StaticResource Num}" />
@@ -634,7 +584,7 @@
             <TabItem Header="{l:T 'Архив и ИБП'}" Tag="archive"><DockPanel>
               <DockPanel DockPanel.Dock="Right" Width="330" Margin="8,5"><WrapPanel DockPanel.Dock="Top" Margin="0,0,0,5"><Button Content="{l:T 'Создать потоки'}" Click="OnAddStreams" Margin="0,0,4,4" /><Button Content="{l:T 'Потоки…'}" Click="OnStreams" Margin="0,0,4,4" /><Button Content="{l:T 'Хранилище…'}" Click="OnStorages" Margin="0,0,4,4" /><Button Content="{l:T 'Подобрать диски…'}" Click="OnPickDisks" Margin="0,0,4,4" /></WrapPanel><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding ArchiveSummary, Mode=OneWay}" /></ScrollViewer></DockPanel>
               <DataGrid ItemsSource="{Binding ArchiveRows, Mode=OneWay}" SelectedItem="{Binding SelectedArchive}">
-                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Total, Mode=OneWay}" Value="True"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Background" Value="{DynamicResource TotalRow}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Style.Triggers><DataTrigger Binding="{Binding Total, Mode=OneWay}" Value="True"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Background" Value="{DynamicResource TotalRow}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Регистратор'}" Binding="{Binding Recorder, Mode=OneWay}" />
                   <DataGridTextColumn Header="{l:T 'Поток'}" Binding="{Binding Name, Mode=OneWay}" />
@@ -658,7 +608,7 @@
               </WrapPanel>
               <ScrollViewer DockPanel.Dock="Right" Width="290" Margin="8,2,8,5" VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding EstimateSummary, Mode=OneWay}" /></ScrollViewer>
               <DataGrid x:Name="EstimateGrid" MouseDoubleClick="OnEditRow" ItemsSource="{Binding EstimateRows, Mode=OneWay}" SelectedItem="{Binding SelectedEstimate}">
-                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Removed"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Problem"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Conflict"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Edited"><Setter Property="Background" Value="{DynamicResource EditedRow}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                <DataGrid.RowStyle><Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}"><Style.Triggers><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Removed"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Problem"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Conflict"><Setter Property="Foreground" Value="{DynamicResource Error}" /></DataTrigger><DataTrigger Binding="{Binding State, Mode=OneWay}" Value="Edited"><Setter Property="Background" Value="{DynamicResource EditedRow}" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Система'}" Binding="{Binding R.System, Mode=OneWay, Converter={x:Static l:CoreText.Converter}}" />
                   <DataGridTextColumn Header="{l:T 'Наименование'}" Binding="{Binding Name, Mode=OneWay}" />
@@ -732,24 +682,25 @@
         </DockPanel>
       </Grid>
 
-      <GridSplitter x:Name="PropertySplitter" Grid.Column="3" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource Border}" />
-      <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="12">
-          <Border x:Name="ScaleBox" CornerRadius="4" Padding="9,7" Margin="0,0,0,12">
-            <Border.Style><Style TargetType="Border">
-              <Setter Property="Background" Value="{DynamicResource InfoBox}" />
-              <Style.Triggers><DataTrigger Binding="{Binding ScaleMissing, Mode=OneWay}" Value="True"><Setter Property="Background" Value="{DynamicResource WarnBox}" /></DataTrigger></Style.Triggers>
-            </Style></Border.Style>
-            <TextBlock Text="{Binding ScaleText, Mode=OneWay}" TextWrapping="Wrap" />
-          </Border>
+      <GridSplitter x:Name="PropertySplitter" Grid.Column="3" Width="3" HorizontalAlignment="Stretch" Background="{DynamicResource Panel}" />
+      <DockPanel Grid.Column="4" Background="{DynamicResource Surface}">
+        <Border DockPanel.Dock="Top" Style="{StaticResource PaletteHead}"><TextBlock Style="{StaticResource Section}" Margin="10,0" Text="{l:T 'Свойства'}" /></Border>
+        <Border x:Name="ScaleBox" DockPanel.Dock="Top" Padding="10,6" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1">
+          <Border.Style><Style TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource InfoBox}" />
+            <Style.Triggers><DataTrigger Binding="{Binding ScaleMissing, Mode=OneWay}" Value="True"><Setter Property="Background" Value="{DynamicResource WarnBox}" /></DataTrigger></Style.Triggers>
+          </Style></Border.Style>
+          <TextBlock Text="{Binding ScaleText, Mode=OneWay}" TextWrapping="Wrap" />
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,0,12">
           <ContentControl Content="{Binding Properties}" Focusable="False" />
-          <TextBlock Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Text="{l:T 'Выделите устройство, участок или линию, чтобы изменить свойства.'}">
+          <TextBlock Margin="10,10" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Text="{l:T 'Выделите устройство, участок или линию, чтобы изменить свойства.'}">
             <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" />
               <Style.Triggers><DataTrigger Binding="{Binding Properties}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
             </Style></TextBlock.Style>
           </TextBlock>
-        </StackPanel>
-      </ScrollViewer>
+        </StackPanel></ScrollViewer>
+      </DockPanel>
     </Grid>
-  </DockPanel>
+  </DockPanel></Border>
 </Window>

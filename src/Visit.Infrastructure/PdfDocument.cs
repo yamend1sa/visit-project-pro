@@ -91,31 +91,6 @@ public sealed unsafe class PdfDocument : IDisposable
         finally { FPDFText_ClosePage(text); }
     });
 
-    /// <summary>Строки текстового слоя с рамками в пикселях изображения, полученного <see cref="Render"/> того же размера.</summary>
-    public IReadOnlyList<(string Text, double X, double Y, double W, double H)> TextBoxes(int index, int width, int height) => WithPage(index, page =>
-    {
-        nint text = FPDFText_LoadPage(page);
-        if (text == 0) throw new VisitFileException($"Текст страницы {index + 1} не прочитан.");
-        try
-        {
-            var list = new List<(string, double, double, double, double)>();
-            int n = Math.Min(FPDFText_CountRects(text, 0, -1), 5000);
-            for (int i = 0; i < n; i++)
-            {
-                if (FPDFText_GetRect(text, i, out double l, out double t, out double r, out double b) == 0) continue;
-                int size = FPDFText_GetBoundedText(text, l, t, r, b, null, 0);
-                if (size <= 0) continue;
-                var buffer = new char[size + 1];
-                fixed (char* p = buffer) size = FPDFText_GetBoundedText(text, l, t, r, b, p, size);
-                var value = new string(buffer, 0, Math.Max(0, size)).Trim('\0', ' ', '\r', '\n');
-                if (value.Length == 0 || FPDF_PageToDevice(page, 0, 0, width, height, 0, l, t, out int x0, out int y0) == 0 || FPDF_PageToDevice(page, 0, 0, width, height, 0, r, b, out int x1, out int y1) == 0) continue;
-                list.Add((value, Math.Min(x0, x1), Math.Min(y0, y1), Math.Abs(x1 - x0), Math.Abs(y1 - y0)));
-            }
-            return list;
-        }
-        finally { FPDFText_ClosePage(text); }
-    });
-
     public int Annotations(int index) => WithPage(index, FPDFPage_GetAnnotCount);
 
     /// <summary>Вложения, сценарии и свойства документа.</summary>
@@ -153,10 +128,6 @@ public sealed unsafe class PdfDocument : IDisposable
     [DllImport(Lib)] private static extern void FPDFText_ClosePage(nint text);
     [DllImport(Lib)] private static extern int FPDFText_CountChars(nint text);
     [DllImport(Lib)] private static extern int FPDFText_GetText(nint text, int start, int count, char* buffer);
-    [DllImport(Lib)] private static extern int FPDFText_CountRects(nint text, int start, int count);
-    [DllImport(Lib)] private static extern int FPDFText_GetRect(nint text, int index, out double left, out double top, out double right, out double bottom);
-    [DllImport(Lib)] private static extern int FPDFText_GetBoundedText(nint text, double left, double top, double right, double bottom, char* buffer, int length);
-    [DllImport(Lib)] private static extern int FPDF_PageToDevice(nint page, int startX, int startY, int sizeX, int sizeY, int rotate, double x, double y, out int deviceX, out int deviceY);
     [DllImport(Lib)] private static extern int FPDFPage_GetAnnotCount(nint page);
     [DllImport(Lib)] private static extern int FPDFDoc_GetAttachmentCount(nint doc);
     [DllImport(Lib)] private static extern int FPDFDoc_GetJavaScriptActionCount(nint doc);

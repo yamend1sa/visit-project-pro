@@ -25,17 +25,18 @@ public static class InputDialog
         return window.ShowDialog() == true ? [.. boxes.Select(b => b.Text)] : null;
     }
 
-    public static Window Shell(Window? owner, string title, StackPanel panel, string ok)
+    /// <param name="aside">Дополнительное действие: стоит слева от главных кнопок.</param>
+    public static Window Shell(Window? owner, string title, StackPanel panel, string ok, UIElement? aside = null)
     {
         var window = new Window
         {
-            Title = title, Owner = owner, Content = panel, SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontFamily = new("Segoe UI"), FontSize = 13,
-        };
+            Title = title, Owner = owner, SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false,
+        }.Dress();
         var accept = new Button { Content = ok, IsDefault = true, MinWidth = 90 };
         accept.Click += (_, _) => window.DialogResult = true;
         var cancel = new Button { Content = Tr.T("Отмена"), IsCancel = true, MinWidth = 90, Margin = new Thickness(6, 0, 0, 0) };
-        panel.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Children = { accept, cancel } });
+        window.Content = panel.Above(new StackPanel { Orientation = Orientation.Horizontal, Children = { accept, cancel } }, aside);
         // Окно только для просмотра: отменять нечего, Esc закрывает его.
         if (ok == Tr.T("Закрыть")) { accept.IsCancel = true; cancel.IsCancel = false; cancel.Visibility = Visibility.Collapsed; }
         return window;
@@ -52,8 +53,8 @@ public static class PinDialog
         var window = new Window
         {
             Title = Tr.T("Закреплённый участок"), Owner = owner, Content = panel, SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontFamily = new("Segoe UI"), FontSize = 13,
-        };
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false,
+        }.Dress();
         void Add(string text, PinDecision d)
         {
             var b = new Button { Content = text, Margin = new Thickness(0, 0, 0, 6), IsCancel = d == PinDecision.Cancel, IsDefault = d == PinDecision.Cancel };

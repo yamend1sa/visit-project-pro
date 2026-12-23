@@ -72,6 +72,21 @@ public partial class MainWindow
         if (PlannerDialogs.Layout(this, _vm, zone) is { } v && _vm.Try(Tr.F($"Расстановка камер: {v.Cameras.Count}"), s => ProjectCommands.AddCameras(s, zone.FloorId, v))) _vm.LastModels[DeviceType.Camera] = v.Model;
     });
 
+    private void OnAdvice(object sender, RoutedEventArgs e) => Run(() =>
+    {
+        var advice = CabinetAdvice.For(_vm.State, _vm.AllModels);
+        string title = Tr.T("Оборудование шкафа"), notes = string.Join("\n\n", advice.Notes.Select(Tr.Text));
+        if (advice.Items.Count == 0) { Message.Tell(this, title, notes); return; }
+        static TextBlock Line(string text, bool muted) => muted ? new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new(0, 2, 0, 0) }.Use(TextBlock.ForegroundProperty, "Muted") : new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold };
+        var panel = new StackPanel { Margin = new(18), Width = 560 };
+        var boxes = advice.Items.Select(i => new CheckBox { IsChecked = true, Tag = i, Margin = new(0, 0, 0, 12), VerticalContentAlignment = VerticalAlignment.Top, Content = new StackPanel { Width = 530, Children = { Line(Tr.Text(i.Title), false), Line(Tr.Text(i.Why), true) } } }).ToList();
+        foreach (var b in boxes) panel.Children.Add(b);
+        if (notes.Length > 0) { var t = Line(notes, true); t.Margin = new(0, 0, 0, 14); panel.Children.Add(t); }
+        if (InputDialog.Shell(this, title, panel, Tr.T("Добавить в шкаф")).ShowDialog() != true) return;
+        var chosen = boxes.Where(b => b.IsChecked == true).Select(b => (CabinetAdvice.Item)b.Tag).ToList();
+        if (chosen.Count > 0) _vm.Try(Tr.F($"Оборудование шкафа: {chosen.Count}"), s => advice.Apply(s, chosen));
+    });
+
     private void OnPickBattery(object sender, RoutedEventArgs e) => Run(() =>
     {
         if (Current is not { Type: DeviceType.Ups } d || CatalogWindow.Pick(this, _vm, DeviceType.Battery) is not { } m) return;

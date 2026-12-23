@@ -21,13 +21,17 @@ public partial class MainWindow : Window
 
     /// <param name="LightScene">Режим 3D; null — ещё не выбран.</param>
     /// <param name="Checked">Ресурсы компьютера проверены при первом запуске.</param>
-    private sealed record Settings(int AutosaveMinutes = 5, bool? LightScene = null, bool Dark = false, Layout? Panels = null, bool Checked = false, string? Language = null)
+    private sealed record Settings(int AutosaveMinutes = 5, bool? LightScene = null, bool Dark = false, Layout? Panels = null, bool Checked = false, string? Language = null, Drafting? Drafting = null, bool RibbonFolded = false)
     {
         [System.Text.Json.Serialization.JsonIgnore] public Layout Place => Panels ?? new();
+        [System.Text.Json.Serialization.JsonIgnore] public Drafting Draw => Drafting ?? new();
     }
 
+    /// <summary>Поле чертежа: сетка, линейки, перекрестие, «Орто» и тёмный чертёж в тёмной теме.</summary>
+    private sealed record Drafting(bool Grid = true, bool Rulers = true, bool Cross = true, bool Ortho = false, bool DarkSheet = true);
+
     /// <summary>Видимость и размеры панелей.</summary>
-    private sealed record Layout(bool Left = true, bool Right = true, bool Bottom = true, double LeftWidth = 204, double RightWidth = 250, double BottomHeight = 235);
+    private sealed record Layout(bool Left = true, bool Right = true, bool Bottom = true, double LeftWidth = 236, double RightWidth = 288, double BottomHeight = 210);
 
     private readonly MainViewModel _vm = new();
     private readonly DispatcherTimer _autosave = new();
@@ -43,11 +47,14 @@ public partial class MainWindow : Window
         PlanArea.Bind(_vm);
         SceneArea.Bind(_vm);
         CatalogList.Bind(_vm);
+        BuildRibbon();
+        BindPlanField();
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.Title)) _tab.Refresh(); };
-        Theme.Changed += () => { _vm.Repaint(); SceneArea.Repaint(); };
+        Theme.Changed += () => { _vm.Repaint(); SceneArea.Repaint(); ShowDrafting(); };
         ShowTabs();
         ApplyPanels();
         BindKeys();
+        BindFrame();
         _vm.LightScene = _settings.LightScene ?? false;
         _vm.BeforeScene = CheckComputer;
         _vm.AskPin = (segments, canKeep) => PinDialog.Ask(this, segments, canKeep);
@@ -75,9 +82,9 @@ public partial class MainWindow : Window
     private void UpdateCommands()
     {
         UndoButton.IsEnabled = _vm.Editor.UndoTitle is not null;
-        UndoButton.ToolTip = $"{Tr.Text(_vm.Editor.UndoTitle)} (Ctrl+Z)";
+        UndoButton.ToolTip = Tr.Text(_vm.Editor.UndoTitle) is { } undo ? Tr.F($"Отменить: {undo} (Ctrl+Z)") : Tr.T("Отменить");
         RedoButton.IsEnabled = _vm.Editor.RedoTitle is not null;
-        RedoButton.ToolTip = $"{Tr.Text(_vm.Editor.RedoTitle)} (Ctrl+Y)";
+        RedoButton.ToolTip = Tr.Text(_vm.Editor.RedoTitle) is { } redo ? Tr.F($"Повторить: {redo} (Ctrl+Y)") : Tr.T("Повторить");
         EmptyHint.Visibility = _vm.Plan is null && _vm.State.Devices.IsEmpty && _vm.Tool == Tool.Select && _vm.IsPlan ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -277,7 +284,7 @@ public partial class MainWindow : Window
         CheckComputer();
         IsEnabled = false;
         string text;
-        try { text = await Benchmark.Run(_vm, SceneArea, _ai.Report, new Progress<string>(t => _vm.Status = Tr.F($"Замер: {t}"))); }
+        try { text = await Benchmark.Run(_vm, SceneArea, new Progress<string>(t => _vm.Status = Tr.F($"Замер: {t}"))); }
         catch (Exception x) when (x is IOException or UnauthorizedAccessException or VisitFileException) { _vm.Status = Tr.F($"Замер не выполнен. {Tr.Text(x.Message)}"); return; }
         finally { IsEnabled = true; }
         _vm.Status = Tr.T("Замер выполнен.");

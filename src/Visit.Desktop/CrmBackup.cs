@@ -70,7 +70,8 @@ public sealed class ReminderWindow : Window
     public ReminderWindow(Window owner, CrmStore store, Action<Guid> open)
     {
         _store = store;
-        (Title, Owner, Width, SizeToContent, ShowActivated, ShowInTaskbar, FontFamily, FontSize, ResizeMode) = (Tr.T("Напоминания"), owner, 460, SizeToContent.Height, false, false, new("Segoe UI"), 13, ResizeMode.NoResize);
+        this.Dress();
+        (Title, Owner, Width, SizeToContent, ShowActivated, ShowInTaskbar, ResizeMode) = (Tr.T("Напоминания"), owner, 460, SizeToContent.Height, false, false, ResizeMode.NoResize);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Content = new ScrollViewer { Content = _list, MaxHeight = 420, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         _open = open;

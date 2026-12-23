@@ -10,7 +10,7 @@ namespace Visit.Desktop;
 /// <summary>Выбор принтера, листов и размера печати.</summary>
 public static class PrintDialog
 {
-    public static string NoPrinters => Tr.T("В Windows не установлен ни один принтер. Добавьте его: «Параметры» → «Bluetooth и устройства» → «Принтеры и сканеры». Листы можно сохранить в файлы: «Проект» → «Выпустить комплект проекта…».");
+    public static string NoPrinters => Tr.T("В Windows не установлен ни один принтер. Добавьте его: «Параметры» → «Bluetooth и устройства» → «Принтеры и сканеры». Листы можно сохранить в файлы командой «Выпустить комплект».");
 
     /// <returns>Сообщение о напечатанном; null — ничего не напечатано.</returns>
     public static string? Show(Window owner, string title, IReadOnlyList<string> printers, IReadOnlyList<PrintPage> pages)
@@ -42,7 +42,7 @@ public static class PrintDialog
         printer.SelectionChanged += (_, _) => Refresh();
         setup.Click += (_, _) => Try(() => settings = Printers.Settings(Name(), new WindowInteropHelper(Window.GetWindow(setup)!).Handle, settings) ?? settings);
 
-        var test = new Button { Content = Tr.T("Напечатать контрольный лист"), HorizontalAlignment = HorizontalAlignment.Left };
+        var test = new Button { Content = Tr.T("Напечатать контрольный лист") };
         var control = SheetLayout.ControlSheet();
         test.Click += (_, _) => Try(() =>
         {
@@ -62,11 +62,11 @@ public static class PrintDialog
             {
                 Line(new TextBlock { Text = Tr.T("Принтер"), Width = 80, VerticalAlignment = VerticalAlignment.Center }, printer, setup), actual, shrink, all,
                 new Border { BorderBrush = Theme.Get("Border"), BorderThickness = new(1), Padding = new(8), Margin = new(0, 0, 0, 10), Child = new ScrollViewer { Content = list, MaxHeight = 260, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } },
-                Line(new TextBlock { Text = Tr.T("Копий"), Width = 80, VerticalAlignment = VerticalAlignment.Center }, copies), test, error,
+                Line(new TextBlock { Text = Tr.T("Копий"), Width = 80, VerticalAlignment = VerticalAlignment.Center }, copies), error,
             },
         };
         string? done = null;
-        var window = InputDialog.Shell(owner, Tr.T("Печать"), panel, Tr.T("Печать"));
+        var window = InputDialog.Shell(owner, Tr.T("Печать"), panel, Tr.T("Печать"), test);
         window.Closing += (_, e) =>
         {
             if (window.DialogResult != true) return;

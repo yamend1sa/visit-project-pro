@@ -47,7 +47,7 @@ public sealed class SpecEditor : DockPanel
         Binding To(string path) => new(path) { UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged };
         _grid.Columns.Add(new DataGridTextColumn { Header = Tr.T("Характеристика"), Width = 245, Binding = new Binding("Name") { Mode = BindingMode.OneWay }, IsReadOnly = true });
         _grid.Columns.Add(new DataGridTextColumn { Header = Tr.T("Значение"), Width = 95, Binding = To("Value") });
-        _grid.Columns.Add(new DataGridTextColumn { Header = Tr.T("Ед."), Width = 55, Binding = new Binding("Unit") { Mode = BindingMode.OneWay }, IsReadOnly = true });
+        _grid.Columns.Add(new DataGridTextColumn { Header = Tr.T("Ед."), Width = 64, Binding = new Binding("Unit") { Mode = BindingMode.OneWay }, IsReadOnly = true });
         _grid.Columns.Add(new DataGridTextColumn { Header = Tr.T("Источник"), Width = new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = 150, Binding = To("Source") });
         Children.Add(_grid);
     }
@@ -112,7 +112,8 @@ public sealed class CatalogWindow : Window
     {
         _vm = vm;
         (Owner, Title, Width, Height, MinWidth, MinHeight) = (owner, pick ? Tr.F($"Выбор модели: {Tr.Low(EquipmentEditor.TypeName(type!.Value))}") : Tr.T("Каталог оборудования"), 1180, 720, 900, 480);
-        (WindowStartupLocation, ShowInTaskbar, FontFamily, FontSize, Background) = (WindowStartupLocation.CenterOwner, false, new("Segoe UI"), 13, Theme.Get("Panel"));
+        this.Dress();
+        (WindowStartupLocation, ShowInTaskbar, Background) = (WindowStartupLocation.CenterOwner, false, Theme.Get("Panel"));
         _types = [.. Enum.GetValues<DeviceType>().Where(t => Params.For(t).Any(p => p.Key is not (Param.PurchasePrice or Param.SalePrice)))];
         _type.ItemsSource = _types.Select(x => Tr.Text(EquipmentEditor.TypeName(x))).ToList();
         _type.SelectedIndex = Math.Max(0, _types.IndexOf(type ?? DeviceType.Camera));

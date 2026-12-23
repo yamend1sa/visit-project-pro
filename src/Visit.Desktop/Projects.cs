@@ -107,7 +107,6 @@ public partial class MainWindow
         if (to.View is { } v) _vm.View = v.View;
         _vm.Status = Tr.F($"Проект «{to.Name}»");
         ShowTabs();
-        _assistant?.Follow();
         _crmWindow?.Follow();
         Dispatcher.BeginInvoke(() =>
         {
@@ -174,8 +173,6 @@ public partial class MainWindow
             foreach (var t in _tabs) t.Project.Dispose();
             KeepPanels();
             SaveSettings();
-            _assistant?.Close();
-            _ai.Dispose();
             // Текущий проект назван последним: уже открытый файл просто показывается.
             (System.Windows.Application.Current as App)?.LetNextStart();
             if (_restart) Process.Start(new ProcessStartInfo(Environment.ProcessPath!, [.. _tabs.Append(_tab).Select(t => t.Project.Path).OfType<string>()]));

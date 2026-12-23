@@ -46,7 +46,7 @@ Step "Папка выпуска"
 $release = "artifacts/release/$name"
 $checks = "$release/Проекты для проверки"
 New-Item -ItemType Directory -Force "$checks/Замер быстродействия" | Out-Null
-Copy-Item $setup, scripts/prepare-ai.ps1 $release
+Copy-Item $setup $release
 Copy-Text "docs/USER_GUIDE.md" "$release/Руководство.txt"
 Copy-Text "docs/release/Прочитайте.txt" "$release/Прочитайте.txt"
 Copy-Text "docs/release/ПРОВЕРКА_WINDOWS.md" "$release/Проверка в Windows.txt"
@@ -58,7 +58,8 @@ Copy-Item "samples/Нагрузка*.visit", scripts/benchmark.cmd "$checks/За
 $files = if (Test-Path .git) { & git -c core.quotepath=off ls-files --cached --others --exclude-standard; if ($LASTEXITCODE -ne 0) { throw "git ls-files" } }
          else { Get-ChildItem -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Where-Object { $_ -notmatch '^artifacts/|(^|/)(bin|obj|\.vs)/' } }
 # Снимки и протоколы прежних проверок остаются в папке проекта: в них пути сборки, и весят они больше кода.
-foreach ($f in $files | Where-Object { $_ -notlike "docs/evidence/*" }) {
+# Удалённый, но ещё не записанный в git файл числится в списке, хотя на диске его нет.
+foreach ($f in $files | Where-Object { $_ -notlike "docs/evidence/*" -and (Test-Path -LiteralPath $_) }) {
     $to = "$release/Исходники/$f"
     New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
     Copy-Item -LiteralPath $f $to

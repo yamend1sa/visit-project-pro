@@ -123,15 +123,23 @@ public sealed class Stage8ReleaseTests : IDisposable
         Assert.DoesNotContain("crm.db", list);
     }
 
-    /// <summary>Программа не обращается в интернет: сеть есть только у связи с помощником на этом же компьютере.</summary>
+    /// <summary>Программа не обращается к сети.</summary>
     [Fact]
     public void D44_program_has_no_outside_connections()
     {
-        var net = new System.Text.RegularExpressions.Regex(@"\b(HttpClient|WebClient|HttpWebRequest|WebRequest|TcpClient|UdpClient|SocketsHttpHandler|ClientWebSocket|SmtpClient|TelemetryClient|WhisperGgmlDownloader)\b|using System\.Net\.(Http|Sockets)");
+        var net = new System.Text.RegularExpressions.Regex(@"\b(HttpClient|WebClient|HttpWebRequest|WebRequest|TcpClient|UdpClient|SocketsHttpHandler|ClientWebSocket|SmtpClient|TelemetryClient)\b|using System\.Net\.(Http|Sockets)");
         var found = Directory.EnumerateFiles(Path.Combine(Root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Replace('\\', '/').Contains("/obj/") && net.IsMatch(File.ReadAllText(f))).Select(Path.GetFileName);
-        Assert.Equal(["LocalEngine.cs"], found);
-        string engine = File.ReadAllText(Path.Combine(Root, "src", "Visit.Infrastructure", "Ai", "LocalEngine.cs"));
-        Assert.All(System.Text.RegularExpressions.Regex.Matches(engine, @"https?://[^""/]+").Select(m => m.Value), a => Assert.StartsWith("http://127.0.0.1", a));
+        Assert.Empty(found);
+    }
+
+    /// <summary>Решение заказчика от 23.12.2026: искусственного интеллекта в программе нет, в том числе среди её библиотек.</summary>
+    [Fact]
+    public void No_ai_in_the_program()
+    {
+        var ai = new System.Text.RegularExpressions.Regex(@"Whisper|Onnx|LLama|Ollama|Qwen|OpenAI|Anthropic|Extensions\.AI|SemanticKernel|TorchSharp|ML\.NET", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var files = Directory.EnumerateFiles(Path.Combine(Root, "src"), "*", SearchOption.AllDirectories).Where(f => !f.Replace('\\', '/').Contains("/obj/") && !f.Replace('\\', '/').Contains("/bin/") && Path.GetExtension(f) is ".cs" or ".xaml" or ".csproj" or ".json" or ".tsv")
+            .Append(Path.Combine(Root, "Directory.Packages.props"));
+        Assert.Empty(files.Where(f => ai.IsMatch(File.ReadAllText(f))).Select(Path.GetFileName));
     }
 }

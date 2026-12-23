@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Visit.Application;
 using Visit.Core;
@@ -80,12 +81,12 @@ public sealed partial class MainViewModel : ObservableObject
     public IReadOnlySet<Guid> Conflicts { get; set; } = new HashSet<Guid>();
 
     [ObservableProperty] public partial object? Properties { get; private set; }
-    [ObservableProperty] public partial IReadOnlyList<LineRow> Rows { get; private set; } = [];
+    [ObservableProperty] public partial ObservableCollection<LineRow> Rows { get; private set; } = [];
     [ObservableProperty] public partial IReadOnlyList<Choice<Guid>> Floors { get; private set; } = [];
     [ObservableProperty] public partial IReadOnlyList<Choice<Guid>> CableTypes { get; private set; } = [];
 
     [ObservableProperty] public partial bool ReadOnly { get; set; }
-    [ObservableProperty] public partial IReadOnlyList<TrayRow> Trays { get; private set; } = [];
+    [ObservableProperty] public partial ObservableCollection<TrayRow> Trays { get; private set; } = [];
     [ObservableProperty] public partial IReadOnlyList<ValueChange> Changes { get; private set; } = [];
 
     // Ведомости считаются, только когда их таблица открыта, см. RefreshTable.
@@ -156,7 +157,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public TrayRow? SelectedTray
     {
-        get => Selection.Kind == SelectionKind.Segment ? Trays.FirstOrDefault(t => t.R.SegmentId == Selection.Id) : null;
+        get => Selection.Kind == SelectionKind.Segment && !_following ? Trays.FirstOrDefault(t => t.R.SegmentId == Selection.Id) : null;
         set
         {
             if (value is null) return;
@@ -232,7 +233,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public LineRow? SelectedRow
     {
-        get => Selection.Kind == SelectionKind.Line ? Rows.FirstOrDefault(r => r.Id == Selection.Id) : null;
+        get => Selection.Kind == SelectionKind.Line && !_following ? Rows.FirstOrDefault(r => r.Id == Selection.Id) : null;
         set { if (value is not null) Selection = new(SelectionKind.Line, value.Id); }
     }
 
@@ -363,8 +364,13 @@ public sealed partial class MainViewModel : ObservableObject
         List<Choice<Guid>> trays = [new(default, Tr.T("Тип не задан")), .. State.TrayTypes.Values.OrderBy(t => t.Order).Select(t => new Choice<Guid>(t.Id, t.Name))];
         if (!trays.SequenceEqual(TrayTypes)) { var id = TrayTypeId; TrayTypes = trays; TrayTypeId = id; OnPropertyChanged(nameof(TrayTypeId)); }
         var net = Net;
-        Rows = [.. Editor.Result.Lines.Select(l => new LineRow(l, Tr.Text(Systems.Name(Systems.Of(State, l.Line))), Glyphs.Row(State.CableTypes[l.Line.CableTypeId].Color), Tr.Text(Tables.PortText(State, net, l.Line, true)), Tr.Text(Tables.PortText(State, net, l.Line, false)), Tr.Text(Tables.LimitText(State, l))))];
-        Trays = [.. Editor.Result.Trays.Select(t => new TrayRow(t))];
+        // Пока строки заменяются, таблица считает, что ничего не выделено: иначе новая строка останется без подсветки.
+        _following = true;
+        OnPropertyChanged(nameof(SelectedRow));
+        OnPropertyChanged(nameof(SelectedTray));
+        Rows = Follow(Rows, [.. Editor.Result.Lines.Select(l => new LineRow(l, Tr.Text(Systems.Name(Systems.Of(State, l.Line))), Glyphs.Row(State.CableTypes[l.Line.CableTypeId].Color), Tr.Text(Tables.PortText(State, net, l.Line, true)), Tr.Text(Tables.PortText(State, net, l.Line, false)), Tr.Text(Tables.LimitText(State, l))))]);
+        Trays = Follow(Trays, [.. Editor.Result.Trays.Select(t => new TrayRow(t))]);
+        _following = false;
         Changes = Editor.LastValues;
         if (Editor.LastChange.Length > 0) Status = Tr.Text(Editor.LastChange);
         (Properties as PropertiesBase)?.Refresh();
@@ -380,6 +386,19 @@ public sealed partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(Totals));
         OnPropertyChanged(nameof(Equipment));
         PlanChanged();
+    }
+
+    private bool _following;
+
+    /// <summary>Меняет в таблице только те строки, где изменились значения: построить все строки заново в несколько раз дольше.</summary>
+    private static ObservableCollection<T> Follow<T>(ObservableCollection<T> rows, List<T> next)
+    {
+        const int few = 12;
+        if (rows.Count != next.Count) return new(next);
+        var changed = Enumerable.Range(0, next.Count).Where(i => !Equals(rows[i], next[i])).Take(few + 1).ToList();
+        if (changed.Count > few) return new(next);
+        foreach (int i in changed) rows[i] = next[i];
+        return rows;
     }
 
     /// <summary>Открытая таблица внизу окна. Остальные обновляются, когда их откроют: на 2 000 камер все вместе занимают секунды.</summary>
@@ -405,6 +424,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void PlanChanged()
     {
+        RefreshOutline();
         OnPropertyChanged(nameof(Plan));
         OnPropertyChanged(nameof(ScaleText));
         OnPropertyChanged(nameof(ScaleMissing));
@@ -452,6 +472,7 @@ public sealed partial class MainViewModel : ObservableObject
         };
         OnPropertyChanged(nameof(SelectedRow));
         OnPropertyChanged(nameof(SelectedTray));
+        OnPropertyChanged(nameof(SelectedOutline));
         if (Table == "equipment") OnPropertyChanged(nameof(SelectedEquipment));
         FollowCamera();
         Redraw?.Invoke();

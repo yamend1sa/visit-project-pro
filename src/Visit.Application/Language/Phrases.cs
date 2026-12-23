@@ -175,7 +175,7 @@ public sealed partial class Phrases
         return null;
     }
 
-    // «Модель не выбрана. Факт: нет модели», «230 Вт, остаток 179 Вт»: тексты из разных мест кода стоят подряд, знак между ними относится к любому из них.
+    // «230 Вт, остаток 179 Вт»: тексты из разных мест кода стоят подряд, знак между ними относится к любому из них.
     private string? Sentences(string text)
     {
         foreach (var m in Joint().Matches(text).Where(m => m.Index > 0))

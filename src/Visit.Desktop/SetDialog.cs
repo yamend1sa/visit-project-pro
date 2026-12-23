@@ -58,7 +58,7 @@ public static class SetDialog
         }
 
         var files = new StackPanel { Visibility = print ? Visibility.Collapsed : Visibility.Visible, Children = { Line([T(Tr.T("Документы"), 110), .. texts.Select(x => x.Box), T(Tr.T("таблицы всегда и в Excel"), 170)]), Line([T(Tr.T("Чертежи"), 110), .. drawings.Select(x => x.Box)]) } };
-        var look = new Button { Content = Tr.T("Просмотр листов…"), HorizontalAlignment = HorizontalAlignment.Left };
+        var look = new Button { Content = Tr.T("Просмотр листов…") };
         var panel = new StackPanel
         {
             Margin = new(18), Width = 620,
@@ -69,7 +69,7 @@ public static class SetDialog
                     new StackPanel { Children = { Column(Tr.T("Чертежи"), checks.Where(x => ProjectSet.IsDrawing(x.Document) && x.Document < SetDocument.FactJournal).Select(x => x.Box)), Column(Tr.T("\nИсполнительная документация"), checks.Where(x => x.Document >= SetDocument.FactJournal).Select(x => x.Box)) } }),
                 Line(T(Tr.T("Формат листа"), 110), format, T(Tr.T("   Масштаб планов"), 135), scale),
                 files,
-                Line(T(Tr.T("Разработал"), 110), names[0], T(Tr.T("Проверил"), 80), names[1]), Line(T(Tr.T("Утвердил"), 110), names[2], T(Tr.T("Договор"), 80), names[3]), error, look,
+                Line(T(Tr.T("Разработал"), 110), names[0], T(Tr.T("Проверил"), 80), names[1]), Line(T(Tr.T("Утвердил"), 110), names[2], T(Tr.T("Договор"), 80), names[3]), error,
             },
         };
         look.Click += (_, _) =>
@@ -85,7 +85,7 @@ public static class SetDialog
             catch (Exception e) when (e is DomainException or VisitFileException) { error.Text = Tr.Text(e.Message); }
         };
         SetChoice? result = null;
-        var window = InputDialog.Shell(owner, print ? Tr.T("Что напечатать") : Tr.T("Выпуск комплекта"), panel, print ? Tr.T("Далее…") : Tr.T("Выбрать папку…"));
+        var window = InputDialog.Shell(owner, print ? Tr.T("Что напечатать") : Tr.T("Выпуск комплекта"), panel, print ? Tr.T("Далее…") : Tr.T("Выбрать папку…"), look);
         window.Closing += (_, e) =>
         {
             if (window.DialogResult != true) return;
@@ -110,7 +110,7 @@ public static class SetDialog
         DockPanel.SetDock(list, Dock.Top);
         root.Children.Add(list);
         root.Children.Add(new Border { Margin = new(10, 0, 10, 10), Child = image });
-        var window = new Window { Title = Tr.T("Просмотр листов"), Owner = owner, Content = root, Width = 1120, Height = 780, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontFamily = new("Segoe UI"), FontSize = 13 };
+        var window = new Window { Title = Tr.T("Просмотр листов"), Owner = owner, Content = root, Width = 1120, Height = 780, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false }.Dress();
         window.PreviewKeyDown += (_, e) => { if (e.Key != System.Windows.Input.Key.Escape) return; e.Handled = true; window.Close(); };
         list.SelectedIndex = 0;
         window.ShowDialog();

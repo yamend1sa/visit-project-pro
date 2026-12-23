@@ -28,7 +28,17 @@ public static partial class TableDialog
     /// <returns>Результат apply либо null при отмене.</returns>
     public static T? Ask<T>(Window owner, string title, string note, Column[] columns, IEnumerable<EditRow> rows, string[]? blank, Func<IReadOnlyList<EditRow>, T> apply) where T : class
     {
+        columns = [.. columns.Select(c => c with { Width = Ui.Fit(c.Header, c.Width) })];
         var items = new ObservableCollection<EditRow>(rows);
+        // Столбец расширяется под свои тексты, пока окно помещается на экран ноутбука.
+        double spare = 1200 - columns.Sum(c => c.Width);
+        for (int i = 0; i < columns.Length && spare > 0; i++)
+        {
+            double extra = Math.Min(spare, items.Select(r => r.Cells[i]).OrderByDescending(x => x.Length).Take(5).Select(x => Math.Min(380, Ui.Fit(x, 0))).DefaultIfEmpty().Max() - columns[i].Width);
+            if (extra <= 0) continue;
+            columns[i] = columns[i] with { Width = columns[i].Width + extra };
+            spare -= extra;
+        }
         var grid = new DataGrid { ItemsSource = items, IsReadOnly = false, CanUserAddRows = false, CanUserDeleteRows = false, CanUserSortColumns = false, SelectionUnit = DataGridSelectionUnit.FullRow, Height = 380, Margin = new Thickness(0, 10, 0, 8) };
         for (int i = 0; i < columns.Length; i++)
         {
@@ -37,6 +47,7 @@ public static partial class TableDialog
             grid.Columns.Add(c.Choices is null ? new DataGridTextColumn { Header = c.Header, Width = c.Width, Binding = binding, IsReadOnly = c.ReadOnly }
                 : new DataGridComboBoxColumn { Header = c.Header, Width = c.Width, ItemsSource = c.Choices, SelectedItemBinding = binding, EditingElementStyle = new Style(typeof(ComboBox), (Style)System.Windows.Application.Current.FindResource(typeof(ComboBox))) });
         }
+        if (grid.Columns[^1] is DataGridTextColumn last) Titles.Stretch(last);
         var add = new Button { Content = Tr.T("Добавить строку") };
         add.Click += (_, _) => { var r = new EditRow(null, [.. blank!]); items.Add(r); grid.SelectedItem = r; grid.ScrollIntoView(r); };
         var remove = new Button { Content = Tr.T("Удалить строку") };

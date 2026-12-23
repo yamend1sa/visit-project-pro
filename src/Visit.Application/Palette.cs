@@ -13,27 +13,31 @@ public static class Palette
 {
     public static readonly IReadOnlyList<Tone> Tones =
     [
-        // Фоны
-        new("Surface", "#FFFFFF", "#1E2327"), new("Panel", "#F5F7F9", "#16191C"), new("Field", "#FFFFFF", "#14181B"), new("Canvas", "#FFFFFF", "#1A1F23"), new("Desk", "#E9EDF0", "#101315"),
-        new("Hover", "#E1EBF2", "#2C3A45"), new("Selection", "#DCEAF3", "#26404F"), new("TotalRow", "#F0F4F7", "#2A3238"), new("EditedRow", "#FFF8E5", "#3A3220"),
-        new("InfoBox", "#E4EDF3", "#22343F"), new("WarnBox", "#FFE8B8", "#4A3A12"), new("Weekend", "#F3F5F7", "#191D20"), new("Event", "#B9D8EA", "#23506B"), new("EventDone", "#C8D3DB", "#39444C"),
+        // Фоны. Тёмные — серо-синие, как в САПР: рамка темнее панелей, поля ввода и таблицы утоплены, цвет остаётся чертежу и предупреждениям.
+        new("Panel", "#DDE2E7", "#1B2129"), new("Surface", "#F3F5F7", "#2A313B"), new("Field", "#FFFFFF", "#1F252D"), new("Canvas", "#FFFFFF", "#212830"), new("Desk", "#C9CFD6", "#14181D"),
+        new("Hover", "#E0E7EE", "#3A4452"), new("Selection", "#C9E0F5", "#1A4365"), new("TotalRow", "#E5E9ED", "#343D49"), new("EditedRow", "#FFF6DD", "#3A3423"),
+        new("InfoBox", "#E2EDF8", "#22364A"), new("WarnBox", "#FBE7B5", "#463A1A"), new("Weekend", "#ECEFF2", "#242A32"), new("Event", "#B5D6E8", "#1F4E68"), new("EventDone", "#C9D2DA", "#37414B"),
+        // Кнопка окна и её край
+        new("Button", "#FFFFFF", "#38424F"), new("ButtonHover", "#E6EFF8", "#465262"), new("ButtonEdge", "#A9B3BD", "#515E6E"),
         // Текст
-        new("Ink", "#1D2830", "#E4E9EC"), new("Muted", "#5A6873", "#A3B0BA"), new("Error", "#B42318", "#FF8F85"), new("Warning", "#8A5A00", "#E8B84A"), new("Advice", "#1F5FBF", "#86B8FF"),
-        new("Selected", "#C4400C", "#FF9A66"), new("Link", "#0F5C8C", "#6DB8E3"), new("CableInk", "#1F7A4D", "#5FCB95"),
-        // Заливка кнопки и текст на ней
-        new("Accent", "#0F5C8C", "#1F6E9E"), new("OnAccent", "#FFFFFF", "#FFFFFF"),
+        new("Ink", "#1A2129", "#E3E7EB"), new("Muted", "#4E5964", "#AEB7C1"), new("Error", "#AE2012", "#FF9389"), new("Warning", "#7A4D00", "#E5B64E"), new("Advice", "#1553A8", "#8DBDF7"),
+        new("Selected", "#0063B8", "#55B4FF"), new("Link", "#0A599E", "#6FBBF2"), new("CableInk", "#1B6E45", "#5BC48F"),
+        // Заливка и текст на ней
+        new("Accent", "#0B62A8", "#1569AD"), new("OnAccent", "#FFFFFF", "#FFFFFF"), new("Danger", "#C42B1C", "#C42B1C"),
         // Линии и значки: текстом не служат
-        new("Border", "#CFD6DC", "#3A444C"), new("FieldBorder", "#7F8D98", "#74838F"), new("GridLine", "#E6EAED", "#2E363C"), new("Thumb", "#A9B4BC", "#56636D"), new("ThumbHover", "#7F8D98", "#7A8994"),
-        new("TrayInk", "#7A8691", "#93A0AB"), new("EventEdge", "#7FA9C1", "#4D86A6"), new("WarningMark", "#E0A800", "#F0C24B"),
+        new("Border", "#C2CAD2", "#3D4754"), new("FieldBorder", "#7F8A95", "#7D8997"), new("GridLine", "#E1E6EA", "#333D49"), new("Thumb", "#AEB7C0", "#515D6C"), new("ThumbHover", "#87919B", "#6C7988"),
+        new("TrayInk", "#6E7A85", "#93A0AB"), new("EventEdge", "#7FA9C1", "#3F7FA3"), new("WarningMark", "#E0A800", "#E8B93F"),
+        // Сетка поля чертежа
+        new("GridFine", "#F1F4F6", "#262E37"), new("GridBold", "#DFE5EA", "#303A45"),
     ];
 
     /// <summary>Какой текст на каком фоне бывает.</summary>
     public static readonly IReadOnlyList<(string Text, string Back)> TextPairs =
     [
-        .. from back in new[] { "Surface", "Panel", "Field", "Canvas", "Desk", "Hover", "Selection", "TotalRow", "EditedRow", "InfoBox", "WarnBox", "Weekend", "Event", "EventDone" } select ("Ink", back),
+        .. from back in new[] { "Surface", "Panel", "Field", "Canvas", "Desk", "Hover", "Selection", "TotalRow", "EditedRow", "InfoBox", "WarnBox", "Weekend", "Event", "EventDone", "Button", "ButtonHover" } select ("Ink", back),
         .. from back in new[] { "Surface", "Panel", "Field", "Canvas", "Hover", "TotalRow", "InfoBox", "Weekend", "Selection" } select ("Muted", back),
         .. from text in new[] { "Error", "Warning", "Advice", "Link" } from back in new[] { "Surface", "Panel", "Field", "Canvas", "TotalRow", "EditedRow", "Selection" } select (text, back),
-        ("Selected", "Surface"), ("Selected", "Canvas"), ("CableInk", "Surface"), ("CableInk", "Canvas"), ("OnAccent", "Accent"),
+        ("Selected", "Surface"), ("Selected", "Canvas"), ("CableInk", "Surface"), ("CableInk", "Field"), ("CableInk", "Canvas"), ("OnAccent", "Accent"), ("OnAccent", "Danger"),
     ];
 
     public static string Get(string key, bool dark) => (Tones.FirstOrDefault(t => t.Key == key) ?? throw new ArgumentException($"Нет цвета «{key}».", nameof(key))).Of(dark);

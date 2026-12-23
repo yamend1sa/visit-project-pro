@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Visit.Application;
-using Visit.Application.Assist;
 using Visit.Application.Language;
 using Visit.Core;
 using Visit.Infrastructure;
@@ -55,7 +54,7 @@ public sealed partial class Stage8LanguageTests
         Assert.Equal(kk.Keys.Order(StringComparer.Ordinal), en.Keys.Order(StringComparer.Ordinal));
         Assert.All(kk.Concat(en), t => Assert.Equal("", Phrases.Fault(t.Key, t.Value)));
         // Обозначения не переводятся.
-        foreach (var word in new[] { "PoE", "DXF", "PDF", "DWG", "AWG", "GGUF", "U)" })
+        foreach (var word in new[] { "PoE", "DXF", "PDF", "DWG", "AWG", "U)" })
             Assert.All(kk.Concat(en).Where(t => Regex.IsMatch(t.Key, $@"(?<!\w){Regex.Escape(word)}(?!\w)")), t => Assert.Contains(word, t.Value));
 
         static Dictionary<string, string> Read(string code) => Phrases.Read(File.ReadAllText(Path.Combine(Root(), $"src/Visit.Application/Language/{code}.tsv"))).ToDictionary(t => t.Key, t => t.Value);
@@ -96,13 +95,13 @@ public sealed partial class Stage8LanguageTests
     {
         Assert.Equal("The project could not be opened: The project file is damaged: there is no project database. Open a backup.",
             En.Text("Не удалось открыть проект: Файл проекта повреждён: нет базы проекта. Откройте резервную копию."));
-        Assert.Equal("Камера 4: rotation 0° → 90°", En.Text("Камера 4: поворот 0° → 90°"));
-        Assert.Equal("Tray 1, Этаж 1: 22 m, 2 cables, fill 0,8%, limit 40%", En.Text("Лоток 1, Этаж 1: 22 м, кабелей 2, заполнение 0,8 % при пределе 40 %"));
-        Assert.Equal("Холл: The device is not connected to any line. Actual: 0 lines", En.Text("Холл: Устройство не подключено ни к одной линии. Факт: 0 линий"));
+        Assert.Equal("Камера 4: visible 80%, blind 12 m²", En.Text("Камера 4: видно 80 %, слепая 12 м²"));
+        Assert.Equal("UTP Cat.5e: new coils 2, to purchase 610 m; used 420,5 m; left 189,5 m.", En.Text("UTP Cat.5e: новых бухт 2, закупить 610 м; расход 420,5 м; остаток 189,5 м."));
+        Assert.Equal("Холл: The device is not connected to any line", En.Text("Холл: Устройство не подключено ни к одной линии"));
         Assert.Equal("Парақта 10000 жолдан көп. Файлды бөліңіз.", Kk.Text("На листе больше 10000 строк. Разделите файл."));
     }
 
-    /// <summary>Все замечания, ответы и предложения примера этапа 6: русскими остаются только названия из проекта и примеры команд в кавычках.</summary>
+    /// <summary>Все замечания и предложения примера этапа 6: русскими остаются только названия из проекта и примеры команд в кавычках.</summary>
     [Fact]
     public void D41_real_messages_of_the_sample_leave_no_russian_words()
     {
@@ -134,20 +133,9 @@ public sealed partial class Stage8LanguageTests
     {
         var r = Calculator.Calculate(S);
         foreach (var i in CheckReport.Create(S).Issues) foreach (var t in new[] { i.Reason, i.Fact, i.Limit }) yield return t;
-        foreach (var topic in Enum.GetValues<Topic>())
-        {
-            var e = Explainer.Explain(S, r, topic, topic == Topic.Line ? S.Lines.Keys.First() : default);
-            yield return e.Title;
-            foreach (var l in e.Lines) yield return l;
-        }
         foreach (var row in S.Estimates.Values.SelectMany(v => Estimator.Calculate(S, v).Rows)) foreach (var t in new[] { row.Basis, row.Problem ?? "", row.Reasons }) yield return t;
-        foreach (var text in new[] { "перенеси камеру 4 на 2 метра вправо", "поверни камеру 1 на 90 градусов", "высота камеры 4 — 3 метра", "архив 30 дней", "удали камеру 1", "удали всё", "камера", "запас 200 %", "покажи второй этаж", "добавь", "поставь камеру в подвале" })
-        {
-            var c = CommandParser.Parse(text, S, S.Floors.Values.OrderBy(f => f.Order).First().Id, null, CatalogSeed.TestModels);
-            yield return c.Text;
-            if (c is not Command.Propose p) continue;
-            foreach (var t in p.Set.Notes.Concat(p.Set.Items.SelectMany(i => new[] { i.Title, i.Why }))) yield return t;
-        }
+        var advice = CabinetAdvice.For(S, CatalogSeed.TestModels);
+        foreach (var t in advice.Notes.Concat(advice.Items.SelectMany(i => new[] { i.Title, i.Why }))) yield return t;
     }
 
     // ---------- Данные пользователя ----------
@@ -157,10 +145,10 @@ public sealed partial class Stage8LanguageTests
     {
         // Помещение названо словом, которое есть в словаре.
         Assert.NotEqual("Материалы", En.T("Материалы"));
-        Assert.Equal("Материалы: rotation 0° → 90°", En.Text("Материалы: поворот 0° → 90°"));
-        Assert.Equal("There is no room “Материалы” on the plan.", En.Text("Помещения «Материалы» на плане нет."));
+        Assert.Equal("Материалы: select a row.", En.Text("Материалы: выберите строку."));
+        Assert.Equal("“Материалы” is already marked for removal.", En.Text("«Материалы» уже отмечено к снятию."));
         string room = "Материалы";
-        Assert.Equal("There is no room “Материалы” on the plan.", En.F($"Помещения «{room}» на плане нет."));
+        Assert.Equal("“Материалы” is already marked for removal.", En.F($"«{room}» уже отмечено к снятию."));
         // Незнакомый текст остаётся как есть.
         Assert.Equal("Кабинет Иванова, 2-й этаж", En.Text("Кабинет Иванова, 2-й этаж"));
         // Своё значение в списке с подсказками сохраняется, а выбранное из списка возвращается русским.

@@ -7,8 +7,6 @@
     <!-- Только ради исправленной версии: PDFsharp просит 8.0.1 с известными уязвимостями. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="ACadSharp" />
-    <PackageReference Include="Whisper.net" />
-    <PackageReference Include="Whisper.net.Runtime" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
   </ItemGroup>

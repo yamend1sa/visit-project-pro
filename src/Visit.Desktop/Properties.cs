@@ -50,7 +50,7 @@ public sealed class DeviceProperties(MainViewModel vm, Guid id) : PropertiesBase
     public double Rotation { get => D.RotationDeg; set => Change(Tr.T("Поворот устройства"), Same(value, D.RotationDeg), d => d with { RotationDeg = (value % 360 + 360) % 360 }); }
     public IReadOnlyList<Choice<SystemKind?>> SystemsList { get; } = SystemChoices(true);
     public SystemKind? OwnSystem { get => D.OwnSystem; set => Change(Tr.T("Система устройства"), value == D.OwnSystem, d => d with { OwnSystem = value }); }
-    public string Slack => Tr.F($"Запас на конце линии: {Calculator.EndSlack(S, D):0.##} м");
+    public string Slack => Tr.F($"{Calculator.EndSlack(S, D):0.##} м");
 
     public bool FitsRack => Rack.Fits(D.Type);
     public bool InCabinet => D.CabinetId is not null;

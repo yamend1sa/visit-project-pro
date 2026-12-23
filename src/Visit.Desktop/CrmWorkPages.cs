@@ -85,7 +85,7 @@ public sealed class ScheduleView : FrameworkElement
         foreach (var (a, row, lane) in _items)
         {
             var box = Box(a, row, lane);
-            dc.DrawRoundedRectangle(Glyphs.Tone(a.Done ? "EventDone" : "Event"), new Pen(Glyphs.Tone(a.Id == Selected ? "Link" : "EventEdge"), a.Id == Selected ? 2 : 1), box, 3, 3);
+            dc.DrawRectangle(Glyphs.Tone(a.Done ? "EventDone" : "Event"), new Pen(Glyphs.Tone(a.Id == Selected ? "Link" : "EventEdge"), a.Id == Selected ? 2 : 1), box);
             if (box.Width > 30) dc.DrawText(Drawing.Text($"{_s.Sites[a.SiteId].Name}: {a.Stage}", 11, Glyphs.Ink, box.Width - 8), new(box.X + 4, box.Y + 4));
         }
         var clash = new Pen(Glyphs.Selected, 1.6);

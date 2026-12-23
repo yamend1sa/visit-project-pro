@@ -44,6 +44,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; При обновлении убираются библиотеки прежней версии. Проекты и данные пользователя лежат вне {app}.
 Type: files; Name: "{app}\*.dll"
+; Библиотеки распознавания речи версий 0.9–1.0: помощника в программе больше нет.
+Type: filesandordirs; Name: "{app}\runtimes"
 
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs

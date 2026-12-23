@@ -16,7 +16,7 @@ public static class Benchmark
 {
     private const int Repeats = 5;
 
-    public static async Task<string> Run(MainViewModel vm, SceneArea area, string ai, IProgress<string> progress, double? firstOpen = null)
+    public static async Task<string> Run(MainViewModel vm, SceneArea area, IProgress<string> progress, double? firstOpen = null)
     {
         var computer = Computer.Read();
         var state = vm.State;
@@ -38,7 +38,6 @@ public static class Benchmark
         text.Add($"Видеокарта: {computer.Video}{(computer.VideoGb is { } g ? $", {g:0.#} ГБ" : "")}; драйвер {computer.Driver}; уровень ускорения WPF {computer.RenderTier} из 2");
         text.Add($"Накопитель: {computer.Disk}, свободно {computer.FreeGb:0} ГБ");
         text.Add($"Версия программы: {typeof(Benchmark).Assembly.GetName().Version?.ToString(3)}");
-        text.Add(ai);
         text.Add($"Набор данных: «{state.Name}»; этажей {state.Floors.Count}, камер {cameras}, устройств {state.Devices.Count}, линий {state.Lines.Count}, участков {state.Segments.Count}, объектов плана {state.PlanObjects.Count}");
         foreach (var same in state.Plans.Values.Where(p => state.Attachments.ContainsKey(p.AttachmentId)).GroupBy(p => (state.Attachments[p.AttachmentId].FileName, state.Attachments[p.AttachmentId].Size, p.Width, p.Height, p.Kind)))
             text.Add($"Подложка: {same.Key.FileName}, {same.Key.Size / 1024.0:0} КБ, {same.Key.Width:0} × {same.Key.Height:0} {(same.Key.Kind == PlanKind.Pdf ? "пт (PDF)" : "точек")}; этажей с ней: {same.Count()}");
@@ -177,6 +176,6 @@ public partial class MainWindow
         double first = watch.Elapsed.TotalMilliseconds;
         // Вопрос о слабом компьютере не нужен: измеряются оба режима 3D.
         _vm.BeforeScene = () => { };
-        return await Benchmark.Run(_vm, SceneArea, _ai.Report, new Progress<string>(t => _vm.Status = $"Замер: {t}"), first);
+        return await Benchmark.Run(_vm, SceneArea, new Progress<string>(t => _vm.Status = $"Замер: {t}"), first);
     }
 }

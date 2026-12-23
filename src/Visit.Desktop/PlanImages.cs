@@ -2,6 +2,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Visit.Application;
 using Visit.Core;
 using Visit.Infrastructure;
 
@@ -32,6 +33,43 @@ public static class PlanImages
             catch (Exception e) when (e is VisitFileException or NotSupportedException or IOException or OutOfMemoryException) { }
         }
         _last = (plan.AttachmentId, plan.PageIndex, image);
+        return image;
+    }
+
+    private static (BitmapSource From, BitmapSource Image)? _dark;
+    private static (Guid Attachment, bool Value)? _scan;
+
+    /// <summary>Чертёж, а не фотография: PDF, DWG, DXF или снимок, где больше половины листа — чистая бумага.</summary>
+    public static bool IsDrawing(ProjectState s, Plan plan)
+    {
+        if (plan.Kind != PlanKind.Image) return true;
+        if (_scan is { } k && k.Attachment == plan.AttachmentId) return k.Value;
+        bool value = false;
+        if (Get(s, plan) is { } image)
+        {
+            const int side = 200;
+            var small = new FormatConvertedBitmap(new TransformedBitmap(image, new ScaleTransform(Math.Min(1, (double)side / image.PixelWidth), Math.Min(1, (double)side / image.PixelHeight))), PixelFormats.Bgr32, null, 0);
+            var pixels = new uint[small.PixelWidth * small.PixelHeight];
+            small.CopyPixels(pixels, small.PixelWidth * 4, 0);
+            value = DrawingTone.IsDrawing(pixels);
+        }
+        _scan = (plan.AttachmentId, value);
+        return value;
+    }
+
+    /// <summary>Чертёж для тёмного поля: белая бумага прозрачна, чёрные линии светлые, оттенок цветных линий сохранён.</summary>
+    public static BitmapSource? Dark(ProjectState s, Plan plan)
+    {
+        if (Get(s, plan) is not { } from) return null;
+        if (_dark is { } d && ReferenceEquals(d.From, from)) return d.Image;
+        var source = from.Format == PixelFormats.Bgr32 || from.Format == PixelFormats.Pbgra32 ? from : new FormatConvertedBitmap(from, PixelFormats.Bgr32, null, 0);
+        int w = source.PixelWidth, h = source.PixelHeight;
+        var pixels = new uint[w * h];
+        source.CopyPixels(pixels, w * 4, 0);
+        System.Threading.Tasks.Parallel.For(0, h, y => DrawingTone.Darken(pixels.AsSpan(y * w, w)));
+        var image = BitmapSource.Create(w, h, 96, 96, PixelFormats.Pbgra32, null, pixels, w * 4);
+        image.Freeze();
+        _dark = (from, image);
         return image;
     }
 

@@ -42,7 +42,8 @@ public static partial class EquipmentImportDialog
         var items = new ObservableCollection<Row>(matches.Select(m => new Row(m, s)));
         var grid = new DataGrid { ItemsSource = items, IsReadOnly = false, CanUserAddRows = false, CanUserDeleteRows = false, Height = 400, Margin = new Thickness(0, 10, 0, 8), RowHeight = 30 };
         void Col(string header, string path, double width) => grid.Columns.Add(new DataGridTextColumn { Header = header, Width = width, IsReadOnly = true, Binding = new Binding(path) { Mode = BindingMode.OneWay } });
-        Col(Tr.T("Строка"), "M.Row.Number", 55); Col(Tr.T("Идентификатор"), "M.Row.ExternalId", 115); Col(Tr.T("Модель"), "M.Row.Title", 170); Col(Tr.T("Место"), "M.Row.Place", 120); Col(Tr.T("Сопоставление"), "State", 112); Col(Tr.T("Отличия: в проекте → в файле"), "Differences", 270);
+        Col(Tr.T("Строка"), "M.Row.Number", 60); Col(Tr.T("Идентификатор"), "M.Row.ExternalId", 115); Col(Tr.T("Модель"), "M.Row.Title", 170); Col(Tr.T("Место"), "M.Row.Place", 120); Col(Tr.T("Сопоставление"), "State", 112); Col(Tr.T("Отличия: в проекте → в файле"), "Differences", 270);
+        Titles.Stretch(grid.Columns[^1]);
         DataGridTemplateColumn Combo(string header, string source, string value, double width)
         {
             var box = new FrameworkElementFactory(typeof(ComboBox));

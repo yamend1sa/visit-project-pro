@@ -1,9 +1,7 @@
 using Visit.Application;
-using Visit.Application.Assist;
 using System.Globalization;
 using Visit.Core;
 using Visit.Infrastructure;
-using Visit.Infrastructure.Ai;
 using Visit.Tool;
 
 // samples <план.pdf> <каталог>  — создать примеры;  report <файл.visit>  — независимый отчёт по сохранённому файлу.
@@ -32,7 +30,6 @@ switch (args)
         var stage5 = CrmSamples.Stage5(pdf);
         VisitFile.Save(Path.Combine(dir, "Пример этапа 5.visit"), stage5);
         VisitFile.Save(Path.Combine(dir, "Пример этапа 6.visit"), SceneSamples.Stage6(pdf));
-        VisitFile.Save(Path.Combine(dir, "Проверка 37.visit"), LabelMaker.Scenario37());
         var temp = Directory.CreateTempSubdirectory("visit-crm-").FullName;
         try
         {
@@ -85,26 +82,6 @@ switch (args)
         Releases.Save(target, Releases.Build(InternalDocument.Create(calculated, proposal, day, "Рабочая редакция", ReleasePolicy.Evaluate(project, checks).Blocks, checks.Issues, [.. project.Decisions.Values]), "Внутренняя смета", formats, null));
         Releases.Save(target, Releases.Build(VariantComparison.Create(project, [.. project.Estimates.Values.OrderBy(v => v.Order).Select(v => (v, Estimator.Calculate(project, v)))], proposal, null, day, true), "Сравнение вариантов", formats, new([])));
         return 0;
-    // labels <план.pdf> <каталог> [число] [control]  — создать настроечный или контрольный набор
-    case ["labels", var pdfFile, var folder, .. var rest]:
-        LabelMaker.Create(folder, rest.Length > 0 ? int.Parse(rest[0]) : 500, SceneSamples.Stage6(File.ReadAllBytes(pdfFile)), rest is [_, "control"]);
-        return 0;
-    // quality <каталог набора> [каталог установленных наборов ИИ или -] [части через запятую]  — измерить качество
-    case ["quality", var folder, .. var rest]:
-        return await AiTool.Measure(folder, rest.Length > 0 && rest[0] != "-" ? rest[0] : null, rest.Length > 1 ? rest[1] : null);
-    // ai-pack <папка>  — дописать контрольные суммы в visit-ai.json; ai-install <папка или zip> <каталог>
-    case ["ai-pack", var folder]:
-        var packed = AiStore.Seal(folder, AiManifest.Read(File.ReadAllText(Path.Combine(folder, AiManifest.FileName))));
-        Console.WriteLine($"{packed.Title}: файлов {packed.Files.Count}, {packed.Size / 1e9:0.00} ГБ");
-        return 0;
-    case ["ai-install", var source, var target]:
-        Console.WriteLine($"Установлено: {new AiStore(target).Install(source).Title}");
-        return 0;
-    case ["fake-engine", .. var options]:
-        return await AiTool.FakeEngine(options);
-    // Тот же подставной движок под именем llama-server.exe внутри проверочного набора.
-    case [var first, ..] when first.StartsWith("-") && Path.GetFileNameWithoutExtension(Environment.ProcessPath) == "llama-server":
-        return await AiTool.FakeEngine(args);
     // crm-restore <копия.visitcrm> <новая папка> — развернуть базу; crm <папка> — число записей и суммы.
     case ["crm-restore", var copy, var place]:
         CrmStore.Restore(copy, place);

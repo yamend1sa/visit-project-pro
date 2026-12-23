@@ -27,7 +27,7 @@ public sealed partial class MainViewModel
     public IReadOnlyList<Choice<Phase>> Phases { get; } = [new(Phase.Works, Tr.T("Все работы")), new(Phase.Before, Tr.T("До работ")), new(Phase.After, Tr.T("После работ"))];
     partial void OnShowCoverageChanged(bool value) => Redraw?.Invoke();
     partial void OnShowStatusChanged(bool value) => Redraw?.Invoke();
-    partial void OnPhaseChanged(Phase value) => Redraw?.Invoke();
+    partial void OnPhaseChanged(Phase value) { RefreshOutline(); Redraw?.Invoke(); }
 
     /// <summary>Место устройства в показанном состоянии объекта; null — там его нет.</summary>
     public Placement? Where(Device d) => Phase switch

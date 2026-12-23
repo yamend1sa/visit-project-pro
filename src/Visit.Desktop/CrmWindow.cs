@@ -20,7 +20,7 @@ public sealed partial class CrmWindow : Window
     private readonly MainViewModel _vm;
     private readonly CrmStore _store;
     private readonly TreeView _tree = new() { BorderThickness = new(0), Margin = new(0, 6, 0, 6) };
-    private readonly TextBlock _title = new() { FontSize = 16, FontWeight = FontWeights.SemiBold, Margin = new(12, 10, 12, 2), TextTrimming = TextTrimming.CharacterEllipsis }, _status = new() { Margin = new(10, 5, 10, 6), TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _title = new() { FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new(12, 10, 12, 2), TextTrimming = TextTrimming.CharacterEllipsis }, _status = new() { Margin = new(10, 5, 10, 6), TextWrapping = TextWrapping.Wrap };
     private readonly TabControl _tabs = new() { Margin = new(8, 4, 8, 0) };
     private readonly Dictionary<string, Guid> _selected = [];
     private Guid? _client, _site;
@@ -36,7 +36,8 @@ public sealed partial class CrmWindow : Window
     {
         (_main, _vm, _store) = (main, vm, store);
         (Title, Owner, Width, Height, MinWidth, MinHeight) = (Tr.T("Клиенты и объекты"), main, 1300, 790, 1000, 560);
-        (WindowStartupLocation, FontFamily, FontSize) = (WindowStartupLocation.CenterOwner, new("Segoe UI"), 13);
+        this.Dress();
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Use(BackgroundProperty, "Panel");
         Theme.Changed += Refresh;
         Closed += (_, _) => Theme.Changed -= Refresh;

@@ -16,7 +16,7 @@ public partial class MainWindow
     private static readonly string XlsxFilter = Tr.T("Книга Excel (*.xlsx)|*.xlsx");
 
     /// <summary>Рабочий вариант. Утверждённая редакция не меняется, поэтому команды правки её не принимают.</summary>
-    private EstimateVariant Working => _vm.Variant ?? throw new DomainException(_vm.Revision is null ? Tr.T("Сначала создайте вариант сметы.") : Tr.T("Утверждённая редакция не меняется. Выберите рабочий вариант или откройте новую редакцию: «Смета» → «Новая рабочая редакция из утверждённой»."));
+    private EstimateVariant Working => _vm.Variant ?? throw new DomainException(_vm.Revision is null ? Tr.T("Сначала создайте вариант сметы.") : Tr.T("Утверждённая редакция не меняется. Выберите рабочий вариант или откройте новую редакцию: команда «Новая редакция» на вкладке «Выпуск»."));
 
     private void EditVariant(string title, Func<Window, ProjectState, EstimateVariant, ProjectState?> ask) => Run(() =>
     {
@@ -253,7 +253,7 @@ public partial class MainWindow
         var v = Working;
         var targets = Pricing.Targets(_vm.State, v);
         if (targets.Count == 0) throw new DomainException(Tr.T("В смете нет позиций с закупочной ценой: выберите модели оборудования или проложите кабель."));
-        if (_vm.Prices.Book.Items.Count == 0) throw new DomainException(Tr.T("Прайсы не загружены: «Смета» → «Загрузить прайс поставщика»."));
+        if (_vm.Prices.Book.Items.Count == 0) throw new DomainException(Tr.T("Прайсы не загружены: команда «Загрузить прайс поставщика» на вкладке «Смета»."));
         if (EstimateDialogs.Match(this, _vm.Prices.Book, targets) is not { } chosen) return;
         if (_vm.Try(Tr.T("Цены поставщиков"), s => chosen.Aggregate(s, (x, c) => EstimateEditor.SetPrice(x, v.Id, Pricing.Snapshot(c.Target, c.Offer))))) _vm.Status = Tr.F($"Перенесено цен: {chosen.Count}. Утверждённые редакции и другие варианты не изменились.");
     });

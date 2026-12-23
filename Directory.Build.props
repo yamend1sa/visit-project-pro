@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <Company>VISIT SERVICE</Company>
     <Product>VISIT Project Pro</Product>
     <Nullable>enable</Nullable>
@@ -11,6 +11,8 @@
     <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
     <!-- В DLL и PDB не должно быть папок сборочной машины. -->
     <PathMap>$(MSBuildThisFileDirectory)=/visit/</PathMap>
+    <!-- Ссылка на GitHub в PDB хранит путь папки сборки, PathMap на неё не действует. -->
+    <EnableSourceLink>false</EnableSourceLink>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
   </PropertyGroup>

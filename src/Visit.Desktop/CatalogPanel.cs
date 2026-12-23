@@ -22,33 +22,35 @@ public sealed class CatalogPanel : DockPanel
     }
 
     private MainViewModel _vm = null!;
-    private readonly TextBox _search = new() { ToolTip = Tr.T("Марка, модель или тип") };
-    private readonly ListBox _list = new() { BorderThickness = new(0) };
-    private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Margin = new(8, 4, 8, 6) };
+    private readonly TextBox _search = new() { Margin = new(8) };
+    private readonly ListBox _list = new();
+    private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Margin = new(9, 6, 9, 7) };
 
     public CatalogPanel()
     {
-        var top = new StackPanel { Margin = new(8, 4, 8, 4), Children = { new TextBlock { Text = Tr.T("Поиск"), Margin = new(0, 0, 0, 3) }.Use(TextBlock.ForegroundProperty, "Muted"), _search } };
+        Paint.SetHint(_search, Tr.T("Марка, модель или тип"));
+        var top = new Border { Child = _search, BorderThickness = new(0, 0, 0, 1) }.Use(Border.BorderBrushProperty, "Border");
         SetDock(top, Dock.Top);
         _note.Use(TextBlock.ForegroundProperty, "Muted");
-        SetDock(_note, Dock.Bottom);
+        var foot = new Border { Child = _note, BorderThickness = new(0, 1, 0, 0) }.Use(Border.BorderBrushProperty, "Border");
+        SetDock(foot, Dock.Bottom);
         Children.Add(top);
-        Children.Add(_note);
+        Children.Add(foot);
         Children.Add(_list);
-        _list.Use(Control.BackgroundProperty, "Panel");
-        ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
+        _list.SetResourceReference(StyleProperty, "PaletteList");
         System.Windows.Automation.AutomationProperties.SetName(_search, Tr.T("Поиск в каталоге"));
         System.Windows.Automation.AutomationProperties.SetName(_list, Tr.T("Модели каталога"));
 
         var icon = new FrameworkElementFactory(typeof(DeviceIcon));
         icon.SetBinding(DeviceIcon.TypeProperty, new Binding(nameof(Row.Type)) { Mode = BindingMode.OneWay });
+        icon.SetValue(DeviceIcon.SizeProperty, 32.0);
         icon.SetBinding(VisibilityProperty, new Binding(nameof(Row.NoPhoto)) { Mode = BindingMode.OneWay });
         var photo = new FrameworkElementFactory(typeof(Image));
         photo.SetBinding(Image.SourceProperty, new Binding(nameof(Row.Photo)) { Mode = BindingMode.OneWay });
         var picture = new FrameworkElementFactory(typeof(Grid));
         picture.SetValue(WidthProperty, 40.0);
         picture.SetValue(HeightProperty, 40.0);
-        picture.SetValue(MarginProperty, new Thickness(0, 2, 8, 2));
+        picture.SetValue(MarginProperty, new Thickness(0, 4, 10, 4));
         picture.SetValue(DockProperty, Dock.Left);
         picture.AppendChild(icon);
         picture.AppendChild(photo);
