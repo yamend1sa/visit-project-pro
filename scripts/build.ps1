@@ -35,6 +35,11 @@ Invoke-Checked dotnet @("test", "VisitProjectPro.slnx", "--configuration", "Rele
 Step "Публикация"
 $publish = "artifacts/publish/win-x64"
 Invoke-Checked dotnet @("publish", "./src/Visit.Desktop/Visit.Desktop.csproj", "--configuration", "Release", "--runtime", "win-x64", "--self-contained", "true", "--no-restore", "--output", "./$publish")
+# Каталог поставщика делается из его прайс-листа и в репозиторий не входит:
+#   dotnet run --project tools/Visit.Tool -c Release -- goods <прайс.xlsx> artifacts/goods/INTANT.visitgoods
+$goods = "artifacts/goods/INTANT.visitgoods"
+if (Test-Path $goods) { New-Item -ItemType Directory -Force "$publish/Suppliers" | Out-Null; Copy-Item $goods "$publish/Suppliers/" }
+else { Write-Host "Каталога поставщика нет ($goods). Выпуск собирается без него: прайс-лист загрузит пользователь." }
 if ($SkipInstaller) { Write-Host "Готово: $publish"; return }
 
 Step "Установщик"

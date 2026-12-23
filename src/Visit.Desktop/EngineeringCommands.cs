@@ -28,7 +28,7 @@ public partial class MainWindow
     {
         if (!_vm.Try(Tr.F($"Модель: {m.Title}"), s =>
         {
-            s = EquipmentEditor.SetModel(s, d.Id, m, _vm.Catalog.Photo(m));
+            s = EquipmentEditor.SetModel(s, d.Id, m, _vm.Photo(m));
             return focal is null ? s : s with { Devices = s.Devices.SetItem(d.Id, s.Devices[d.Id] with { Info = s.Devices[d.Id].Info with { FocalMm = focal } }) };
         })) return;
         _vm.LastModels[m.Type] = m;
@@ -92,7 +92,7 @@ public partial class MainWindow
         if (Current is not { Type: DeviceType.Ups } d || CatalogWindow.Pick(this, _vm, DeviceType.Battery) is not { } m) return;
         _vm.Try(Tr.T("Аккумулятор ИБП"), s =>
         {
-            s = EquipmentEditor.AddModel(s, m, _vm.Catalog.Photo(m));
+            s = EquipmentEditor.AddModel(s, m, _vm.Photo(m));
             var x = s.Devices[d.Id];
             return EquipmentEditor.Prune(s with { Devices = s.Devices.SetItem(d.Id, x with { Info = x.Info with { BatteryModelId = m.Id, BatteryCount = Math.Max(1, x.Info.BatteryCount) } }) });
         });
@@ -102,7 +102,7 @@ public partial class MainWindow
     {
         if (_vm.Selection.Kind != SelectionKind.Line || CatalogWindow.Pick(this, _vm, DeviceType.Sfp) is not { } m) return;
         var id = _vm.Selection.Id;
-        _vm.Try(Tr.T("SFP-модули линии"), s => { s = EquipmentEditor.AddModel(s, m, _vm.Catalog.Photo(m)); return EquipmentEditor.Prune(s with { Lines = s.Lines.SetItem(id, s.Lines[id] with { SfpModelId = m.Id }) }); });
+        _vm.Try(Tr.T("SFP-модули линии"), s => { s = EquipmentEditor.AddModel(s, m, _vm.Photo(m)); return EquipmentEditor.Prune(s with { Lines = s.Lines.SetItem(id, s.Lines[id] with { SfpModelId = m.Id }) }); });
     });
 
     private void OnReplaceDevice(object sender, RoutedEventArgs e) => Run(() =>
@@ -110,7 +110,7 @@ public partial class MainWindow
         if (Current is not { } d) return;
         if (EquipmentEditor.IsPart(d.Type) || CatalogWindow.Pick(this, _vm, d.Type) is not { } m) return;
         Guid fresh = default;
-        if (_vm.Try(Tr.F($"Замена: {d.Name}"), s => { (s, fresh) = EquipmentEditor.Replace(EquipmentEditor.AddModel(s, m, _vm.Catalog.Photo(m)), d.Id, m); return s; })) _vm.GoTo(fresh);
+        if (_vm.Try(Tr.F($"Замена: {d.Name}"), s => { (s, fresh) = EquipmentEditor.Replace(EquipmentEditor.AddModel(s, m, _vm.Photo(m)), d.Id, m); return s; })) _vm.GoTo(fresh);
     });
 
     private void OnRack(object sender, RoutedEventArgs e) => Run(() => { if (Current is { Type: DeviceType.Cabinet } d) OpenRack(d.Id); });
@@ -207,7 +207,7 @@ public partial class MainWindow
     });
 
     private void OnStreams(object sender, RoutedEventArgs e) => Run(() => Edit(Tr.T("Потоки записи"), TableDialog.Streams));
-    private void OnStorages(object sender, RoutedEventArgs e) => Run(() => Edit(Tr.T("Хранилище"), (o, s) => TableDialog.Storages(o, s, _vm.Catalog.Models)));
+    private void OnStorages(object sender, RoutedEventArgs e) => Run(() => Edit(Tr.T("Хранилище"), (o, s) => TableDialog.Storages(o, s, _vm.AllModels)));
 
     private void OnPickDisks(object sender, RoutedEventArgs e) => Run(() =>
     {
@@ -221,7 +221,7 @@ public partial class MainWindow
         if (PickDialog.Ask(this, Tr.F($"Диски: {d.Name}"), Tr.F($"Нужно {Tr.Text(Archive.Show(a.Need))} на {a.Days:0.##} сут.{(a.Missing.Count > 0 ? Tr.F($" Данные неполные: {string.Join(", ", Tr.Text(a.Missing).Take(4))}.") : "")} Полезная ёмкость считается по RAID."),
             [("RAID", 130), (Tr.T("Дисков"), 60), (Tr.T("Модель"), 210), (Tr.T("Полезно"), 80), (Tr.T("Стоимость, ₸"), 100), (Tr.T("Совместимость"), 280)], options,
             o => [Tr.Text(Archive.RaidName(o.Raid)), $"{o.Count}", o.Disk.Title, Tr.Text(Archive.Show(o.UsableBytes)), o.Cost is { } p ? $"{p:#,0.##}" : Tr.T("нет цены"), Tr.Text(o.Problem) ?? Tr.T("противоречий нет")], Tr.T("Выбрать")) is not { } x) return;
-        _vm.Try(Tr.T("Диски архива"), s => EquipmentEditor.Prune(Archive.SetStorage(EquipmentEditor.AddModel(s, x.Disk, _vm.Catalog.Photo(x.Disk)), d.Id, st => st with { DiskModelId = x.Disk.Id, DiskCount = x.Count, Raid = x.Raid })));
+        _vm.Try(Tr.T("Диски архива"), s => EquipmentEditor.Prune(Archive.SetStorage(EquipmentEditor.AddModel(s, x.Disk, _vm.Photo(x.Disk)), d.Id, st => st with { DiskModelId = x.Disk.Id, DiskCount = x.Count, Raid = x.Raid })));
     });
 
     // ---------- Правила, импорт, исправления ----------
@@ -270,9 +270,9 @@ public partial class MainWindow
     {
         if (e is MouseButtonEventArgs m && PickDialog.Ancestor<DataGridRow>(m.OriginalSource as DependencyObject) is null || _vm.SelectedIssue is not { Code: not IssueCode.None } issue) return;
         if (issue.Code == IssueCode.NoModel) { if (_vm.State.Devices.TryGetValue(issue.Id, out var d) && CatalogWindow.Pick(this, _vm, d.Type) is { } chosen) SetModel(d, chosen); return; }
-        var fixes = Fixes.For(_vm.State, issue, _vm.Catalog.Models);
+        var fixes = Fixes.For(_vm.State, issue, _vm.AllModels);
         if (fixes.Count == 0) throw new DomainException(Tr.T("В каталоге нет подходящей модели. Добавьте карточку или измените проект вручную."));
         if (PlannerDialogs.Fixing(this, _vm, issue, fixes) is not { } fix) return;
-        _vm.Try(fix.Title, s => fix.Apply(fix.Model is { } model ? EquipmentEditor.AddModel(s, model, _vm.Catalog.Photo(model)) : s));
+        _vm.Try(fix.Title, s => fix.Apply(fix.Model is { } model ? EquipmentEditor.AddModel(s, model, _vm.Photo(model)) : s));
     });
 }

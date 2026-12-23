@@ -16,8 +16,18 @@ public sealed record ArchiveLine(string Recorder, string Name, string Bitrate, s
 public sealed partial class MainViewModel
 {
     public CatalogStore Catalog { get; } = new(Path.Combine(App.DataDir, "Catalog"));
-    /// <summary>Карточки каталога и снимки проекта, которых в каталоге нет.</summary>
-    public IReadOnlyList<EquipmentModel> AllModels => [.. Catalog.Models, .. State.Models.Values.Where(m => Catalog.Models.All(c => c.Id != m.Id))];
+    /// <summary>Свои карточки и снимки проекта, которых среди них нет.</summary>
+    public IReadOnlyList<EquipmentModel> OwnModels => [.. Catalog.Models, .. State.Models.Values.Where(m => Catalog.Models.All(c => c.Id != m.Id))];
+    /// <summary>Всё, из чего можно выбирать: свои карточки, снимки проекта и каталог поставщика.</summary>
+    public IReadOnlyList<EquipmentModel> AllModels
+    {
+        get
+        {
+            var own = OwnModels;
+            var known = own.Select(m => m.Id).ToHashSet();
+            return [.. own, .. Goods.Models.Where(m => !known.Contains(m.Id))];
+        }
+    }
     /// <summary>Модель, выбранная последней: её получают следующие устройства этого типа.</summary>
     public Dictionary<DeviceType, EquipmentModel> LastModels { get; } = [];
 

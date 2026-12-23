@@ -885,8 +885,6 @@ ip-камера	IP camera
 Каталог не сохранён: {0}	The catalog was not saved: {0!}
 Каталог оборудования	Equipment catalog
 Каталог оборудования не прочитан, открыты тестовые карточки. Прежний файл сохранён: {0}	The equipment catalog could not be read, test cards are open. The previous file is kept: {0}
-Каталог пуст. Добавьте модели: «Оборудование → Каталог…».	The catalog is empty. Add models: “Equipment → Catalog…”.
-Каталог…	Catalog…
 Класс IK	IK rating
 Класс IP	IP rating
 Клиент	Client
@@ -985,7 +983,6 @@ ip-камера	IP camera
 Лоток уже на объекте	Tray already on site
 Лоток: укажите точки, завершите клавишей Enter или двойным щелчком. Shift — прямой угол.	Tray: click the points and finish with Enter or a double click. Shift for a right angle.
 МГц	MHz
-Марка, модель или тип	Brand, model or type
 Маркировка	Label
 Маркировка {0}	Label {0}
 Маркировка линии	Line label
@@ -1018,8 +1015,6 @@ ip-камера	IP camera
 Место в шкафу	Place in the cabinet
 Минимум доказан полным перебором.	The minimum is proven by exhaustive search.
 Минимум стоимости	Lowest cost
-Моделей: {0}. Выберите модель и щёлкните место на плане.	Models: {0}. Choose a model and click a place on the plan.
-Модели каталога	Catalog models
 Модели оборудования с фото и поиском	Equipment models with photos and search
 Модель	Model
 Модель 3D	3D model
@@ -3018,3 +3013,73 @@ ip-камера	IP camera
 Поворот {0}° · наклон {1}°	Rotation {0}° · tilt {1}°
 Высота {0} м	Height {0} m
 Уверенно узнать стены, двери и окна не удалось. Сомнительные показаны пунктиром: щёлкните верные или уменьшите строгость отбора справа.	Walls, doors and windows could not be recognised with confidence. Doubtful ones are dashed: click the correct ones or lower the strictness on the right.
+На уровень выше (Backspace)	Up one level (Backspace)
+На уровень выше	Up one level
+В смету…	To estimate…
+Подробнее…	Details…
+Разделы и товары каталога	Catalogue sections and goods
+Мои модели	My models
+Распродажа	Sale
+Модель, артикул или раздел	Model, item code or section
+Искать в этом разделе	Search in this section
+{0}: на план не ставится, его добавляют в смету.	{0}: not placed on the plan, add it to the estimate.
+Найдено: {0}. Выберите модель и щёлкните место на плане.	Found: {0}. Select a model and click a place on the plan.
+Каталог INTANT не загружен: «Оборудование → Каталог INTANT…».	The INTANT catalogue is not loaded: “Equipment → INTANT catalogue…”.
+INTANT, прайс от {0}: товаров {1}.	INTANT, price list of {0}: {1} items.
+{0} за {1}	{0} per {1}
+цена не задана	no price
+Щёлкните место на плане.	Click a place on the plan.
+На план не ставится.	Not placed on the plan.
+Арт. {0}. {1}	Item {0}. {1}
+Все модели	All models
+моя	mine
+Карточка из каталога INTANT. Чтобы изменить её, сделайте копию.	This card is from the INTANT catalogue. To change it, make a copy.
+Сметы в проекте ещё нет: будет создан вариант «{0}» по шаблону VISIT SERVICE.	The project has no estimate yet: variant “{0}” will be created from the VISIT SERVICE template.
+Строка добавится в вариант «{0}».	The row will be added to variant “{0}”.
+На плане уже стоит: {0} шт. Они в смете есть, эта строка добавится сверх них.	Already on the plan: {0} pcs. They are in the estimate, this row will be added on top of them.
+Добавить в смету	Add to estimate
+В смету «{0}» добавлено: {1} — {2} {3}.	Added to estimate “{0}”: {1} — {2} {3}.
+цена по запросу	price on request
+Ставится на план	Can be placed on the plan
+Каталог INTANT	INTANT catalogue
+Название, модель, артикул или код АГСК	Name, model, item code or AGSK code
+Разделы каталога	Catalogue sections
+Товары	Goods
+по запросу	on request
+Поставить на план	Place on plan
+Загрузить новый прайс…	Load a new price list…
+Загрузить прайс-лист…	Load price list…
+Скидка: {0} %…	Discount: {0} %…
+Со скидкой, ₸	Discounted, ₸
+Все товары	All goods
+Прайс от {0}. Показано {1} из {2}	Price list of {0}. Shown {1} of {2}
+Этот товар на план не ставится, его добавляют в смету.	This item is not placed on the plan, add it to the estimate.
+Каталог INTANT не загружен. Нажмите «Загрузить прайс-лист…» и выберите книгу Excel с прайсом INTANT.	The INTANT catalogue is not loaded. Click “Load price list…” and choose the INTANT price list workbook.
+В этом разделе ничего не найдено. Во всём каталоге найдено: {0}.	Nothing found in this section. Found in the whole catalogue: {0}.
+Цена по запросу	Price on request
+По прайсу {0}, скидка {1} %	List price {0}, discount {1} %
+Код АГСК	AGSK code
+Прайс-лист INTANT	INTANT price list
+Читаю прайс-лист…	Reading the price list…
+Каталог обновлён: прайс от {0}, товаров {1}, с ценой {2}. Цены в открытых проектах не изменились.	Catalogue updated: price list of {0}, {1} items, {2} with a price. Prices in open projects have not changed.
+Скидка INTANT	INTANT discount
+Ваша скидка от цены прайса, %	Your discount from the list price, %
+Скидка действует для новых моделей и строк сметы. Уже добавленное не изменилось.	The discount applies to new models and estimate rows. What was added before has not changed.
+Каталог INTANT…	INTANT catalogue…
+Весь прайс INTANT по разделам: фото, цены, установка на план и в смету	The whole INTANT price list by section: photos, prices, placing on the plan and in the estimate
+Мои модели…	My models…
+арт. {0}	item {0}
+Цены прайс-листа не в тенге. Каталог поставщика ведётся в тенге.	The price list is not in tenge. The supplier catalogue is kept in tenge.
+Это не прайс-лист INTANT: в книге нет таблицы со столбцами «Товар», «Артикул» и «Цена».	This is not an INTANT price list: the workbook has no table with the columns “Товар”, “Артикул” and “Цена”.
+Скидка поставщика не прочитана, цены показаны без неё.	The supplier discount could not be read, prices are shown without it.
+Каталог поставщика не прочитан: {0}. Загрузите прайс-лист ещё раз.	The supplier catalogue could not be read: {0}. Load the price list again.
+Этот прайс-лист от {0}, а действует более поздний — от {1}. Каталог не изменён.	This price list is of {0}, while a later one of {1} is in use. The catalogue has not changed.
+Прайс-лист не загружен: {0}	The price list was not loaded: {0}
+Скидка не сохранена: {0}	The discount was not saved: {0}
+Файл не распознан как книга Excel (.xlsx). Если он в старом формате .xls, сохраните его в Excel как .xlsx.	The file is not an Excel workbook (.xlsx). If it is in the old .xls format, save it in Excel as .xlsx.
+Найдено: {0}. Выберите товар, чтобы добавить его в смету.	Found: {0}. Select an item to add it to the estimate.
+Поиск	Search
+наценка	markup
+Цена клиента не выше закупочной. Задайте наценку или цену клиента	The client price is not above the purchase price. Set a markup or a client price
+позиций: {0}	items: {0}
+НАЦЕНКА НЕ ЗАДАНА: цена клиента не выше закупочной, позиций {0}. Кнопка «Наценки, налог и платежи».	NO MARKUP: the client price is not above the purchase price, items: {0}. Use the “Markups, tax and payments” button.

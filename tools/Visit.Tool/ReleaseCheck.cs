@@ -42,7 +42,7 @@ public static partial class ReleaseCheck
         foreach (var path in Directory.GetFiles(publish, "*", SearchOption.AllDirectories))
         {
             string name = Path.GetFileName(path), relative = Path.GetRelativePath(publish, path).Replace('\\', '/');
-            bool own = name.StartsWith("Visit", StringComparison.Ordinal) || name == "createdump.exe" && known.Contains("coreclr.dll");
+            bool own = name.StartsWith("Visit", StringComparison.Ordinal) || relative == $"Suppliers/{GoodsStore.FileName}" || name == "createdump.exe" && known.Contains("coreclr.dll");
             // Переводы библиотек среды .NET лежат в папке языка рядом с самими библиотеками.
             bool translation = name.EndsWith(".resources.dll", StringComparison.Ordinal) && known.Contains(name.Replace(".resources.dll", ".dll"));
             if (!own && !known.Contains(name) && !translation) problems.Add($"файл {relative} не относится ни к одному пакету");

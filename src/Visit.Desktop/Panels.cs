@@ -210,7 +210,7 @@ public partial class MainWindow
             ["fit"] = FitView, ["model"] = () => OnToggleModel(this, none), ["camera"] = () => OnCameraView(this, none), ["wide"] = () => OnWideTable(this, none),
             ["grid"] = () => OnGrid(this, none), ["rulers"] = () => OnRulers(this, none), ["ortho"] = () => OnOrtho(this, none),
             ["leftPanel"] = () => OnLeftPanel(this, none), ["rightPanel"] = () => OnRightPanel(this, none), ["bottomPanel"] = () => OnBottomPanel(this, none),
-            ["import"] = () => OnImport(this, none), ["findWalls"] = () => OnFindWalls(this, none), ["catalog"] = () => OnCatalog(this, none), ["check"] = () => OnCheckProject(this, none), ["help"] = () => OnHotKeys(this, none), ["command"] = Commands.Begin,
+            ["import"] = () => OnImport(this, none), ["findWalls"] = () => OnFindWalls(this, none), ["catalog"] = () => OnGoods(this, none), ["check"] = () => OnCheckProject(this, none), ["help"] = () => OnHotKeys(this, none), ["command"] = Commands.Begin,
         };
         foreach (var k in HotKeys.All)
         {
@@ -231,7 +231,7 @@ public partial class MainWindow
     {
         base.OnPreviewKeyDown(e);
         // Раскрытый список и меню сами обрабатывают стрелки, Enter и буквы.
-        if (Keyboard.FocusedElement is ComboBoxItem or ComboBox { IsDropDownOpen: true } or MenuItem) return;
+        if (Keyboard.FocusedElement is ComboBoxItem or ComboBox { IsDropDownOpen: true } or MenuItem || CatalogList.Takes(e.Key)) return;
         var focus = Keyboard.FocusedElement;
         if (focus is TextBox box && e.Key == Key.Escape)
         {

@@ -95,6 +95,7 @@ public class DraftingTests
             Find(code, @"\bKind = (?:[\w. ]+ \? )?""(\w+)""(?: : ""(\w+)"")?");
             Find(code, @"Icon\.Draw\(\w+, ""(\w+)""");
             if (Path.GetFileName(f) is "Tools.cs") Find(code, @"=> ""(\w+)""");
+            if (Path.GetFileName(f) is "GoodsRow.cs") Find(code, @"\(""[^""]+"", ""(\w+)""\)|\? ""(\w+)"" : ""(\w+)""");
             if (Path.GetFileName(f) is "MainRibbon.cs") Find(code, @"Tr\.T\(""[^""]*""\), ""(\w+)""");
         }
         Assert.Contains("eyeOff", used);

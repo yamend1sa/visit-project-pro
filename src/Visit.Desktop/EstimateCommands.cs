@@ -51,20 +51,25 @@ public partial class MainWindow
             [new(Tr.T("Название"), free), new(Tr.T("На основе"), _vm.Variant?.Name ?? template, [.. all.Select(v => v.Name), template])], a =>
             {
                 var from = all.FirstOrDefault(v => v.Name == a[1]) ?? _vm.Prices.Template.Estimate;
-                var start = s;
-                if (s.Proposal is null)
-                {
-                    var t = _vm.Prices.Template;
-                    var logo = t.Logo is null ? null : new Attachment(Guid.NewGuid(), t.LogoName, VisitFile.Hash(t.Logo), t.Logo.LongLength) { Data = t.Logo };
-                    start = s with { Proposal = t.Company with { Id = Guid.NewGuid(), LogoId = logo?.Id }, Attachments = logo is null ? s.Attachments : s.Attachments.Add(logo.Id, logo) };
-                }
-                (start, id) = EstimateEditor.Create(start, a[0], from);
+                (var start, id) = NewVariant(s, a[0], from);
                 return start;
             });
         if (next is null || !_vm.Try(Tr.T("Новый вариант сметы"), _ => next)) return;
         _vm.EditionId = id;
         ShowTab("estimate");
     });
+
+    /// <summary>Создаёт вариант сметы. Вместе с первым в проект приходят реквизиты и логотип из шаблона.</summary>
+    private (ProjectState State, Guid Id) NewVariant(ProjectState s, string name, EstimateVariant from)
+    {
+        if (s.Proposal is null)
+        {
+            var t = _vm.Prices.Template;
+            var logo = t.Logo is null ? null : new Attachment(Guid.NewGuid(), t.LogoName, VisitFile.Hash(t.Logo), t.Logo.LongLength) { Data = t.Logo };
+            s = s with { Proposal = t.Company with { Id = Guid.NewGuid(), LogoId = logo?.Id }, Attachments = logo is null ? s.Attachments : s.Attachments.Add(logo.Id, logo) };
+        }
+        return EstimateEditor.Create(s, name, from);
+    }
 
     private void OnRenameVariant(object sender, RoutedEventArgs e) => Run(() =>
     {
@@ -207,8 +212,9 @@ public partial class MainWindow
         var today = DateOnly.FromDateTime(DateTime.Today);
         var list = new List<Source> { new(Tr.T("своя"), Tr.T("Пустая строка"), "", "", new(Guid.NewGuid(), Section.Work, Materials.Shared, "", "шт", 1, null, null, null, "")) };
         list.AddRange(v.Rates.Where(r => r.Basis == WorkBasis.Manual).Select(r => new Source(Tr.T("работа"), r.Name, r.Rate is { } p ? $"{p:#,0.##} ₸" : Tr.T("ставка не задана"), Tr.T("расценки варианта"), new(Guid.NewGuid(), Section.Work, Materials.Shared, r.Name, r.Unit, 1, null, r.Rate, null, ""))));
-        list.AddRange(_vm.Prices.Book.Current.OrderBy(x => x.Supplier).ThenBy(x => x.Name).Select(x => Pricing.Offer(_vm.Prices.Book, x, false, today)).Select(o => new Source(Tr.T("прайс"), string.Join(' ', new[] { o.Item.Name, o.Item.Brand, o.Item.Article }.Where(t => t.Length > 0)),
-            o.Tenge is { } t ? $"{t:#,0.##} ₸" : Tr.F($"{o.Price:0.##} {o.Item.Currency}, нет курса"), $"{o.Item.Supplier}, {o.Item.PriceDate:dd.MM.yyyy}", new(Guid.NewGuid(), Section.Material, Materials.Shared, string.Join(' ', new[] { o.Item.Name, o.Item.Brand, o.Item.Article }.Where(n => n.Length > 0)), o.Item.Unit is { Length: > 0 } u ? u : "шт", 1, o.Tenge, null, null, $"прайс {o.Item.Supplier} от {o.Item.PriceDate:dd.MM.yyyy}"))));
+        list.AddRange(_vm.PriceBook.Current.OrderBy(x => x.Supplier).ThenBy(x => x.Name).Select(x => Pricing.Offer(_vm.PriceBook, x, true, today)).Select(o => new Source(Tr.T("прайс"), o.Item.Title,
+            o.Tenge is { } t ? $"{t:#,0.##} ₸" : Tr.F($"{o.Price:0.##} {o.Item.Currency}, нет курса"), $"{o.Item.Supplier}, {o.Item.PriceDate:dd.MM.yyyy}", _vm.Goods.Of(o.Item.Id) is { } g ? _vm.Goods.Row(g, 1)
+                : new(Guid.NewGuid(), Section.Material, Materials.Shared, o.Item.Title, o.Item.Unit is { Length: > 0 } u ? u : "шт", 1, o.Tenge, null, null, $"прайс {o.Item.Supplier} от {o.Item.PriceDate:dd.MM.yyyy}") { Supplier = new(o.Item.Supplier, o.Item.Article) })));
         if ((list.Count == 1 ? list[0] : PickDialog.Ask(this, Tr.T("Что добавить"), Tr.T("Строка добавится только в этот вариант."), [(Tr.T("Вид"), 60), (Tr.T("Наименование"), 330), (Tr.T("Цена"), 130), (Tr.T("Источник"), 220)], list, x => [x.Kind, x.Name, x.Price, x.From], Tr.T("Далее"))) is not { } from) return;
         if (FormDialog.Ask(this, Tr.T("Новая строка сметы"), "", Tr.T("Добавить"), ManualFields(from.Row), a => ReadManual(from.Row, a)) is not { } row) return;
         if (_vm.Try(Tr.F($"Строка сметы: {row.Name}"), s => EstimateEditor.AddManual(s, v.Id, row))) _vm.SelectedEstimate = _vm.EstimateRows.FirstOrDefault(x => x.R.Key == $"manual|{row.Id}");
@@ -253,8 +259,8 @@ public partial class MainWindow
         var v = Working;
         var targets = Pricing.Targets(_vm.State, v);
         if (targets.Count == 0) throw new DomainException(Tr.T("В смете нет позиций с закупочной ценой: выберите модели оборудования или проложите кабель."));
-        if (_vm.Prices.Book.Items.Count == 0) throw new DomainException(Tr.T("Прайсы не загружены: команда «Загрузить прайс поставщика» на вкладке «Смета»."));
-        if (EstimateDialogs.Match(this, _vm.Prices.Book, targets) is not { } chosen) return;
+        if (_vm.PriceBook.Items.Count == 0) throw new DomainException(Tr.T("Прайсы не загружены: команда «Загрузить прайс поставщика» на вкладке «Смета»."));
+        if (EstimateDialogs.Match(this, _vm.PriceBook, targets) is not { } chosen) return;
         if (_vm.Try(Tr.T("Цены поставщиков"), s => chosen.Aggregate(s, (x, c) => EstimateEditor.SetPrice(x, v.Id, Pricing.Snapshot(c.Target, c.Offer))))) _vm.Status = Tr.F($"Перенесено цен: {chosen.Count}. Утверждённые редакции и другие варианты не изменились.");
     });
 
@@ -421,10 +427,10 @@ public partial class MainWindow
                         rev = null;
                         var all = s.Estimates.Values.OrderBy(v => v.Order).Select(v => (Variant: v, Result: Estimator.Calculate(s, v))).ToList();
                         p = s.Proposal ?? Proposal.Empty;
-                        var hidden = new InternalSecrets([.. all.SelectMany(x => InternalSecrets.From(x.Result, p, x.Variant).Texts).Distinct()]);
+                        var hidden = new InternalSecrets([.. all.SelectMany(x => InternalSecrets.From(x.Result, p, x.Variant, s).Texts).Distinct()]);
                         return Releases.Build(VariantComparison.Create(s, all, p, Logo(p), DateOnly.FromDateTime(DateTime.Today), draft), "Сравнение вариантов", c.Formats, hidden);
                     default:
-                        var secrets = InternalSecrets.From(r, p, source);
+                        var secrets = InternalSecrets.From(r, p, source, s);
                         var parts = c.Each ? r.Systems.Select(x => (string?)x.System).Prepend(null) : [c.System];
                         return [.. parts.SelectMany(system => Releases.Build(ClientOffer.Create(r, p, Logo(p), day, edition, draft, system).ToReport(), Releases.SafeName($"КП{(p.Number.Length > 0 ? $" {p.Number}" : "")} — {tail}{(system is null ? "" : $", {system}")}"), c.Formats, secrets))];
                 }

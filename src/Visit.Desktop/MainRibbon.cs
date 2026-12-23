@@ -51,7 +51,7 @@ public partial class MainWindow
             r.Group(Tr.T("Итог"), "check", r.Big(check), r.Big(set)));
 
         r.Add(Tr.T("Оборудование"),
-            r.Group(Tr.T("Каталог"), "catalog", r.Big(C(Tr.T("Каталог…"), "catalog", OnCatalog, "catalog")), r.Small(C(Tr.T("Подобрать камеру…"), "findcam", OnPickCamera), C(Tr.T("Расставить камеры в зоне…"), "spread", OnLayout), C(Tr.T("Подобрать оборудование шкафа…"), "advice", OnAdvice),
+            r.Group(Tr.T("Каталог"), "catalog", r.Big(C(Tr.T("Каталог INTANT…"), "catalog", OnGoods, "catalog", Tr.T("Весь прайс INTANT по разделам: фото, цены, установка на план и в смету"))), r.Big(C(Tr.T("Мои модели…"), "model", OnCatalog)), r.Small(C(Tr.T("Подобрать камеру…"), "findcam", OnPickCamera), C(Tr.T("Расставить камеры в зоне…"), "spread", OnLayout), C(Tr.T("Подобрать оборудование шкафа…"), "advice", OnAdvice),
                 C(Tr.T("Импорт из Excel…"), "excel", OnImportEquipment), C(Tr.T("Сохранить шаблон Excel…"), "template", OnImportTemplate))),
             r.Group(Tr.T("Установить на план"), "camera", [.. Bigs(Tool.Camera, Tool.Cabinet), r.Small(Smalls(Tool.Switch, Tool.Socket, Tool.AccessPoint))]),
             r.Group(Tr.T("Шкаф, запись, питание"), "cabinet", r.Small(Smalls(Tool.Recorder, Tool.Server, Tool.Ups, Tool.PatchPanel, Tool.Organizer, Tool.OpticalCross, Tool.Pdu, Tool.Fan, Tool.Shelf, Tool.RadioBridge, Tool.PoeExtender))),

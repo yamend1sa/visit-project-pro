@@ -29,6 +29,8 @@ public static class Palette
         new("TrayInk", "#6E7A85", "#93A0AB"), new("EventEdge", "#7FA9C1", "#3F7FA3"), new("WarningMark", "#E0A800", "#E8B93F"),
         // Сетка поля чертежа
         new("GridFine", "#F1F4F6", "#262E37"), new("GridBold", "#DFE5EA", "#303A45"),
+        // Фотографии поставщика сняты на белом
+        new("Photo", "#FFFFFF", "#FFFFFF"),
     ];
 
     /// <summary>Какой текст на каком фоне бывает.</summary>

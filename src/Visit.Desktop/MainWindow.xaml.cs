@@ -48,6 +48,8 @@ public partial class MainWindow : Window
         SceneArea.Bind(_vm);
         _found.Bind(_vm);
         CatalogList.Bind(_vm);
+        CatalogList.EstimateRequested = g => Run(() => AddGoods(this, g));
+        CatalogList.DetailsRequested = OpenGoods;
         BuildRibbon();
         BindPlanField();
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.Title)) _tab.Refresh(); };

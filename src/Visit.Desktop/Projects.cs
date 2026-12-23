@@ -45,6 +45,7 @@ public partial class MainWindow
         PlanArea.Fit();
         if (_vm.Catalog.Load() is { } broken) Warn(broken);
         if (_vm.Prices.Load() is { } lost) Warn(lost);
+        _vm.LoadGoods();
         // Список читается один раз, до записи своих копий.
         var store = NewRecovery();
         foreach (var copy in store.FindAbandoned())

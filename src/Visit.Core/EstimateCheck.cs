@@ -7,6 +7,9 @@ public static class EstimateCheck
 {
     private static string Norm(string t) => string.Join(' ', t.ToLowerInvariant().Replace('ё', 'е').Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
+    /// <summary>Позиции, на которых исполнитель не зарабатывает: цена клиента не выше закупочной.</summary>
+    public static IReadOnlyList<EstimateRow> AtCost(EstimateResult r) => [.. r.Rows.Where(x => x.HasCost && x.Cost > 0 && x.Price <= x.Cost)];
+
     public static IReadOnlyList<Issue> Run(ProjectState s, EstimateVariant v, EstimateResult r)
     {
         var list = new List<Issue>();
@@ -39,6 +42,9 @@ public static class EstimateCheck
             else Add(Severity.NotChecked, x.Key, x.Name, $"Стоимость неполна: {x.Problem}", $"{x.Quantity:0.##} {x.Unit}", "", IssueCode.EstimatePrice);
         }
         foreach (var x in v.Extras.Where(x => x.Cost is null)) Add(Severity.Warning, $"extra|{x.Id}", x.Name, "Не задана наша цена, себестоимость занижена", "нет данных", "", IssueCode.None);
+        // Цены каталога приходят в смету сами: без наценки заказчик увидел бы закупочную цену.
+        if (AtCost(r) is { Count: > 0 } bare)
+            Add(Severity.Advice, "", "наценка", "Цена клиента не выше закупочной. Задайте наценку или цену клиента", $"позиций: {bare.Count}", "0", IssueCode.None);
         foreach (var e in r.Stale)
             Add(Severity.Warning, e.Key, "ручная правка", "Позиции, к которой относится правка, в проекте больше нет", string.Join(", ", new[] { e.Removed ? "удаление" : null, e.Quantity is { } q ? $"количество {q:0.##}" : null, e.Price is { } p ? $"цена {p:0.##}" : null, e.Markup is { } m ? $"наценка {m:0.##} %" : null, e.Discount is { } d ? $"скидка {d:0.##} %" : null, e.Cost is { } c ? $"закупка {c:0.##}" : null }.Where(t => t is not null)), "", IssueCode.EstimateStale);
         // Замена модели в варианте проверяется по-настоящему: порты, питание, архив, шкаф и обзор с новой моделью.

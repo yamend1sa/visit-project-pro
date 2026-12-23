@@ -470,7 +470,7 @@ public sealed partial class PlanView : FrameworkElement
         {
             (s, id) = ProjectCommands.AddDevice(s, type, _vm.FloorId, at, z);
             if (cabinet is not null) s = EquipmentEditor.PutInCabinet(s, id, cabinet);
-            return model is null ? s : EquipmentEditor.SetModel(s, id, model, _vm.Catalog.Photo(model));
+            return model is null ? s : EquipmentEditor.SetModel(s, id, model, _vm.Photo(model));
         }))
             _vm.Selection = new(SelectionKind.Device, id);
     }

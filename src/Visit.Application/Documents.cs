@@ -118,13 +118,24 @@ public sealed record ClientOffer(string Company, string Requisites, string Bank,
 /// <summary>Сведения, которых не должно быть в клиентском файле. Берутся из внутренней сметы для проверки готовых файлов.</summary>
 public sealed record InternalSecrets(IReadOnlyList<string> Texts)
 {
-    public static InternalSecrets From(EstimateResult r, Proposal p, EstimateVariant? v)
+    /// <param name="s">Проект: названия его товаров во всех вариантах разрешены в файлах заказчика.</param>
+    public static InternalSecrets From(EstimateResult r, Proposal p, EstimateVariant? v, ProjectState? s = null)
     {
         var texts = new List<string>();
         void Add(string? t) { foreach (var line in (t ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)) if (line.Length > 2) texts.Add(line); }
         Add(p.ServiceNotes);
-        foreach (var x in r.Rows.Concat(r.Removed)) { Add(x.Note); Add(x.Supplier); if (x.Reasons.Contains('×')) Add(x.Reasons); }
-        foreach (var x in r.Purchases) Add(x.Supplier);
+        // Поставщик выпускает товары и под своим именем: в названии такого товара оно законно, и по нему одному утечку не отличить.
+        var names = r.Rows.Select(x => x.Name).Concat(r.Provided.Select(x => x.Name)).Concat(s?.Models.Values.Select(m => m.Title) ?? [])
+            .Concat(s?.Estimates.Values.SelectMany(x => x.Manual.Select(m => m.Name).Concat(x.Substitutions.Select(y => y.Model.Title))) ?? []).Distinct().ToList();
+        void Supplier(string name) { if (!names.Any(n => n.Contains(name, StringComparison.OrdinalIgnoreCase))) Add(name); }
+        foreach (var x in r.Rows.Concat(r.Removed))
+        {
+            Add(x.Note);
+            Supplier(x.Supplier);
+            if (x.Supplier.Length > 0 && x.PriceSource.Contains(x.Supplier, StringComparison.OrdinalIgnoreCase)) Add(x.PriceSource);
+            if (x.Reasons.Contains('×')) Add(x.Reasons);
+        }
+        foreach (var x in r.Purchases) { Supplier(x.Supplier); if (x.Note.StartsWith("арт. ", StringComparison.Ordinal)) Add(x.Note); }
         foreach (var x in r.Tasks.SelectMany(t => t.Crew)) Add(x.Name);
         foreach (var x in r.Extras.Where(x => x.Included)) Add(x.Name);
         foreach (var x in v?.Edits ?? []) Add(x.Note);

@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Visit.Core;
 
 /// <summary>Уровни DORI по возрастанию плотности пикселей.</summary>
@@ -15,16 +17,40 @@ public sealed record CameraView(Guid Id, Point2 At, double Z, double RotationDeg
     public static double Strip(double hfovDeg, double distance) => 2 * distance * Math.Tan(hfovDeg * Math.PI / 360);
 
     /// <summary>Плотность в точке; NaN — точка в кадре, но разрешение неизвестно; null — точка вне кадра. Преграды не учитываются.</summary>
+    public double? Frame(Point2 p, double height) => new Optics(this).Frame(p, height);
+}
+
+/// <summary>Камера с готовыми синусами и тангенсами: кадр проверяется для тысяч точек подряд.</summary>
+public sealed class Optics(CameraView view)
+{
+    private readonly (double Sin, double Cos) _yaw = Math.SinCos(view.RotationDeg * Math.PI / 180), _tilt = Math.SinCos(view.TiltDeg * Math.PI / 180);
+    private readonly double _side = Math.Tan(view.Hfov * Math.PI / 360);
+    private readonly double? _up = view.Vfov is { } v ? Math.Tan(v * Math.PI / 360) : null;
+
+    public CameraView View => view;
+
+    /// <inheritdoc cref="CameraView.Frame"/>
     public double? Frame(Point2 p, double height)
     {
-        double yaw = RotationDeg * Math.PI / 180, tilt = TiltDeg * Math.PI / 180;
-        double dx = p.X - At.X, dy = p.Y - At.Y, dz = height - Z;
-        double along = dx * Math.Cos(yaw) + dy * Math.Sin(yaw), side = dy * Math.Cos(yaw) - dx * Math.Sin(yaw);
-        double depth = along * Math.Cos(tilt) - dz * Math.Sin(tilt), up = along * Math.Sin(tilt) + dz * Math.Cos(tilt);
-        if (depth <= 1e-6 || Math.Abs(side) > depth * Math.Tan(Hfov * Math.PI / 360) + 1e-9) return null;
-        if (Vfov is { } v && Math.Abs(up) > depth * Math.Tan(v * Math.PI / 360) + 1e-9) return null;
-        return ResolutionX is { } n ? Density(n, Strip(Hfov, depth)) : double.NaN;
+        double dx = p.X - view.At.X, dy = p.Y - view.At.Y, dz = height - view.Z;
+        double along = dx * _yaw.Cos + dy * _yaw.Sin, side = dy * _yaw.Cos - dx * _yaw.Sin;
+        double depth = along * _tilt.Cos - dz * _tilt.Sin, up = along * _tilt.Sin + dz * _tilt.Cos;
+        if (depth <= 1e-6 || Math.Abs(side) > depth * _side + 1e-9) return null;
+        if (_up is { } limit && Math.Abs(up) > depth * limit + 1e-9) return null;
+        return view.ResolutionX is { } n ? CameraView.Density(n, 2 * depth * _side) : double.NaN;
     }
+
+    /// <summary>Плотность в точке с учётом освещения, но не преград; null — точка не видна.</summary>
+    /// <param name="least">Плотность, ниже которой точка считается невидимой.</param>
+    public double? Bright(Point2 p, double height, bool dark, double least)
+    {
+        if (Frame(p, height) is not { } density || density < least - 1e-9) return null;
+        return dark && !(view.IrRange is { } ir && Math.Sqrt(Math.Pow(view.At.DistanceTo(p), 2) + Math.Pow(view.Z - height, 2)) <= ir + 1e-9) ? null : density;
+    }
+
+    /// <summary>То же с учётом преград.</summary>
+    public double? See(IReadOnlyList<Barrier> barriers, Point2 p, double height, bool dark, double least) =>
+        Bright(p, height, dark, least) is { } density && !Coverage.Hidden(barriers, view.At, view.Z, p, height) ? density : null;
 }
 
 /// <summary>Преграда обзору: отрезок стены или контур.</summary>
@@ -126,15 +152,6 @@ public static class Coverage
         return false;
     }
 
-    /// <summary>Плотность в точке с учётом преград и освещения; null — точка не видна.</summary>
-    /// <param name="least">Плотность, ниже которой точка считается невидимой.</param>
-    public static double? See(CameraView c, IReadOnlyList<Barrier> barriers, Point2 p, double height, bool dark, double least)
-    {
-        if (c.Frame(p, height) is not { } density || density < least - 1e-9) return null;
-        if (dark && !(c.IrRange is { } ir && Math.Sqrt(Math.Pow(c.At.DistanceTo(p), 2) + Math.Pow(c.Z - height, 2)) <= ir + 1e-9)) return null;
-        return Hidden(barriers, c.At, c.Z, p, height) ? null : density;
-    }
-
     /// <summary>Раскладывает зону на ячейки и для каждой находит лучший уровень и число камер.</summary>
     /// <param name="parts">Видимая часть каждой камеры: плотность в точке, NaN — неизвестна, null — не видно.</param>
     public static CoverageMap Map(ProjectState s, IReadOnlyList<Point2> zone, IReadOnlyList<Func<Point2, double?>> parts, double? cell = null)
@@ -182,7 +199,8 @@ public static class Coverage
             if (zone.Dark && view.IrRange is null) missing.Add((d, "дальность подсветки"));
             used.Add(d);
             double least = s.Threshold(ViewLevel.Detection) ?? 0;
-            parts.Add(p => See(view, barriers, p, zone.Height, zone.Dark, least));
+            var optics = new Optics(view);
+            parts.Add(p => optics.See(barriers, p, zone.Height, zone.Dark, least));
         }
         return new(zone, Map(s, zone.Points, parts, cell), used, missing);
     }
@@ -202,7 +220,25 @@ public static class Coverage
         if (x1 - x0 < 0.1 || y1 - y0 < 0.1) return null;
         var barriers = Barriers(s, floor);
         Point2[] box = [new(x0, y0), new(x1, y0), new(x1, y1), new(x0, y1)];
-        return Map(s, box, [.. views.Select<CameraView, Func<Point2, double?>>(c => p => See(c, barriers, p, height, false, least))], Math.Max(0.1, Math.Sqrt((x1 - x0) * (y1 - y0) / maxCells)));
+        return Map(s, box, [.. views.Select(c => new Optics(c)).Select<Optics, Func<Point2, double?>>(c => p => c.See(barriers, p, height, false, least))], Math.Max(0.1, Math.Sqrt((x1 - x0) * (y1 - y0) / maxCells)));
+    }
+}
+
+/// <summary>Какие ячейки зоны открыты из каждой точки установки. От модели камеры это не зависит, поэтому для сравнения моделей считается один раз.</summary>
+public sealed class ZoneSight
+{
+    internal List<Barrier> Barriers { get; }
+    internal List<Point2> Cells { get; }
+    internal List<Point2> Points { get; }
+    internal int[][] Open { get; }
+
+    public ZoneSight(ProjectState s, PlanObject zone, double height)
+    {
+        Barriers = Coverage.Barriers(s, zone.FloorId);
+        Cells = CameraPlanner.Cells(zone.Points, Math.Max(0.1, Math.Sqrt(Shapes.Area(zone.Points) / 700)));
+        Points = [.. CameraPlanner.Positions(zone.Points)];
+        Open = new int[Points.Count][];
+        Parallel.For(0, Points.Count, n => Open[n] = [.. Enumerable.Range(0, Cells.Count).Where(i => !Coverage.Hidden(Barriers, Points[n], height, Cells[i], zone.Height))]);
     }
 }
 
@@ -254,10 +290,19 @@ public static class CameraPlanner
     }
 
     /// <summary>
+    /// Самые дешёвые из камер с одинаковым обзором: расстановка у них совпадёт. В каталоге поставщика таких камер десятки, и перебирать все незачем.
+    /// </summary>
+    public static IEnumerable<EquipmentModel> Cheapest(IEnumerable<EquipmentModel> models) => models.Where(m => m.Type == DeviceType.Camera && m[Param.ResolutionX] is not null && m[Param.HfovWide] is not null)
+        .GroupBy(m => (m[Param.ResolutionX], Near(m[Param.HfovWide]), Near(m[Param.HfovTele]), Near(m[Param.VfovWide]), m[Param.FocalMin], m[Param.FocalMax], m[Param.IrRange] is { } r ? Math.Floor(r / 20) : -1))
+        .Select(g => g.MinBy(m => m[Param.PurchasePrice] ?? double.MaxValue)!);
+    private static double? Near(double? angle) => angle is { } a ? Math.Round(a / 5) : null;
+
+    /// <summary>
     /// Расставляет камеры по углам и сторонам зоны: каждый шаг добавляет положение с наибольшей новой площадью нужной плотности.
     /// </summary>
     /// <param name="goalPercent">Нужная доля зоны с плотностью по назначению.</param>
-    public static LayoutVariant Place(ProjectState s, PlanObject zone, EquipmentModel model, double height, double goalPercent, int maxCameras)
+    /// <param name="sight">Готовая видимость для этой зоны и высоты, если сравнивается несколько моделей.</param>
+    public static LayoutVariant Place(ProjectState s, PlanObject zone, EquipmentModel model, double height, double goalPercent, int maxCameras, ZoneSight? sight = null)
     {
         if (zone.Kind != PlanObjectKind.Zone) throw new DomainException("Выделите зону наблюдения.");
         double least = s.Threshold(ViewLevel.Detection) ?? 0;
@@ -265,14 +310,12 @@ public static class CameraPlanner
         var (sample, missing) = Coverage.View(model, default, default, height, 0, 0, null);
         if (sample?.ResolutionX is null) throw new DomainException($"Для расстановки не хватает характеристик «{model.Title}»: {string.Join(", ", missing)}.");
         if (zone.Dark && sample.IrRange is null) throw new DomainException($"Зона без освещения: у «{model.Title}» не задана дальность подсветки.");
-        var barriers = Coverage.Barriers(s, zone.FloorId);
-        double area = Shapes.Area(zone.Points), cell = Math.Max(0.1, Math.Sqrt(area / 700));
-        var cells = Cells(zone.Points, cell);
-        var candidates = new List<(CameraPlace Place, int[] Sees)>();
+        sight ??= new ZoneSight(s, zone, height);
+        double area = Shapes.Area(zone.Points);
+        var (cells, points) = (sight.Cells, sight.Points);
         double[] tilts = [10, 20, 35, 50];
         double?[] lens = model[Param.FocalMax] is { } b && model[Param.FocalMin] is { } a && b > a ? [a, (a + b) / 2, b] : [model[Param.FocalMin]];
-        var seen = new System.Collections.Concurrent.ConcurrentBag<(int Order, CameraPlace Place, int[] Sees)>();
-        var points = Positions(zone.Points).ToList();
+        var seen = new System.Collections.Concurrent.ConcurrentBag<(int Order, CameraPlace Place, ulong[] Sees)>();
         Parallel.For(0, points.Count * 24, n =>
         {
             var at = points[n / 24];
@@ -280,31 +323,34 @@ public static class CameraPlanner
             for (int t = 0; t < tilts.Length; t++)
                 for (int f = 0; f < lens.Length; f++)
                 {
-                    var view = Coverage.View(model, default, at, height, rotation, tilts[t], lens[f]).View!;
-                    var sees = Enumerable.Range(0, cells.Count).Where(i => Coverage.See(view, barriers, cells[i], zone.Height, zone.Dark, need) is not null).ToArray();
-                    if (sees.Length > 0) seen.Add((n * 100 + t * 10 + f, new(at, height, rotation, tilts[t], lens[f]), sees));
+                    var view = new Optics(Coverage.View(model, default, at, height, rotation, tilts[t], lens[f]).View!);
+                    ulong[]? sees = null;
+                    foreach (int i in sight.Open[n / 24])
+                        if (view.Bright(cells[i], zone.Height, zone.Dark, need) is not null) (sees ??= new ulong[(cells.Count + 63) / 64])[i / 64] |= 1UL << (i % 64);
+                    if (sees is not null) seen.Add((n * 100 + t * 10 + f, new(at, height, rotation, tilts[t], lens[f]), sees));
                 }
         });
-        candidates.AddRange(seen.OrderBy(x => x.Order).Select(x => (x.Place, x.Sees)));
+        var candidates = seen.OrderBy(x => x.Order).Select(x => (x.Place, x.Sees)).ToList();
 
-        var done = new bool[cells.Count];
+        var done = new ulong[(cells.Count + 63) / 64];
+        int Gain(ulong[] sees) { int n = 0; for (int i = 0; i < sees.Length; i++) n += BitOperations.PopCount(sees[i] & ~done[i]); return n; }
         int covered = 0;
         var chosen = new List<CameraPlace>();
         while (chosen.Count < maxCameras && covered < cells.Count * goalPercent / 100 - 1e-9 && candidates.Count > 0)
         {
-            var best = candidates.MaxBy(c => c.Sees.Count(i => !done[i]));
-            int gain = best.Sees.Count(i => !done[i]);
+            var best = candidates.MaxBy(c => Gain(c.Sees));
+            int gain = Gain(best.Sees);
             if (gain < Math.Max(1, cells.Count * 0.01)) break;
-            foreach (int i in best.Sees) done[i] = true;
+            for (int i = 0; i < done.Length; i++) done[i] |= best.Sees[i];
             covered += gain;
             chosen.Add(best.Place);
         }
-        var views = chosen.Select(p => Coverage.View(model, default, p.At, p.Z, p.RotationDeg, p.TiltDeg, p.FocalMm).View!).ToList();
-        var map = Coverage.Map(s, zone.Points, [.. views.Select<CameraView, Func<Point2, double?>>(v => p => Coverage.See(v, barriers, p, zone.Height, zone.Dark, least))]);
+        var views = chosen.Select(p => new Optics(Coverage.View(model, default, p.At, p.Z, p.RotationDeg, p.TiltDeg, p.FocalMm).View!)).ToList();
+        var map = Coverage.Map(s, zone.Points, [.. views.Select<Optics, Func<Point2, double?>>(v => p => v.See(sight.Barriers, p, zone.Height, zone.Dark, least))]);
         return new(model, chosen, map, area > 0 ? 100 * map.AtLeast(zone.Purpose) / area : 0, model[Param.PurchasePrice] * chosen.Count, missing);
     }
 
-    private static List<Point2> Cells(IReadOnlyList<Point2> zone, double cell)
+    internal static List<Point2> Cells(IReadOnlyList<Point2> zone, double cell)
     {
         var list = new List<Point2>();
         for (double y = zone.Min(p => p.Y) + cell / 2; y < zone.Max(p => p.Y); y += cell)
@@ -314,7 +360,7 @@ public static class CameraPlanner
     }
 
     // Углы и точки сторон с шагом не больше 6 м, отступ внутрь 0,1 м.
-    private static IEnumerable<Point2> Positions(IReadOnlyList<Point2> zone)
+    internal static IEnumerable<Point2> Positions(IReadOnlyList<Point2> zone)
     {
         for (int i = 0; i < zone.Count; i++)
         {

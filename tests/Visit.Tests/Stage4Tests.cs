@@ -181,7 +181,9 @@ public sealed class Stage4Tests : IDisposable
         var after = Check(e.State);
         Assert.DoesNotContain(after, i => i.Code == IssueCode.EstimateMissing);
         Assert.Contains(after, i => i.Key == power.Key);
-        Assert.Equal(issues.Count - 1, after.Count);
+        // Возвращённая камера идёт по закупочной цене: об этом появляется рекомендация, других новых замечаний нет.
+        Assert.Equal(issues.Count - 1, after.Count(i => i.Severity != Severity.Advice || issues.Any(x => x.Key == i.Key)));
+        Assert.EndsWith(": наценка", Assert.Single(after, i => issues.All(x => x.Key != i.Key)).Object);
         Assert.Equal(1, Calc(e.State).Rows.Single(r => r.Section == Section.Equipment && r.Name.Contains("Камера")).Quantity);
         e.Undo();
         Assert.Contains(Check(e.State), i => i.Code == IssueCode.EstimateMissing);
@@ -682,9 +684,11 @@ public sealed class Stage4Tests : IDisposable
         // Предупреждения и необязательные проверки закрывает решение инженера, критические — только исправление.
         Assert.Throws<DomainException>(() => ReleasePolicy.Decide(s, report.Issues.First(i => i.Severity == Severity.Critical), "ладно", Now));
         var done = fixedState;
-        Assert.All(fresh.Issues, i => Assert.True(ReleasePolicy.NeedsDecision(i), $"{i.SeverityName}: {i.Object}. {i.Reason}"));
-        foreach (var i in fresh.Issues) done = ReleasePolicy.Decide(done, i, "принято", Now);
-        Assert.Equal(fresh.Issues.Count == 0, ReleasePolicy.Evaluate(fixedState, fresh).Final);
+        // Рекомендация решения не требует: в примере наценка не задана.
+        var undecided = fresh.Issues.Where(i => i.Severity != Severity.Advice).ToList();
+        Assert.All(undecided, i => Assert.True(ReleasePolicy.NeedsDecision(i), $"{i.SeverityName}: {i.Object}. {i.Reason}"));
+        foreach (var i in undecided) done = ReleasePolicy.Decide(done, i, "принято", Now);
+        Assert.Equal(undecided.Count == 0, ReleasePolicy.Evaluate(fixedState, fresh).Final);
         Assert.True(ReleasePolicy.Evaluate(done, fresh).Final, string.Join("; ", ReleasePolicy.Evaluate(done, fresh).Blocks));
         (done, var final) = EstimateEditor.Approve(done, First(done).Id, fresh, VisitFile.Fingerprint(done), Now);
         Assert.True(final.Final);

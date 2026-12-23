@@ -265,9 +265,36 @@
       <Setter Property="Padding" Value="0,2" />
       <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
       <Setter Property="ItemContainerStyle"><Setter.Value>
-        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"><Setter Property="MinHeight" Value="21" /><Setter Property="Padding" Value="9,0" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"><Setter Property="MinHeight" Value="21" /><Setter Property="Padding" Value="9,0" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
       </Setter.Value></Setter>
     </Style>
+    <!-- Каталог: фотография на белом, как в прайсе; без неё — значок -->
+    <DataTemplate x:Key="GoodsPhoto">
+      <Grid Width="40" Height="40">
+        <l:DeviceIcon Type="{Binding Type, Mode=OneTime}" Size="32"><l:DeviceIcon.Style><Style TargetType="l:DeviceIcon"><Style.Triggers><DataTrigger Binding="{Binding HasPhoto, Mode=OneTime}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style></l:DeviceIcon.Style></l:DeviceIcon>
+        <Border CornerRadius="3" Padding="1"><Border.Style><Style TargetType="Border"><Style.Triggers><DataTrigger Binding="{Binding HasPhoto, Mode=OneTime}" Value="True"><Setter Property="Background" Value="{DynamicResource Photo}" /></DataTrigger></Style.Triggers></Style></Border.Style>
+          <Image Source="{Binding Photo, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
+        </Border>
+      </Grid>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type l:Shelf}">
+      <DockPanel MinHeight="32">
+        <l:Icon DockPanel.Dock="Left" Kind="{Binding Icon, Mode=OneTime}" Margin="0,0,9,0" VerticalAlignment="Center" />
+        <Path DockPanel.Dock="Right" Data="M0,0 L4,4 L0,8" Stroke="{DynamicResource Muted}" StrokeThickness="1.2" Margin="6,0,0,0" VerticalAlignment="Center" />
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Count, Mode=OneTime}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="4,0,0,0" />
+        <TextBlock Text="{Binding Name, Mode=OneTime}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,6" />
+      </DockPanel>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type l:GoodsRow}">
+      <DockPanel ToolTip="{Binding Hint, Mode=OneTime}" ToolTipService.InitialShowDelay="900">
+        <ContentControl DockPanel.Dock="Left" Content="{Binding Mode=OneTime}" ContentTemplate="{StaticResource GoodsPhoto}" Focusable="False" Margin="0,5,10,5" VerticalAlignment="Top" />
+        <StackPanel VerticalAlignment="Center" Margin="0,4">
+          <TextBlock Text="{Binding Title, Mode=OneTime}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="46" />
+          <TextBlock Text="{Binding About, Mode=OneTime}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{Binding Price, Mode=OneTime}" FontWeight="SemiBold"><TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+        </StackPanel>
+      </DockPanel>
+    </DataTemplate>
     <Style TargetType="l:Pairs">
       <Setter Property="Line" Value="{DynamicResource GridLine}" />
       <Setter Property="Cell" Value="{DynamicResource Field}" />

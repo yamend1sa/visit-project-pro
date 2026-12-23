@@ -23,3 +23,7 @@
     ./scripts/build.ps1 -Iscc "C:\Program Files\Inno Setup 7\ISCC.exe"
 
 Установщик появится в `artifacts/installer`.
+
+Каталог поставщика в репозиторий не входит: это чужие цены и фотографии. Он готовится из книги Excel, и сборка кладёт его в установщик. Без этого файла программа собирается с пустым каталогом, прайс в неё загружают из окна «Каталог INTANT».
+
+    dotnet run --project tools/Visit.Tool -c Release -- goods прайс.xlsx artifacts/goods/INTANT.visitgoods

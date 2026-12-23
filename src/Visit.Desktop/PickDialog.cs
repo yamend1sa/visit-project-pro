@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -8,7 +9,7 @@ using Visit.Core;
 
 namespace Visit.Desktop;
 
-/// <summary>Выбор одной строки из таблицы с пояснением к выделенной.</summary>
+/// <summary>Выбор одной строки из таблицы с пояснением к выделенной. Над длинной таблицей стоит поиск.</summary>
 public static class PickDialog
 {
     public sealed record Row<T>(T Item, string[] Cells);
@@ -19,7 +20,11 @@ public static class PickDialog
     public static T? Ask<T>(Window owner, string title, string note, (string Header, double Width)[] columns, IReadOnlyList<T> items, Func<T, string[]> cells, string ok,
         Func<T, string>? detail = null, Action<T>? select = null, bool low = false) where T : class
     {
-        var grid = new DataGrid { ItemsSource = items.Select(x => new Row<T>(x, cells(x))).ToList(), Height = low ? 170 : 260, Margin = new Thickness(0, 10, 0, 8), RowHeight = double.NaN };
+        var rows = items.Select(x => new Row<T>(x, cells(x))).ToList();
+        var search = new TextBox { Margin = new Thickness(0, 10, 0, 0), Visibility = rows.Count > 15 ? Visibility.Visible : Visibility.Collapsed };
+        Paint.SetHint(search, Tr.T("Поиск"));
+        AutomationProperties.SetName(search, Tr.T("Поиск"));
+        var grid = new DataGrid { ItemsSource = rows, Height = low ? 170 : 260, Margin = new Thickness(0, 10, 0, 8), RowHeight = double.NaN };
         for (int i = 0; i < columns.Length; i++)
             grid.Columns.Add(new DataGridTextColumn { Header = columns[i].Header, Width = columns[i].Width, Binding = new Binding($"Cells[{i}]") { Mode = BindingMode.OneTime }, ElementStyle = Wrap });
         var text = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12), MinHeight = detail is null ? 0 : 66 };
@@ -29,12 +34,30 @@ public static class PickDialog
             if (detail is not null) text.Text = detail(r.Item);
             select?.Invoke(r.Item);
         };
-        var panel = new StackPanel { Margin = new Thickness(18), Width = Math.Max(420, columns.Sum(c => c.Width) + 25), Children = { new TextBlock { Text = note, TextWrapping = TextWrapping.Wrap }, grid, text } };
+        var panel = new StackPanel { Margin = new Thickness(18), Width = Math.Max(420, columns.Sum(c => c.Width) + 25), Children = { new TextBlock { Text = note, TextWrapping = TextWrapping.Wrap }, search, grid, text } };
         var window = InputDialog.Shell(owner, title, panel, ok);
         grid.MouseDoubleClick += (_, e) => { if (grid.SelectedItem is not null && e.OriginalSource is DependencyObject o && Ancestor<DataGridRow>(o) is not null) window.DialogResult = true; };
         grid.PreviewKeyDown += (_, e) => { if (e.Key == Key.Enter && grid.SelectedItem is not null) { e.Handled = true; window.DialogResult = true; } };
+        List<string>? texts = null;
+        search.TextChanged += (_, _) =>
+        {
+            texts ??= [.. rows.Select(r => Core.Search.Index(string.Join(' ', r.Cells)))];
+            var fits = Core.Search.Query(search.Text);
+            grid.ItemsSource = rows.Where((_, i) => fits(texts[i], "")).ToList();
+            Move(-grid.Items.Count);
+        };
+        // Список листается, не покидая строки поиска.
+        search.PreviewKeyDown += (_, e) => { if (e.Key is Key.Down or Key.Up or Key.PageDown or Key.PageUp) { e.Handled = true; Move(e.Key switch { Key.Down => 1, Key.Up => -1, Key.PageDown => 5, _ => -5 }); } };
+        void Move(int by)
+        {
+            if (grid.Items.Count == 0) return;
+            grid.SelectedIndex = Math.Clamp(grid.SelectedIndex + by, 0, grid.Items.Count - 1);
+            grid.ScrollIntoView(grid.SelectedItem);
+        }
+        // Поиск ничего не нашёл: выбирать нечего, окно остаётся. Журнал закрывается всегда.
+        window.Closing += (_, e) => e.Cancel = window.DialogResult == true && grid.SelectedItem is null && items.Count > 0 && ok != Tr.T("Закрыть");
         if (low) PlaceLow(window, owner);
-        window.Loaded += (_, _) => { grid.SelectedIndex = items.Count > 0 ? 0 : -1; grid.Focus(); };
+        window.Loaded += (_, _) => { grid.SelectedIndex = items.Count > 0 ? 0 : -1; if (search.Visibility == Visibility.Visible) search.Focus(); else grid.Focus(); };
         return window.ShowDialog() == true && grid.SelectedItem is Row<T> row ? row.Item : null;
     }
 
@@ -96,10 +119,11 @@ public static class PlannerDialogs
         try
         {
             Mouse.OverrideCursor = Cursors.Wait;
-            foreach (var m in vm.AllModels.Where(m => m.Type == DeviceType.Camera))
+            var sight = new ZoneSight(state, zone, height);
+            foreach (var m in vm.OwnModels.Where(m => m.Type == DeviceType.Camera).Concat(CameraPlanner.Cheapest(vm.Goods.Models)).DistinctBy(m => m.Id))
                 try
                 {
-                    var v = CameraPlanner.Place(state, zone, m, height, goal, max);
+                    var v = CameraPlanner.Place(state, zone, m, height, goal, max, sight);
                     if (v.Cameras.Count > 0) found.Add(v); else skipped.Add(Tr.F($"{m.Title}: нужная плотность недостижима"));
                 }
                 catch (DomainException e) { skipped.Add(Tr.Text(e.Message)); }

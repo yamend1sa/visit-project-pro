@@ -80,7 +80,11 @@ public sealed record PriceSnapshot(string Key, decimal? Cost, decimal? Sale, str
 public sealed record RowEdit(string Key, bool Removed = false, decimal? Quantity = null, decimal? Price = null, decimal? Cost = null, decimal? Markup = null, decimal? Discount = null, string Note = "");
 
 /// <param name="SourceKey">Строка проекта, которую заменяет или повторяет ручная.</param>
-public sealed record ManualRow(Guid Id, Section Section, string System, string Name, string Unit, decimal Quantity, decimal? Cost, decimal? Price, string? SourceKey, string Note);
+public sealed record ManualRow(Guid Id, Section Section, string System, string Name, string Unit, decimal Quantity, decimal? Cost, decimal? Price, string? SourceKey, string Note)
+{
+    /// <summary>Поставщик товара из каталога; null — строка введена вручную.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public SupplierRef? Supplier { get; init; }
+}
 
 /// <summary>Замена модели проекта другой моделью в этом варианте.</summary>
 public sealed record Substitution(Guid ModelId, EquipmentModel Model);
@@ -223,7 +227,11 @@ public static class Estimator
         foreach (var x in v.Extras.Where(x => !x.Included))
             Add(new($"extra|{x.Id}", Section.Other, x.System is { } k ? Systems.Name(k) : Materials.Shared, x.Name, x.Unit, x.Quantity) { ProjectQuantity = x.Quantity, Basis = "прочие затраты", PriceSource = x.Source }, Section.Other, x.Price, null);
         foreach (var m in v.Manual)
-            Add(new($"manual|{m.Id}", m.Section, m.System, m.Name, m.Unit, m.Quantity) { Basis = "добавлено вручную", Cost = m.Cost, PriceSource = "вручную", Note = m.Note }, m.Section, m.Price, null);
+        {
+            var row = Add(new($"manual|{m.Id}", m.Section, m.System, m.Name, m.Unit, m.Quantity) { Basis = "добавлено вручную", Cost = m.Cost, PriceSource = "вручную", Supplier = m.Supplier?.Name ?? "", Note = m.Note }, m.Section, m.Price, null);
+            // Оборудование и материал, добавленные строкой, тоже нужно купить.
+            if (row is not null && m.Section is Section.Equipment or Section.Material) Buy(row, row.Quantity, 0, Order(m.Supplier, row.Supplier));
+        }
 
         var totals = rows.GroupBy(r => r.System).OrderBy(g => g.Key == Materials.Shared).ThenBy(g => g.Key, StringComparer.CurrentCulture).Select(g =>
         {
@@ -252,12 +260,13 @@ public static class Estimator
                 if (g.Key.Supply == Supply.Customer || v.Settings.CustomerSupplies && g.Key.Supply == Supply.Purchase) { provided.Add(new(g.Key.System, name, "шт", count)); continue; }
                 bool own = g.Key.Supply == Supply.Contractor;
                 var price = Price(prices, $"model:{model?.Id}", D(model?[Param.PurchasePrice]), D(model?[Param.SalePrice]), model?.SourceOf(Param.PurchasePrice) ?? "");
+                if (price.Supplier.Length == 0) price.Supplier = model?.Supplier?.Name ?? "";
                 var row = new EstimateRow($"eq|{g.Key.System}|{g.Key.Type}|{g.Key.ModelId}|{g.Key.Supply}", Section.Equipment, g.Key.System, name, "шт", count)
                 {
                     ProjectQuantity = count, OwnQuantity = own ? count : 0, Cost = price.Cost, PriceSource = price.Source, Supplier = price.Supplier, PriceKey = model is null ? null : $"model:{model.Id}",
                     Basis = (own ? "в наличии у исполнителя" : "закупка") + (g.Key.ModelId is { } id && swaps.ContainsKey(id) ? $", вместо «{s.Models.GetValueOrDefault(id)?.Title}»" : ""), Problem = model is null ? "модель не выбрана" : null, Elements = [.. g.Select(x => x.Id).Distinct()],
                 };
-                if (Add(row, Section.Equipment, price.Sale, price.Cost) is { } added && !own) Buy(added, added.Quantity, 0, "");
+                if (Add(row, Section.Equipment, price.Sale, price.Cost) is { } added && !own) Buy(added, added.Quantity, 0, Order(model?.Supplier, price.Supplier));
             }
 
             var stock = s.Supplies.Values.ToDictionary(x => x.Key);
@@ -314,13 +323,16 @@ public static class Estimator
             }
         }
 
+        // Артикул нужен для заказа, пока товар берут у того же поставщика.
+        static string Order(SupplierRef? x, string from) => x is { Article.Length: > 0 } && x.Name == from ? $"арт. {x.Article}" : "";
+
         void Buy(EstimateRow r, decimal quantity, decimal rest, string note)
         {
             if (quantity <= 0) return;
             decimal? Sum(decimal q) => r.Cost is { } c ? Money.Round(c * q) : null;
             // Одна модель нескольких систем закупается одной строкой.
             int same = purchases.FindIndex(p => p.Key == r.PriceKey && p.Price == r.Cost && r.PriceKey is not null);
-            if (same >= 0) { var p = purchases[same]; purchases[same] = p with { Quantity = p.Quantity + quantity, Cost = Sum(p.Quantity + quantity), Remainder = p.Remainder + rest, RemainderCost = Sum(p.Remainder + rest), Note = note.Length > 0 ? $"{p.Note} + {note}" : p.Note }; }
+            if (same >= 0) { var p = purchases[same]; purchases[same] = p with { Quantity = p.Quantity + quantity, Cost = Sum(p.Quantity + quantity), Remainder = p.Remainder + rest, RemainderCost = Sum(p.Remainder + rest), Note = note.Length == 0 || note == p.Note ? p.Note : $"{p.Note} + {note}" }; }
             else purchases.Add(new(r.PriceKey ?? r.Key, r.Supplier, r.Name, r.Unit, quantity, r.Cost, Sum(quantity), rest, Sum(rest), note));
         }
 

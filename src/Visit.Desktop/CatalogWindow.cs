@@ -52,10 +52,13 @@ public sealed class SpecEditor : DockPanel
         Children.Add(_grid);
     }
 
-    public void Load(EquipmentModel? m)
+    /// <param name="locked">Карточку можно смотреть, но не править.</param>
+    public void Load(EquipmentModel? m, bool locked = false)
     {
         _model = m;
         IsEnabled = m is not null;
+        _brand.IsEnabled = !locked;
+        _name.IsReadOnly = _note.IsReadOnly = _grid.IsReadOnly = locked;
         _brand.Text = m?.Brand ?? "";
         _name.Text = m?.Name ?? "";
         _note.Text = m?.Note ?? "";
@@ -85,20 +88,24 @@ public sealed class SpecEditor : DockPanel
     }
 }
 
-/// <summary>Каталог оборудования: фильтр, карточки, свои бренды и модели.</summary>
+/// <summary>Карточки моделей: свои с правкой и поставщика для выбора и копирования.</summary>
 public sealed class CatalogWindow : Window
 {
     private static readonly string AllBrands = Tr.T("Все бренды");
-    private sealed record Row(EquipmentModel M)
+    private static readonly string[] Sources = [Tr.T("Все модели"), Tr.T("Мои модели"), "INTANT"];
+    private sealed record Row(EquipmentModel M, bool Supplier)
     {
-        public string Type => Tr.Text(EquipmentEditor.TypeName(M.Type));
         public string Price => M[Param.PurchasePrice] is { } p ? $"{p:#,0.##}" : "";
+        public string From => Supplier ? "INTANT" : Tr.T("моя");
     }
 
     private readonly MainViewModel _vm;
     private readonly List<DeviceType> _types;
-    private readonly ComboBox _type = new() { Width = 170 }, _brand = new() { Width = 130, Margin = new(6, 0, 0, 0) };
-    private readonly TextBox _search = new() { Width = 150, Margin = new(6, 0, 0, 0), ToolTip = Tr.T("Поиск по бренду и модели") };
+    private readonly ComboBox _type = new() { Width = 170 }, _from = new() { Width = 115, Margin = new(6, 0, 0, 0), ItemsSource = Sources }, _brand = new() { Width = 130, Margin = new(6, 0, 0, 0) };
+    private readonly Button _save = new() { Content = Tr.T("Сохранить карточку"), HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly List<Button> _edits = [];
+    private readonly Button _copy;
+    private readonly TextBox _search = new() { Width = 190, Margin = new(6, 0, 0, 0), ToolTip = Tr.T("Поиск по бренду и модели") };
     private readonly DataGrid _list = new();
     private readonly SpecEditor _editor = new();
     private readonly Image _photo = new() { Height = 96, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 8, 0, 0) };
@@ -111,20 +118,23 @@ public sealed class CatalogWindow : Window
     private CatalogWindow(Window owner, MainViewModel vm, DeviceType? type, bool pick)
     {
         _vm = vm;
-        (Owner, Title, Width, Height, MinWidth, MinHeight) = (owner, pick ? Tr.F($"Выбор модели: {Tr.Low(EquipmentEditor.TypeName(type!.Value))}") : Tr.T("Каталог оборудования"), 1180, 720, 900, 480);
+        (Owner, Title, Width, Height, MinWidth, MinHeight) = (owner, pick ? Tr.F($"Выбор модели: {Tr.Low(EquipmentEditor.TypeName(type!.Value))}") : Tr.T("Мои модели"), 1180, 720, 900, 480);
         this.Dress();
         (WindowStartupLocation, ShowInTaskbar, Background) = (WindowStartupLocation.CenterOwner, false, Theme.Get("Panel"));
         _types = [.. Enum.GetValues<DeviceType>().Where(t => Params.For(t).Any(p => p.Key is not (Param.PurchasePrice or Param.SalePrice)))];
         _type.ItemsSource = _types.Select(x => Tr.Text(EquipmentEditor.TypeName(x))).ToList();
         _type.SelectedIndex = Math.Max(0, _types.IndexOf(type ?? DeviceType.Camera));
         _type.IsEnabled = !pick;
+        // Для установки выбирают из всего, а правят только свои карточки.
+        _from.SelectedIndex = pick ? 0 : 1;
+        if (vm.Goods.Models.Count == 0) _from.Visibility = Visibility.Collapsed;
         // Поле получает фокус при открытии: подсказка по клавиатуре закрывала бы список.
         ToolTipService.SetShowsToolTipOnKeyboardFocus(_search, false);
         void Col(string header, string path, double width) => _list.Columns.Add(new DataGridTextColumn { Header = header, Width = width, Binding = new Binding(path) { Mode = BindingMode.OneWay } });
-        Col(Tr.T("Бренд"), "M.Brand", 100); Col(Tr.T("Модель"), "M.Name", 270); Col(Tr.T("Закупка, ₸"), "Price", 85);
+        Col(Tr.T("Бренд"), "M.Brand", 84); Col(Tr.T("Модель"), "M.Name", 268); Col(Tr.T("Закупка, ₸"), "Price", 82); Col(Tr.T("Источник"), "From", 72);
 
         var root = new DockPanel { Margin = new(14) };
-        var filter = new StackPanel { Orientation = Orientation.Horizontal, Margin = new(0, 0, 0, 10), Children = { _type, _brand, _search } };
+        var filter = new StackPanel { Orientation = Orientation.Horizontal, Margin = new(0, 0, 0, 10), Children = { _type, _from, _brand, _search } };
         DockPanel.SetDock(filter, Dock.Top);
         root.Children.Add(filter);
         var bottom = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new(0, 10, 0, 0) };
@@ -139,12 +149,12 @@ public sealed class CatalogWindow : Window
         root.Children.Add(bottom);
 
         var body = new Grid();
-        body.ColumnDefinitions.Add(new() { Width = new(480) });
+        body.ColumnDefinitions.Add(new() { Width = new(540) });
         body.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
         var left = new DockPanel { Margin = new(0, 0, 14, 0) };
         var buttons = new WrapPanel { Margin = new(0, 8, 0, 0) };
-        void Add(string text, Action run) { var b = new Button { Content = text }; b.Click += (_, _) => run(); buttons.Children.Add(b); }
-        Add(Tr.T("Новая модель"), New); Add(Tr.T("Копия"), Copy); Add(Tr.T("Удалить"), Delete); Add(Tr.T("Фото…"), Photo);
+        Button Add(string text, Action run) { var b = new Button { Content = text }; b.Click += (_, _) => run(); buttons.Children.Add(b); return b; }
+        Add(Tr.T("Новая модель"), New); _copy = Add(Tr.T("Копия"), Copy); _edits.AddRange([Add(Tr.T("Удалить"), Delete), Add(Tr.T("Фото…"), Photo), _save]);
         DockPanel.SetDock(buttons, Dock.Bottom);
         left.Children.Add(buttons);
         _list.BorderThickness = new(1);
@@ -152,9 +162,10 @@ public sealed class CatalogWindow : Window
         left.Children.Add(_list);
         body.Children.Add(left);
         var right = new DockPanel();
-        var save = new Button { Content = Tr.T("Сохранить карточку"), HorizontalAlignment = HorizontalAlignment.Left };
-        save.Click += (_, _) => Commit();
-        var under = new StackPanel { Children = { _photo, _error, new StackPanel { Orientation = Orientation.Horizontal, Margin = new(0, 8, 0, 0), Children = { save, new TextBlock { Text = Tr.T("В проекте остаётся снимок выбранной карточки: правка каталога его не меняет."), Foreground = Theme.Get("Muted"), Margin = new(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center } } } } };
+        _save.Click += (_, _) => Commit();
+        var note = new TextBlock { Text = Tr.T("В проекте остаётся снимок выбранной карточки: правка каталога его не меняет."), Foreground = Theme.Get("Muted"), Margin = new(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+        DockPanel.SetDock(_save, Dock.Left);
+        var under = new StackPanel { Children = { _photo, _error, new DockPanel { Margin = new(0, 8, 0, 0), Children = { _save, note } } } };
         DockPanel.SetDock(under, Dock.Bottom);
         right.Children.Add(under);
         right.Children.Add(_editor);
@@ -164,6 +175,7 @@ public sealed class CatalogWindow : Window
         Content = root;
 
         _type.SelectionChanged += (_, _) => { if (!_loading && Leave()) Fill(); };
+        _from.SelectionChanged += (_, _) => { if (!_loading && Leave()) Fill(); };
         _brand.SelectionChanged += (_, _) => { if (!_loading && Leave()) Fill(keepBrand: true); };
         _search.TextChanged += (_, _) => { if (!_loading && Leave()) Fill(keepBrand: true); };
         _list.SelectionChanged += (_, _) =>
@@ -182,12 +194,12 @@ public sealed class CatalogWindow : Window
     {
         _loading = true;
         string brand = keepBrand && _brand.SelectedItem is string b ? b : AllBrands;
-        var all = _vm.Catalog.Models.Where(m => m.Type == Type).ToList();
+        int from = _from.SelectedIndex;
+        var all = _vm.Catalog.Models.Where(_ => from != 2).Concat(_vm.Goods.Models.Where(_ => from != 1)).Where(m => m.Type == Type).ToList();
         List<string> brands = [AllBrands, .. CatalogSeed.Brands.Concat(all.Select(m => m.Brand)).Where(x => x.Length > 0).Distinct().Order(StringComparer.CurrentCulture)];
         _brand.ItemsSource = brands;
         _brand.SelectedItem = brands.Contains(brand) ? brand : AllBrands;
-        var words = _search.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        var rows = all.Where(m => (brand == AllBrands || m.Brand == brand) && words.All(w => m.Title.Contains(w, StringComparison.CurrentCultureIgnoreCase))).OrderBy(m => m.Brand, StringComparer.CurrentCulture).ThenBy(m => m[Param.Ports] ?? m[Param.Units] ?? m[Param.CapacityTb] ?? 0).ThenBy(m => m.Name, StringComparer.CurrentCulture).Select(m => new Row(m)).ToList();
+        var rows = all.Where(m => (brand == AllBrands || m.Brand == brand) && Core.Search.Has($"{m.Title} {m.Note}", _search.Text)).OrderBy(m => m.Brand, StringComparer.CurrentCulture).ThenBy(m => m[Param.Ports] ?? m[Param.Units] ?? m[Param.CapacityTb] ?? 0).ThenBy(m => m.Name, StringComparer.CurrentCulture).Select(m => new Row(m, Supplied(m))).ToList();
         _list.ItemsSource = rows;
         var row = rows.FirstOrDefault(r => r.M.Id == (select ?? _current?.Id)) ?? rows.FirstOrDefault();
         _list.SelectedItem = row;
@@ -206,10 +218,18 @@ public sealed class CatalogWindow : Window
     private void Show(EquipmentModel? m)
     {
         _current = m;
-        _editor.Load(m);
-        _error.Text = m is null ? Tr.T("В этом разделе карточек нет. Нажмите «Новая модель».") : "";
-        _photo.Source = m is not null && _vm.Catalog.Photo(m) is { Data: { } data } ? Bitmap(data) : null;
+        bool locked = m is not null && Supplied(m);
+        _editor.Load(m, locked);
+        foreach (var button in _edits) button.IsEnabled = m is not null && !locked;
+        _copy.IsEnabled = m is not null;
+        bool filtered = _search.Text.Trim().Length > 0 || _brand.SelectedItem is string brand && brand != AllBrands;
+        _error.Foreground = locked || m is null ? Theme.Get("Muted") : Glyphs.Error;
+        _error.Text = m is null ? filtered ? Tr.T("Ничего не найдено.") : Tr.T("В этом разделе карточек нет. Нажмите «Новая модель».") : locked ? Tr.T("Карточка из каталога INTANT. Чтобы изменить её, сделайте копию.") : "";
+        _photo.Source = m is not null && _vm.Photo(m) is { Data: { } data } ? Bitmap(data) : null;
     }
+
+    private void Fail(string text) => (_error.Foreground, _error.Text) = (Glyphs.Error, text);
+    private bool Supplied(EquipmentModel m) => _vm.Goods.Of(m.Id) is not null;
 
     public static BitmapSource? Bitmap(byte[] data)
     {
@@ -232,7 +252,7 @@ public sealed class CatalogWindow : Window
     {
         try
         {
-            if (_editor.Read() is not { } m || _current is null || Same(m, _current)) return true;
+            if (_current is null || Supplied(_current) || _editor.Read() is not { } m || Same(m, _current)) return true;
         }
         catch (DomainException) { }
         return Message.YesNo(this, Title, Tr.F($"Сохранить изменения карточки «{_current!.Title}»?"), Tr.T("Сохранить"), Tr.T("Не сохранять")) switch
@@ -255,23 +275,32 @@ public sealed class CatalogWindow : Window
             Fill(keepBrand: true, m.Id);
             return true;
         }
-        catch (Exception e) when (e is DomainException or VisitFileException) { _error.Text = Tr.Text(e.Message); return false; }
+        catch (Exception e) when (e is DomainException or VisitFileException) { Fail(Tr.Text(e.Message)); return false; }
     }
 
     private void Store(IReadOnlyList<EquipmentModel> models) => _vm.Catalog.Save(models);
 
     private void New() => Insert(EquipmentModel.Create(Type, _brand.SelectedItem is string b && b != AllBrands ? b : "", "Новая модель", ""));
-    private void Copy() { if (_current is { } m) Insert(m with { Id = Guid.NewGuid(), Name = m.Name + " — копия" }); }
+    private void Copy()
+    {
+        if (_current is not { } m) return;
+        var copy = m with { Id = Guid.NewGuid(), Name = m.Name + " — копия" };
+        // Фотография поставщика лежит в его каталоге: своей карточке нужна своя.
+        try { if (Supplied(m)) copy = copy with { PhotoFile = _vm.Photo(m) is { Data: { } data } photo ? _vm.Catalog.AddPhoto(data, Path.GetExtension(photo.FileName)) : null }; }
+        catch (VisitFileException e) { Fail(Tr.Text(e.Message)); return; }
+        Insert(copy);
+    }
 
     private void Insert(EquipmentModel m)
     {
         if (!Leave()) return;
         for (int n = 2; _vm.Catalog.Models.Any(x => x.Type == m.Type && x.Title == m.Title); n++) m = m with { Name = $"{m.Name.Split(" №")[0]} №{n}" };
         try { Store([.. _vm.Catalog.Models, m]); }
-        catch (VisitFileException e) { _error.Text = Tr.Text(e.Message); return; }
+        catch (VisitFileException e) { Fail(Tr.Text(e.Message)); return; }
         _current = m;
         _loading = true;
         _search.Text = "";
+        if (_from.SelectedIndex == 2) _from.SelectedIndex = 1;
         _loading = false;
         Fill(keepBrand: true, m.Id);
     }
@@ -280,7 +309,7 @@ public sealed class CatalogWindow : Window
     {
         if (_current is not { } m || !Message.Agree(this, Title, Tr.F($"Удалить карточку «{m.Title}» из каталога? В проектах снимок сохранится."), Tr.T("Удалить"))) return;
         try { Store([.. _vm.Catalog.Models.Where(x => x.Id != m.Id)]); }
-        catch (VisitFileException e) { _error.Text = Tr.Text(e.Message); return; }
+        catch (VisitFileException e) { Fail(Tr.Text(e.Message)); return; }
         _current = null;
         Fill(keepBrand: true);
     }
@@ -298,7 +327,7 @@ public sealed class CatalogWindow : Window
             Store([.. _vm.Catalog.Models.Where(x => x.Id != m.Id), m]);
             Fill(keepBrand: true, m.Id);
         }
-        catch (Exception e) when (e is DomainException or VisitFileException or IOException or UnauthorizedAccessException) { _error.Text = Tr.Text(e.Message); }
+        catch (Exception e) when (e is DomainException or VisitFileException or IOException or UnauthorizedAccessException) { Fail(Tr.Text(e.Message)); }
     }
 
     public static void Browse(Window owner, MainViewModel vm) => new CatalogWindow(owner, vm, null, false).ShowDialog();

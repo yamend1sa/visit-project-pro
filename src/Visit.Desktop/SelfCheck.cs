@@ -149,7 +149,10 @@ public static class SelfCheck
             var fix = Fixes.For(editor.State, missing, []).Single();
             editor.Execute(fix.Title, fix.Apply);
             var after = Issues(editor.State);
-            Check("П12, после возврата строки исчезло одно замечание", issues.Count - 1, after.Count);
+            // Возвращённая камера идёт по закупочной цене, поэтому взамен появляется рекомендация задать наценку.
+            var added = after.Where(i => issues.All(x => x.Key != i.Key)).ToList();
+            Check("П12, после возврата строки исчезло одно замечание", issues.Count - 1, after.Count - added.Count);
+            Check("П12, новое замечание одно — рекомендация задать наценку", "Рекомендация: Смета «Стандарт»: наценка", string.Join("; ", added.Select(i => $"{i.SeverityName}: {i.Object}")));
             Check("П12, замечание о закупке исчезло", false, after.Any(i => i.Code == IssueCode.EstimateMissing));
         });
         Part("П13 и П14", () =>

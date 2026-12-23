@@ -6,7 +6,7 @@ using System.Xml.Linq;
 
 namespace Visit.Infrastructure;
 
-/// <summary>Чтение первого листа и запись простой таблицы Excel (.xlsx) без сторонних библиотек.</summary>
+/// <summary>Чтение листов и запись простой таблицы Excel (.xlsx) без сторонних библиотек.</summary>
 public static class Xlsx
 {
     private const long MaxPart = 64L << 20;
@@ -20,42 +20,98 @@ public static class Xlsx
         try
         {
             using var zip = new ZipArchive(new MemoryStream(data));
-            string[] shared = zip.GetEntry("xl/sharedStrings.xml") is { } ss ? [.. Load(ss).Root!.Elements().Where(e => e.Name.LocalName == "si").Select(Text)] : [];
-            var book = Load(zip.GetEntry("xl/workbook.xml") ?? throw new InvalidDataException());
-            var first = book.Descendants().First(e => e.Name.LocalName == "sheet");
-            string id = first.Attributes().First(a => a.Name.LocalName == "id").Value;
-            string target = Load(zip.GetEntry("xl/_rels/workbook.xml.rels")!).Root!.Elements().First(e => e.Attribute("Id")?.Value == id).Attribute("Target")!.Value;
-            var sheet = Load(zip.GetEntry(target.StartsWith('/') ? target[1..] : "xl/" + target) ?? throw new InvalidDataException());
-
             var rows = new List<IReadOnlyList<string>>();
-            foreach (var row in sheet.Descendants().Where(e => e.Name.LocalName == "row"))
+            foreach (var row in Rows(zip, Sheets(zip).First().Part, Shared(zip)))
             {
-                int number = int.TryParse(row.Attribute("r")?.Value, out int r) ? r : rows.Count + 1;
-                if (number > MaxRows) throw new VisitFileException($"На листе больше {MaxRows} строк. Разделите файл.");
-                while (rows.Count < number - 1) rows.Add([]);
-                var cells = new List<string>();
-                foreach (var c in row.Elements().Where(e => e.Name.LocalName == "c"))
-                {
-                    int column = c.Attribute("r")?.Value is { } a ? Column(a) : cells.Count;
-                    if (column >= MaxColumns) continue;
-                    while (cells.Count <= column) cells.Add("");
-                    string value = c.Elements().FirstOrDefault(e => e.Name.LocalName == "v")?.Value ?? "";
-                    cells[column] = c.Attribute("t")?.Value switch
-                    {
-                        "s" => int.TryParse(value, out int n) && n >= 0 && n < shared.Length ? shared[n] : "",
-                        "inlineStr" => c.Elements().FirstOrDefault(e => e.Name.LocalName == "is") is { } inline ? Text(inline) : "",
-                        "b" => value == "1" ? "да" : "нет", "e" => "",
-                        "str" => value,
-                        _ => double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) ? d.ToString("0.############", CultureInfo.InvariantCulture) : value,
-                    };
-                }
-                rows.Add(cells);
+                if (row.Number > MaxRows) throw new VisitFileException($"На листе больше {MaxRows} строк. Разделите файл.");
+                while (rows.Count < row.Number - 1) rows.Add([]);
+                rows.Add(row.Cells);
             }
             return rows;
         }
-        catch (Exception e) when (e is InvalidDataException or XmlException or InvalidOperationException or NullReferenceException or IOException)
+        catch (Exception e) when (Broken(e)) { throw new VisitFileException("Файл не распознан как книга Excel (.xlsx).", e); }
+    }
+
+    private static bool Broken(Exception e) => e is InvalidDataException or XmlException or InvalidOperationException or NullReferenceException or IOException;
+
+    /// <summary>Строка листа: уровень группировки, ячейки и картинка, стоящая в этой строке (часть книги).</summary>
+    public sealed record SheetRow(int Number, int Level, IReadOnlyList<string> Cells, string? Picture);
+
+    /// <summary>Все листы книги с группировкой строк и картинками.</summary>
+    /// <exception cref="VisitFileException">Файл повреждён, защищён паролем или имеет другой формат.</exception>
+    public static IReadOnlyList<(string Name, IReadOnlyList<SheetRow> Rows)> ReadBook(ZipArchive zip)
+    {
+        try
         {
-            throw new VisitFileException("Файл не распознан как книга Excel (.xlsx).", e);
+            string[] shared = Shared(zip);
+            return [.. Sheets(zip).Select(s => (s.Name, (IReadOnlyList<SheetRow>)[.. Rows(zip, s.Part, shared, Pictures(zip, s.Part))]))];
+        }
+        catch (Exception e) when (Broken(e)) { throw new VisitFileException("Файл не распознан как книга Excel (.xlsx).", e); }
+    }
+
+    private static string[] Shared(ZipArchive zip) => zip.GetEntry("xl/sharedStrings.xml") is { } ss ? [.. Load(ss).Root!.Elements().Where(e => e.Name.LocalName == "si").Select(Text)] : [];
+
+    private static IEnumerable<(string Name, string Part)> Sheets(ZipArchive zip)
+    {
+        var book = Load(zip.GetEntry("xl/workbook.xml") ?? throw new InvalidDataException());
+        var links = Links(zip, "xl/workbook.xml");
+        return book.Descendants().Where(e => e.Name.LocalName == "sheet").Select(e => (e.Attribute("name")?.Value ?? "", links[e.Attributes().First(a => a.Name.LocalName == "id").Value]));
+    }
+
+    /// <summary>Связи части книги: идентификатор и полный путь другой части.</summary>
+    private static Dictionary<string, string> Links(ZipArchive zip, string part)
+    {
+        int slash = part.LastIndexOf('/');
+        string folder = part[..slash];
+        if (zip.GetEntry($"{folder}/_rels/{part[(slash + 1)..]}.rels") is not { } rels) return [];
+        string Full(string target)
+        {
+            var steps = new List<string>(target.StartsWith('/') ? [] : folder.Split('/'));
+            foreach (string s in target.Split('/', StringSplitOptions.RemoveEmptyEntries)) if (s == "..") steps.RemoveAt(steps.Count - 1); else steps.Add(s);
+            return string.Join('/', steps);
+        }
+        return Load(rels).Root!.Elements().Where(e => e.Attribute("TargetMode")?.Value != "External").ToDictionary(e => e.Attribute("Id")!.Value, e => Full(e.Attribute("Target")!.Value));
+    }
+
+    private static Dictionary<int, string> Pictures(ZipArchive zip, string sheet)
+    {
+        var found = new Dictionary<int, string>();
+        foreach (string drawing in Links(zip, sheet).Values.Where(p => p.Contains("/drawings/drawing", StringComparison.Ordinal)))
+        {
+            var links = Links(zip, drawing);
+            foreach (var anchor in Load(zip.GetEntry(drawing) ?? throw new InvalidDataException()).Root!.Elements())
+            {
+                string? row = anchor.Elements().FirstOrDefault(e => e.Name.LocalName == "from")?.Elements().FirstOrDefault(e => e.Name.LocalName == "row")?.Value;
+                string? id = anchor.Descendants().FirstOrDefault(e => e.Name.LocalName == "blip")?.Attributes().FirstOrDefault(a => a.Name.LocalName == "embed")?.Value;
+                if (int.TryParse(row, out int r) && id is not null && links.TryGetValue(id, out var part)) found.TryAdd(r + 1, part);
+            }
+        }
+        return found;
+    }
+
+    private static IEnumerable<SheetRow> Rows(ZipArchive zip, string part, string[] shared, Dictionary<int, string>? pictures = null)
+    {
+        int last = 0;
+        foreach (var row in Load(zip.GetEntry(part) ?? throw new InvalidDataException()).Descendants().Where(e => e.Name.LocalName == "row"))
+        {
+            int number = last = int.TryParse(row.Attribute("r")?.Value, out int r) ? r : last + 1;
+            var cells = new List<string>();
+            foreach (var c in row.Elements().Where(e => e.Name.LocalName == "c"))
+            {
+                int column = c.Attribute("r")?.Value is { } a ? Column(a) : cells.Count;
+                if (column >= MaxColumns) continue;
+                while (cells.Count <= column) cells.Add("");
+                string value = c.Elements().FirstOrDefault(e => e.Name.LocalName == "v")?.Value ?? "";
+                cells[column] = c.Attribute("t")?.Value switch
+                {
+                    "s" => int.TryParse(value, out int n) && n >= 0 && n < shared.Length ? shared[n] : "",
+                    "inlineStr" => c.Elements().FirstOrDefault(e => e.Name.LocalName == "is") is { } inline ? Text(inline) : "",
+                    "b" => value == "1" ? "да" : "нет", "e" => "",
+                    "str" => value,
+                    _ => double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) ? d.ToString("0.############", CultureInfo.InvariantCulture) : value,
+                };
+            }
+            yield return new(number, int.TryParse(row.Attribute("outlineLevel")?.Value, out int level) ? level : 0, cells, pictures?.GetValueOrDefault(number));
         }
     }
 

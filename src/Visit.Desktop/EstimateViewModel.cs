@@ -49,6 +49,7 @@ public sealed partial class MainViewModel
             if (Estimate is not { } e) return Tr.T("Смет нет. Создайте вариант: оборудование, материалы и работы попадут в него из проекта.");
             var f = e.Finance;
             var list = new List<string> { Revision is { } r ? Tr.F($"{Tr.Text(r.Title)}. Не меняется.{(r.Final ? "" : Tr.T(" Только черновик."))}") : Tr.T("Рабочая редакция"), Tr.F($"Всего для заказчика: {Money.Show(f.Total)}{(f.Tax != 0 ? $", {e.Settings.TaxName} {Money.Show(f.Tax)}" : "")}") };
+            if (Revision is null && EstimateCheck.AtCost(e).Count is > 0 and int bare) list.Add(Tr.F($"НАЦЕНКА НЕ ЗАДАНА: цена клиента не выше закупочной, позиций {bare}. Кнопка «Наценки, налог и платежи»."));
             list.AddRange(e.Systems.Select(x => $"  {Tr.Text(x.System)}: {Money.Show(x.Net)}"));
             list.Add(Tr.F($"Себестоимость {Money.Show(f.Cost)}\n  оборудование {Money.Show(f.EquipmentCost)}\n  материалы {Money.Show(f.MaterialCost)}\n  зарплата {Money.Show(f.Salary)}\n  транспорт, аренда {Money.Show(f.Extras)}") + (f.Contingency != 0 ? Tr.F($"\n  непредвиденные {Money.Show(f.Contingency)}") : "") + (f.OwnCost != 0 ? Tr.F($"\n  своих ресурсов на {Money.Show(f.OwnCost)}") : ""));
             list.Add(Tr.F($"Прибыль{(f.Missing.IsEmpty ? "" : Tr.T(" предварительно"))} {Money.Show(f.Profit)}\nНаценка {Money.Percent(f.Markup)}, маржинальность {Money.Percent(f.Margin)}"));

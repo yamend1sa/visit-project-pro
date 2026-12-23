@@ -230,7 +230,8 @@
         <MenuItem Header="{l:T 'Удалить пустой этаж'}" Click="OnDeleteFloor" />
       </MenuItem>
       <MenuItem Header="{l:T '_Оборудование'}">
-        <MenuItem Header="{l:T 'Каталог…'}" Tag="catalog" Click="OnCatalog" />
+        <MenuItem Header="{l:T 'Каталог INTANT…'}" Tag="catalog" Click="OnGoods" />
+        <MenuItem Header="{l:T 'Мои модели…'}" Click="OnCatalog" />
         <MenuItem Header="{l:T 'Подобрать камеру…'}" Click="OnPickCamera" />
         <MenuItem Header="{l:T 'Расставить камеры в зоне…'}" Click="OnLayout" />
         <MenuItem Header="{l:T 'Подобрать оборудование шкафа…'}" Click="OnAdvice" />
@@ -553,7 +554,7 @@
               </DataGrid></DockPanel>
             </TabItem>
             <TabItem Header="{l:T 'Оборудование'}" Tag="equipment"><DockPanel>
-              <DockPanel DockPanel.Dock="Right" Width="300" Margin="8,5"><WrapPanel DockPanel.Dock="Top" Margin="0,0,0,5"><Button Content="{l:T 'Каталог…'}" Click="OnCatalog" Margin="0,0,4,4" /><Button Content="{l:T 'Импорт из Excel…'}" Click="OnImportEquipment" Margin="0,0,4,4" /><Button Content="{l:T 'Потребность в CSV…'}" Click="OnExportNeed" Margin="0,0,4,4" /></WrapPanel><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding NeedSummary, Mode=OneWay}" /></ScrollViewer></DockPanel>
+              <DockPanel DockPanel.Dock="Right" Width="300" Margin="8,5"><WrapPanel DockPanel.Dock="Top" Margin="0,0,0,5"><Button Content="{l:T 'Каталог INTANT…'}" Click="OnGoods" Margin="0,0,4,4" /><Button Content="{l:T 'Мои модели…'}" Click="OnCatalog" Margin="0,0,4,4" /><Button Content="{l:T 'Импорт из Excel…'}" Click="OnImportEquipment" Margin="0,0,4,4" /><Button Content="{l:T 'Потребность в CSV…'}" Click="OnExportNeed" Margin="0,0,4,4" /></WrapPanel><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock TextWrapping="Wrap" Text="{Binding NeedSummary, Mode=OneWay}" /></ScrollViewer></DockPanel>
               <DataGrid ItemsSource="{Binding EquipmentRows, Mode=OneWay}" SelectedItem="{Binding SelectedEquipment}">
                 <DataGrid.Columns>
                   <DataGridTextColumn Header="{l:T 'Тип'}" Binding="{Binding Type, Mode=OneWay}" />

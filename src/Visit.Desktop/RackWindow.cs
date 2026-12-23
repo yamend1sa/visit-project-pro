@@ -295,7 +295,7 @@ public sealed class RackWindow : Window
                 var found = Rack.Suggest(vm.State, vm.State.Devices[cabinet], vm.AllModels).Select(x => new Suggestion(x.Model, Tr.Text(x.Problem), x.Missing)).ToList();
                 var chosen = PickDialog.Ask(this, Tr.T("Подбор шкафа"), Tr.T("Подходящие шкафы сверху: учтены высота с резервом, наибольшая глубина и масса оборудования."), [(Tr.T("Результат"), 170), (Tr.T("Модель"), 260), (Tr.T("Высота"), 60), (Tr.T("Глубина"), 70), (Tr.T("Исполнение"), 100), (Tr.T("Не хватает данных"), 170)], found,
                     x => [x.Problem is null ? Tr.T("подходит") : Tr.F($"не подходит: {Tr.Text(x.Problem)}"), x.Model.Title, x.Model.Text(Param.Units) ?? "?", x.Model.Text(Param.DepthMm) ?? "?", x.Model.Text(Param.Mounting) ?? "", string.Join(", ", x.Missing)], Tr.T("Выбрать"));
-                if (chosen is not null) Do(Tr.T("Модель шкафа"), s => EquipmentEditor.SetModel(s, cabinet, chosen.Model, vm.Catalog.Photo(chosen.Model)));
+                if (chosen is not null) Do(Tr.T("Модель шкафа"), s => EquipmentEditor.SetModel(s, cabinet, chosen.Model, vm.Photo(chosen.Model)));
             }),
             (Tr.T("Патч-корды…"), () => { if (TableDialog.Links(this, vm.State) is { } next) Do(Tr.T("Патч-корды"), _ => next); }), (Tr.T("Сохранить PNG…"), () => Drawing.SavePng(this, view, Title, t => status.Text = t)), (Tr.T("Отменить правку"), () => { vm.Editor.Undo(); Refresh(); })));
         side.Children.Add(summary);

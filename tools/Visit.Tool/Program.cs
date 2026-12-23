@@ -64,7 +64,7 @@ switch (args)
             Format: rest.Length > 0 ? Enum.Parse<SheetFormat>(rest[0]) : null, Scale: rest.Length > 1 ? double.Parse(rest[1], CultureInfo.InvariantCulture) : null);
         var set = ProjectSet.Create(opened, chosen, sum, from, audience, [.. Enum.GetValues<SetDocument>()], info, DrawingFiles.Underlay, CheckReport.Create(opened), out var missed);
         Directory.CreateDirectory(target);
-        var built = Releases.Build(set, [ReportFormat.Pdf, ReportFormat.Docx], [ReportFormat.Xlsx, ReportFormat.Pdf], Enum.GetValues<DrawingFormat>(), audience == Audience.Engineer || sum is null ? null : InternalSecrets.From(sum, from, chosen));
+        var built = Releases.Build(set, [ReportFormat.Pdf, ReportFormat.Docx], [ReportFormat.Xlsx, ReportFormat.Pdf], Enum.GetValues<DrawingFormat>(), audience == Audience.Engineer || sum is null ? null : InternalSecrets.From(sum, from, chosen, opened));
         Releases.Save(target, built);
         Console.WriteLine($"{ProjectSet.AudienceName(audience)}: файлов {built.Count}, проверено {built.Count(f => f.Verdict is { Clean: true })}. Не сформировано: {(missed.Count == 0 ? "нет" : string.Join(" ", missed))}");
         return 0;
@@ -102,6 +102,20 @@ switch (args)
     // listing <папка> <файл> — перечень с размерами и SHA-256.
     case ["listing", var listed, var into]:
         File.WriteAllText(into, ReleaseCheck.Listing(listed, Path.GetRelativePath(listed, into).Replace('\\', '/')), new System.Text.UTF8Encoding(true));
+        return 0;
+    // goods <прайс.xlsx> <файл каталога> — каталог поставщика для установщика. В репозиторий он не входит: это чужие цены и фотографии.
+    case ["goods", var price, var made]:
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(made))!);
+        GoodsReport.Summary(GoodsStore.Convert(price, made));
+        Console.WriteLine($"{made}: {new FileInfo(made).Length} байт");
+        return 0;
+    // goods-find <файл каталога> <запрос>… — что находит поиск.
+    case ["goods-find", var made, .. var queries]:
+        GoodsReport.Find(made, queries);
+        return 0;
+    // goods-models <файл каталога> <тип> — что прочитано из описаний, для проверки глазами.
+    case ["goods-models", var made, var type]:
+        GoodsReport.Models(made, Enum.Parse<DeviceType>(type));
         return 0;
     // Открыть и сохранить на месте: проверка обновления файлов прежних версий и обрыва записи.
     case ["resave", var old, var copies]:

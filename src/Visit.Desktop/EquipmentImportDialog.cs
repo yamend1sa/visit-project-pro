@@ -76,7 +76,7 @@ public static partial class EquipmentImportDialog
                 var chosen = items.Select(r => new ImportDecision(r.M, Actions[r.Action], r.Targets.TryGetValue(r.Target ?? "", out var id) ? id : null)).ToList();
                 var twice = chosen.Where(d => d.Action is ImportAction.Update or ImportAction.Replace && d.DeviceId is not null).GroupBy(d => d.DeviceId).FirstOrDefault(g => g.Count() > 1);
                 if (twice is not null) throw new DomainException(Tr.F($"Строки {string.Join(", ", twice.Select(d => d.Match.Row.Number))} указывают на одну и ту же запись."));
-                result = EquipmentImport.Apply(s, chosen, vm.FloorId, vm.Catalog.Models);
+                result = EquipmentImport.Apply(s, chosen, vm.FloorId, vm.AllModels);
             }
             catch (DomainException x) { error.Text = Tr.Text(x.Message); e.Cancel = true; }
         };

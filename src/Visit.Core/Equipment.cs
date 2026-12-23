@@ -28,6 +28,10 @@ public sealed record Spec(double? Value, string? Text, string Source)
     public string Show(string unit) => Value is { } v ? $"{v:0.###} {unit}".TrimEnd() : Text ?? "";
 }
 
+/// <summary>У кого товар покупают. Служебные сведения: в документы заказчика они не попадают.</summary>
+/// <param name="Article">Артикул поставщика, по которому делают заказ.</param>
+public sealed record SupplierRef(string Name, string Article);
+
 /// <summary>Модель оборудования. В проекте хранится снимок: правка каталога его не меняет.</summary>
 public sealed record EquipmentModel(Guid Id, DeviceType Type, string Brand, string Name, ImmutableSortedDictionary<Param, Spec> Specs) : IEntity
 {
@@ -36,6 +40,9 @@ public sealed record EquipmentModel(Guid Id, DeviceType Type, string Brand, stri
     public Guid? PhotoId { get; init; }
     /// <summary>Фотография карточки в каталоге. В проекте она становится вложением.</summary>
     public string? PhotoFile { get; init; }
+    /// <summary>Поставщик карточки из его каталога; null — своя карточка.</summary>
+    /// <remarks>Пустое поле не пишется, поэтому отпечатки редакций, утверждённых в прежних версиях, остаются действительными.</remarks>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public SupplierRef? Supplier { get; init; }
 
     [JsonIgnore] public string Title => $"{Brand} {Name}".Trim();
     public double? this[Param p] => Specs.GetValueOrDefault(p)?.Value;

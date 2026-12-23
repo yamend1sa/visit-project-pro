@@ -206,7 +206,7 @@ public partial class MainWindow
         }
         InternalSecrets Secrets()
         {
-            var secrets = estimate is null ? new InternalSecrets(p.ServiceNotes.Length >= 10 ? [p.ServiceNotes] : []) : InternalSecrets.From(estimate, p, variant);
+            var secrets = estimate is null ? new InternalSecrets(p.ServiceNotes.Length >= 10 ? [p.ServiceNotes] : []) : InternalSecrets.From(estimate, p, variant, s);
             return _crm is null ? secrets : secrets.With(_crm.State, s.Id);
         }
         // Печатаются те же PDF, что выпускаются в файлы, и с той же проверкой на внутренние сведения.

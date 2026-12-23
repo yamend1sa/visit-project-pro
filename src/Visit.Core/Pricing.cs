@@ -1,11 +1,16 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 namespace Visit.Core;
 
 /// <summary>Предложение поставщика. Новая цена добавляется, прежняя остаётся в истории.</summary>
 /// <param name="AnalogOf">Артикул, который заменяет эта позиция.</param>
 public sealed record SupplierItem(Guid Id, string Supplier, string Brand, string Article, string Name, string Unit, decimal? Wholesale, decimal? Dealer, string Currency,
-    string Availability, DateOnly PriceDate, DateOnly? CheckedAt, string AnalogOf, string Source);
+    string Availability, DateOnly PriceDate, DateOnly? CheckedAt, string AnalogOf, string Source)
+{
+    /// <summary>Название для строки сметы: бренд и артикул добавляются, если их в нём ещё нет.</summary>
+    [JsonIgnore] public string Title => string.Join(' ', new[] { Name, Brand, Article }.Where((t, i) => t.Length > 0 && (i == 0 || !Name.Contains(t, StringComparison.OrdinalIgnoreCase))));
+}
 
 /// <summary>Курс: Units единиц валюты = Value тенге, либо при Inverse Units тенге = Value единиц валюты.</summary>
 public sealed record CurrencyRate(Guid Id, string Currency, DateOnly Date, decimal Value, decimal Units, bool Inverse, string Source)
