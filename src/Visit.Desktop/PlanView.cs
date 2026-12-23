@@ -122,7 +122,7 @@ public sealed partial class PlanView : FrameworkElement
     }
 
     /// <summary>На плане что-то рисуют, измеряют или перетаскивают.</summary>
-    public bool IsBusy => _route.Count > 0 || _points.Count > 0 || _dragFrom is not null || _frame is not null;
+    public bool IsBusy => _route.Count > 0 || _points.Count > 0 || _dragFrom is not null || _frame is not null || _grip != Handle.None;
 
     /// <summary>Прерывает рисование. Возвращает false, если прерывать нечего.</summary>
     public bool Reset()
@@ -131,6 +131,7 @@ public sealed partial class PlanView : FrameworkElement
         _route.Clear();
         _points.Clear();
         if (_dragging) _vm.Editor.CancelPreview();
+        GripCancel();
         _dragging = false;
         _dragFrom = _frame = null;
         (_moving, _toggle, _press) = (null, default, null);
@@ -287,6 +288,7 @@ public sealed partial class PlanView : FrameworkElement
 
         switch (_vm.Tool)
         {
+            case Tool.Select when GripAt(_mouse) is not Handle.None and var grip: GripDown(grip); break;
             case Tool.Select when Review is not null: FoundDown(); break;
             case Tool.Select:
                 var hit = Hit(_mouse);
@@ -329,6 +331,7 @@ public sealed partial class PlanView : FrameworkElement
     protected override void OnMouseMove(MouseEventArgs e)
     {
         var p = e.GetPosition(this);
+        if (_grip != Handle.None) { _mouse = p; GripMove(p); return; }
         if (_frame is not null) InvalidateVisual();
         else if (_panFrom is { } from) { Look(_scale, _offset + (p - from)); _panFrom = p; }
         else if (_dragFrom is { } start)
@@ -381,10 +384,12 @@ public sealed partial class PlanView : FrameworkElement
         else if (_route.Count > 0 || _points.Count > 0) InvalidateVisual();
         _mouse = p;
         FoundHover(p);
+        GripHover(p);
     }
 
     protected override void OnMouseUp(MouseButtonEventArgs e)
     {
+        if (_grip != Handle.None) { if (e.ChangedButton == MouseButton.Left) GripUp(); return; }
         _panFrom = null;
         FoundUp(e.GetPosition(this));
         if (_frame is { } corner)
@@ -425,6 +430,7 @@ public sealed partial class PlanView : FrameworkElement
     protected override void OnLostMouseCapture(MouseEventArgs e)
     {
         // Захват отобран системой (Alt+Tab, окно сообщения): незавершённый сдвиг не попадает в проект.
+        GripCancel();
         if (_dragging) _vm.Editor.CancelPreview();
         _dragging = false;
         _dragFrom = _frame = null;
@@ -799,8 +805,10 @@ public sealed partial class PlanView : FrameworkElement
         }
         foreach (var (at, h) in risers.Where(r => r.Value >= 0.005)) { var p = ToScreen(at); labels.Later(2, p, () => labels.Put(Tr.F($"↕ {h:0.##} м"), Glyphs.Cable, 11, false, (w, t) => [new(p.X - w / 2, p.Y + 14), .. PlanLabels.Around(p, 14)(w, t)])); }
 
+        if (Aimed is var (aimed, stand)) foreach (var g in new[] { Handle.Turn, Handle.Aim, Handle.Lift }) { var p = GripPoint(g, aimed, stand); labels.Take(new(p.X - 10, p.Y - 10, 20, 20)); }
         if (coverage) DrawLegend(dc);
         labels.Place();
+        DrawGrips(dc);
         if (_frame is { } corner)
         {
             dc.PushOpacity(0.15);

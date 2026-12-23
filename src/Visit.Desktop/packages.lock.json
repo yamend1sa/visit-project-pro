@@ -64,7 +64,7 @@
       "visit.application": {
         "type": "Project",
         "dependencies": {
-          "Visit.Core": "[1.1.1, )"
+          "Visit.Core": "[1.2.0, )"
         }
       },
       "visit.core": {
@@ -78,7 +78,7 @@
           "PDFsharp-MigraDoc": "[6.2.4, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )",
           "System.Security.Cryptography.Pkcs": "[10.0.16, )",
-          "Visit.Application": "[1.1.1, )"
+          "Visit.Application": "[1.2.0, )"
         }
       },
       "ACadSharp": {

@@ -90,7 +90,8 @@ public sealed partial class PlanView
             var ink = on ? Glyphs.Selected : Glyphs.Tint(FoundColor(i.Kind));
             if (!f.Taken(i))
             {
-                dc.DrawLine(new Pen(on ? ink : Glyphs.Muted, on ? 2 : 1) { DashStyle = new([5, 4], 0) }, p, q);
+                dc.DrawLine(new Pen(Glyphs.Canvas, on ? 4 : 3), p, q);
+                dc.DrawLine(new Pen(ink, on ? 2.5 : 1.5) { DashStyle = new([5, 4], 0) }, p, q);
                 continue;
             }
             var along = q - p;
@@ -109,7 +110,7 @@ public sealed partial class PlanView
         if (_under is { } u && f.Offered(u))
         {
             string name = Tr.Text(PlanObject.KindName(u.Kind)), size = Tr.F($"{u.Found.Length:0.##} м"), wall = u.Kind == PlanObjectKind.Wall ? Tr.F($", толщина {u.Found.Size:0.##} м") : "";
-            Text(dc, Tr.F($"{name} {size}{wall} · уверенность {u.Found.Trust * 100:0} %"), _mouse + new Vector(14, 14), Glyphs.Ink, 12);
+            Caption(dc, Tr.F($"{name} {size}{wall} · уверенность {u.Found.Trust * 100:0} %"), _mouse);
         }
     }
 }

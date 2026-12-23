@@ -3009,3 +3009,11 @@ ip-камера	IP camera
 Добавлять нечего: отметьте хотя бы один предмет.	There is nothing to add: select at least one item.
 Высота стен должна быть от 0,1 до 100 м.	Wall height must be from 0.1 to 100 m.
 Найти стены, двери и окна на подложке	Find walls, doors and windows on the underlay
+Наведение камеры	Camera aiming
+Тяните кольцо, чтобы повернуть камеру. Shift — шаг 15°.	Drag the ring to turn the camera. Shift: 15° steps.
+Тяните прицел туда, куда должна смотреть камера. Меняются поворот и наклон.	Drag the target to where the camera should look. Rotation and tilt change.
+Тяните вверх или вниз, чтобы поднять или опустить камеру. Shift — шаг 1 см.	Drag up or down to raise or lower the camera. Shift: 1 cm steps.
+· {0} м	· {0} m
+Поворот {0}°	Rotation {0}°
+Поворот {0}° · наклон {1}°	Rotation {0}° · tilt {1}°
+Высота {0} м	Height {0} m
